@@ -1,0 +1,241 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Probability Theory}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 1: Intro to Measure Theory and Probability Spaces}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+This lecture will be a dip into measure theory and how we can apply it to formally define probability spaces.
+
+\section{Measure Theory}
+
+\begin{definition}[$\sigma$-Algebra]
+    Let $S$ be a set, and let $\mathcal{P}(S)$ be the power set of $S$. Then, a set $\Sigma \subseteq \mathcal{P}(S)$ is a \textit{$\sigma$-algebra} (or $\sigma$-field) of $S$ if the following hold: \begin{enumerate}
+        \item $S \in \Sigma$.
+        \item $A \in \Sigma \implies A^c \in \Sigma$, where $A^c = S \backslash A$.
+        \item If $\{A_i\}^\infty_{i=1}$ is a sequence of sets, with $A_i \in \Sigma$ for all $i \in \N$, then $\bigcup_{i=1}^\infty A_i \in \Sigma$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    The second property is closure of complements, and the third property is closure of countable unions. Using purely the definition, we can also conclude that $\sigma$-algebras are closed under countable intersections.
+\end{remark}
+
+\begin{corollary}[Closure under Countable Intersections]
+    Let $S$ be a set and let $\Sigma$ be a $\sigma$-algebra of $S$. Then, $\Sigma$ is closed under countable intersections. That is, if $\{A_i\}^\infty_{i=1}$ is a sequence of sets with $A_i \in \Sigma$ for all $i \in \N$, then $\bigcap_{i=1}^\infty A_i \in \Sigma$.
+\end{corollary}
+
+\begin{proof}
+    Let $A_1, A_2, \dots \in \Sigma$ be arbitrary elements of $\Sigma$. By closure of complements, we have $A_1^c, A^c_2, \dots \in \Sigma$. By closure of countable unions, we have $\bigcup_{i=1}^\infty A_i^c \in \Sigma$. By De Morgan's laws for sets, we have  $\bigcup_{i=1}^\infty A_i^c = (\bigcap_{i=1}^\infty A_i)^c \in \Sigma$. By closure of complements, we have $\bigcap_{i=1}^\infty A_i \in \Sigma$, thus proving the claim.
+\end{proof}
+
+\begin{definition}[Measure]
+    Let $S$ be a set and let $\Sigma$ be a $\sigma$-algebra of $S$. We say that a function $\mu: \Sigma \rightarrow \R$ is a \textit{measure} if the following hold: \begin{enumerate}
+        \item (non-negativity) If $A \in \Sigma$, then $\mu(A) \geq 0$. A guaranteed equality case is $A = \emptyset$.
+        \item ($\sigma$-additivity) If $\{A_i\}^\infty_{n=1}$ is a sequence of sets with $A_i \in \Sigma$ and $A_i$s are pairwise disjoint, then \begin{align*}
+            \mu(\bigcup_{i=1}^\infty A_i) = \sum_{i=1}^\infty \mu(A_i).
+        \end{align*}
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}[Measure Space]
+    Let $S$ be a set, $\Sigma$ be a $\sigma$-algebra of $S$, and let $\mu: \Sigma \rightarrow \R$ be a measure. The triple $(S, \Sigma, \mu)$ is called a \textit{measure space}. We also say that $\mu$ is a measure on $(S, \Sigma)$.
+\end{definition}
+
+\begin{lemma}[Monotonicity]
+    Let $(S, \Sigma, \mu)$ be a measure space, and let $A, B \in \Sigma$. If $A \subseteq B$, then $\mu(A) \leq \mu(B)$.
+\end{lemma}
+
+\begin{proof}
+    Let $A \subseteq B$. Note that $A \cup (B \backslash A) = B$ $A$ and $B \backslash A$ are disjoint, so if $B \backslash A \in \Sigma$, then by $\sigma$-additivity of $\mu$, we have \begin{align*}
+        \mu(B) = \mu(A) + \mu(B \backslash A) \geq \mu(A),
+    \end{align*} where the last inequality comes from non-negativity of $\mu$. Thus, it remains to show that $B\backslash A \in \Sigma$. Note that $B \backslash A = B \cap A^c$. By closure of intersections and complements of $\Sigma$, it follows that $B \cap A^c \in \Sigma$, thus proving the claim.
+\end{proof}
+
+\begin{remark}
+    The $\infty$ symbols in the definitions of closure for $\sigma$-algebras and $\sigma$-additivity of measures deal with \textit{countable} sequences. These definitions hold for finite sequences, since finite sequences are also countable.
+\end{remark}
+
+\begin{lemma}[Sub-Additivity]
+    Let $(S, \Sigma, \mu)$ be a measure space, and let $\{A_i\}^\infty_{i=1}$ be a sequence of sets such that $A_i \in \Sigma$ for all $i \in \N$ and $A \in \Sigma$. If $A \subseteq \bigcup_{i=1}^\infty A_i$, then $\mu(A) \leq \sum_{i=1}^\infty \mu(A_i)$.  
+\end{lemma}
+
+\begin{proof}
+    Let $A_i' := A_i \cap A$ for all $i \in \N$. Then, let $B_1 = A_1'$, and for all $j > 1$, we have $B_j = A_j' - \bigcup_{i=1}^{j-1} A_i'$.
+    
+    \noindent We first claim that $B_i$s are pairwise disjoint. To show this, consider arbitrary $B_j, B_k$, and WLOG assume $j < k$. By definition of $B_i$, we observe that $B_j \subseteq A_j' \subseteq \bigcup_{i=1}^{k-1} A_i'$, where the last subset follows from $j < k \implies j \leq k - 1$. Since $B_k = A_k' - \bigcup_{i=1}^{k-1} A_i' = A'_k \cap (\bigcup_{i=1}^{k-1} A_i)^c$. Assume by contradiction there exists some element $x \in B_j$ and $B_k$. Since $x \in B_j$, by definition of subsets, $x \in \bigcup_{i=1}^{k-1} A_i'$. But since $x \in B_k$, by definition of intersection, $x \in (\bigcup_{i=1}^{k-1} A_i')^c$, a contradiction.
+
+    \noindent We now claim that $\bigcup_{i=1}^\infty B_i = A$. We prove this by showing containment from both sides. Let $x \in B_i$ for some $1 \leq i \leq n$. By definition of $B_i$ and intersection, $x \in A_i' = A_i \cap A$, so by definition of intersection, $x \in A$. Now, let $x \in A$. By our assumption, $A \subseteq \bigcup_{i=1}^\infty A_i$, we have $x \in \bigcup_{i=1}^\infty A_i$ by definition of subset, and by definition of union there exists $A_i$ with $1 \leq j \leq n$. such that $x \in A_i$. By the Well-Ordering Axiom of $\N$, we consider the smallest $i$ such that $x \in A_i$. Since $A_i' = A_i \cap A$, and both $x \in A$ and $x \in A_i$, we have by definition of intersection $x \in A_i'$. Since $i$ is the smallest value such that $x \in A_i$, $x \notin A_j$ for $1 \leq j < i$, so $x \notin \bigcup_{j=1}^{i-1} A_i$, thus by definition of $B_i$, $x \in B_i$. By definition of union, $x \in \bigcup_{i=1}^{\infty} B_i$. Thus, $\bigcup_{i=1}^\infty B_i = A$.
+
+    \noindent We last claim that $B_i \subseteq A_i$ for all $i \in \N$. By definition of $B_i$, we have $B_i \subseteq A_i'$, and since $A_i' = A_i \cap A$, we have $A_i' \subseteq A_i$. By transitivity of subset, $B_i \subseteq A_i$.
+
+    \noindent By $\sigma$-additivity, we have $\mu(A) = \mu(\bigcup_{i=1}^\infty B_i) = \sum_{i=1}^\infty \mu(B_i)$. Since $B_i \subseteq A_i$ for all $1 \in \N$, we have by monotonicity of measure spaces $\mu(A) = \sum_{i=1}^\infty \mu(B_i) \leq \sum_{i=1}^\infty \mu(A_i)$, proving the lemma.
+\end{proof}
+
+\begin{remark}
+    You may recall the following version of subadditivity presented as a probability axiom $\mathbb{P}(A \cup B) \leq \mathbb{P}(A) + \mathbb{P}(B)$. This is exactly an application of Lemma 1.7.
+\end{remark}
+
+\begin{remark}
+    Another thing with this proof is that it is very granular when proving subclaims. In the later proofs, we will not go into this level of granularity for claims that seem reasonably obvious.
+\end{remark}
+
+\begin{lemma}[Continuity from Below]
+    Let $(S, \Sigma, \mu)$ be a measure space. Let $\{A_i\}_{i=1}^\infty$ be a sequence of sets such that $A_i \in \Sigma$ for all $i \in \N$. Then, if $A_1 \subset A_2 \subset \dots$, and $A = \bigcup_{i=1}^\infty A_i$, then $\mu(A) = \lim_{n \rightarrow \infty} \mu(A_n)$.
+\end{lemma}
+
+\begin{proof}
+    Let $B_1 = A_1$ and $B_i = A_i - A_{i-1}$ for all $i > 1$. We observe that $\bigcup_{i=1}^n B_i = \bigcup_{i=1}^n A_i = A_n$ (the last equality comes from the assumption of $A_1 \subset A_2 \subset \dots)$, which also gives us $\bigcup_{i=1}^\infty B_i = \bigcup_{i=1}^\infty A_i = A$. To prove this, we induct on $n$. In the base case of $n = 1$, we have by definition $B_1 = A_1$. In the inductive case, assume $\bigcup_{i=1}^k B_i = \bigcup_{i=1}^k A_i$ for $k \in \N$. Then, using $+$ as disjoint union, $\bigcup_{i=1}^{k+1} A_i = A_{k+1} = B_{k+1} + A_k = B_{k+1} + \bigcup_{i=1}^kA_i = B_{k+1} + \bigcup_{i=1}^k B_i = \bigcup_{i=1}^{k+1} B_i$. From this, an immediate corollary is that the $B_i$s are pairwise disjoint.
+
+    \noindent Thus, we have \begin{align*}
+        \mu(A) = \mu(\bigcup_{i=1}^\infty B_i) = \sum_{i=1}^\infty \mu(B_i) &= \lim_{n \rightarrow \infty} \sum_{i=1}^n \mu(B_i) \\
+        &= \lim_{n \rightarrow \infty} \mu( \bigcup_{i=1}^n B_i) = \lim_{n \rightarrow \infty} \mu( \bigcup_{i=1}^n A_i) = \lim_{n \rightarrow \infty} \mu(A_n),
+    \end{align*} where we apply equalities we've shown above, $\sigma$-additivity of $\mu$ twice, and the (key part) definition of series as a sequence of partial sums of $\mu(A_i)$s.
+\end{proof}
+
+\begin{lemma}[Continuity from Above]
+    Let $(S, \Sigma, \mu)$ be a measure space. Let $\{A_i\}_{i=1}^\infty$ be a sequence of sets such that $A_i \in \Sigma$ for all $i \in \N$. Then, if $A_1 \supset A_2 \supset \dots$, and $A = \bigcap_{i=1}^\infty A_i$, then $\mu(A) = \lim_{n \rightarrow \infty} \mu(A_n)$.
+\end{lemma}
+
+\begin{proof}
+    We observe that $A_j = \bigcap_{i=1}^j A_i$ by definition of supersets. Let $B_1 := \emptyset$ and $B_j := A_1 - A_j = A_1 - \bigcap_{i=1}^j A_i$ for $j > 1$, and let $B := \bigcup_{i=1}^\infty B_i = A_1 - \bigcap_{i=1}^\infty A_i = A_1 - A$. We can also see that $B_1 \subset B_2 \subset \dots$, giving us $B_j = \bigcup_{i=1}^j B_i$. By continuity from below, we have $\mu(B) = \lim_{n \rightarrow \infty} \mu(B_n)$. Finally, since $A$ and $A_1 - A = B$ are disjoint, we have $\mu(A_1) = \mu(A_1 - A) + \mu(A) \implies \mu(B) = \mu(A_1) - \mu(A)$ by $\sigma$-additivity. Similarly, since $A_1 - A_n = B_n$ and $A_n$ are disjoint, we have $\mu(A_1) = \mu(A_1 - A_n) + \mu(A_n) \implies \mu(B_n) = \mu(A_1) - \mu(A_n)$. Thus $\lim_{n \rightarrow \infty} \mu(B_n) = \mu(A_1) - \lim_{n \rightarrow \infty} \mu(A_n)$. Combining the equalities, we have \begin{align*}
+        &\mu(A_1) - \mu(A) = \mu(A_1) - \lim_{n \rightarrow \infty} \mu(A_n) \\
+        \implies& \mu(A) = \lim_{n \rightarrow \infty} \mu(A_n),
+    \end{align*} proving the claim.
+\end{proof}
+
+\begin{remark}
+    The derivation for $B = A_1 - A$ is quite rushed, but this can be shown by chaining set identities (specifically, the distributive property, De Morgan's Laws, and the definition of set difference. This is a good exercise for the reader.
+\end{remark}
+
+\begin{remark}
+    Since these properties of monotonicity, sub-additivity, continuity from below and above hold for all measure spaces, they will hold for probability spaces too, since probability spaces are measure spaces, as shown in the next section.
+\end{remark}
+
+\section{Probability Spaces}
+
+\begin{definition}[Probability Measure]
+    Let $S$ be a set, $\Sigma$ be a $\sigma$-algebra of $S$, and $\mu: \Sigma \rightarrow \R$ be a measure on $(S, \Sigma)$. We say that $\mu$ is a \textit{probability measure} if $\mu(S) = 1$. We often use the symbol $\mathbb{P} =: \mu$ to denote probability measures.
+\end{definition}
+
+\begin{definition}[Probability Space]
+    Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a measure space. $(\Omega, \mathcal{F}, \mathbb{P})$ is a \textit{probability space} if $\mathbb{P}$ is a probability measure, that is, $\mathbb{P}(\Omega) = 1$. We say that $\Omega$ is the set of \textit{outcomes}, and we often use $\mathcal{F}$ to denote the set of \textit{events}. 
+\end{definition}
+
+\begin{corollary}
+    Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a probability space. Then, for all $A \in \mathcal{F}$, we have that $0 \leq \mathbb{P}(A) \leq 1$.
+\end{corollary}
+
+\begin{proof}
+    Since $A \in \mathcal{F} \subseteq \mathcal{P}(\Omega)$, we have $A \subseteq \Omega$. By monotonicity of measure spaces, $\mathbb{P}(A)\leq \mathbb{P}(\Omega) = 1$. By non-negativity of measure spaces, $\mathbb{P}(A) \geq 0$.
+\end{proof}
+
+\begin{definition}[Discrete Probability Space]
+    Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a probability space. $(\Omega, \mathcal{F}, \mathbb{P})$ is a \textit{discrete probability space} if the following hold: \begin{enumerate}
+        \item $\Omega$ is countable.
+        \item $\mathcal{F} = \mathcal{P}(\Omega)$.
+        \item For $A \in \mathcal{F}$, $\mathbb{P}(A) := \sum_{\omega \in A} p(\omega)$, where $p: \Omega \rightarrow \R$ is such that $p(\omega) \geq 0$ for all $\omega \in \Omega$ and $\sum_{\omega \in \Omega} p(\omega) = 1$. 
+    \end{enumerate} We say that $p$ is a probability mass function.
+\end{definition}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will discuss how to ``generate'' $\sigma$-algebras from other $\sigma$-algebras.
+  \item We will discuss Borel sets and semialgebras.
+  \item We will start discussing probability distributions.
+\end{itemize}
+
+\end{document}

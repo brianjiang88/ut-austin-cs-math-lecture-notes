@@ -1,0 +1,332 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 5: Number Theory II, Set Theory I}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Number Theory II: Modular Congruence, Division Algorithm}
+Recall from the Last Lecture in the Number Theory I section, we introduced definitions for the types of numbers we primarily deal with in proofs and discussed the notion of divisibility and common divisors. We continue our discussion of Number Theory in this lecture.
+
+\begin{definition}[Modular Congruence]
+    Let $n, r$ be integers and let $m$ be a natural number. We say that $n$ \textit{is congruent to} $r$ \textit{modulo} $m$ if $m \mid (n - r)$. We write $n \equiv r$ (mod $m$) to denote that $n$ is congruent to $r$ modulo $m$. $m$ is referred to as the modulus. When the modulus is implied, we sometimes just say that $n$ is congruent to $r$.
+\end{definition}
+
+\begin{remark}
+    You may notice that the symbol used here is the same symbol as the logical equivalence operator. When relating numbers instead of propositions, this symbol is the ``congruence'' operator.
+\end{remark}
+
+\begin{theorem}
+    Let $a, b, c$ and $d$ be integers and let $n$ be a natural number. If $a \equiv b$ (mod $n$) and $c \equiv d$ (mod $n$), then: \begin{enumerate}
+        \item $a+c \equiv b+d$ (mod $n$).
+        \item $a-c \equiv b- d$ (mod $n$).
+        \item $ac \equiv bd$ (mod $n$).
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let $a, b, c, d \in \mathbb{Z}$ and let $n \in \mathbb{N}$, and suppose $a \equiv b$ (mod $n$) and $c \equiv d$ (mod $n$). By definition of congruence, $n \mid (a -b)$ and $n \mid (c - d)$. By definition of divisibility there exist integers $k, l$ such that $a - b = nk$ and $c - d = nl$. Then, \begin{align}
+        & a - c - (b - d) = a - b - (c - d) = nk - nl = n(k - l), \\
+        & a + c - (b + d) = a - b + c - d = nk + nl = n(k + l), \\
+        & ac - bd = ac - bc + bc - bd = cnk + bnl = n(ck + bl).
+    \end{align} By definition of divisibility, we have that $n \mid (a - c - (b - d))$, $n \mid a + c - (b + d)$, and $n \mid ac - bd$. By definition of congruence, each conclusion holds, proving the claim.
+\end{proof}
+
+Before we introduce the main theorem of this section, we first need to introduce another axiom of number theory.
+
+\begin{definition}[Well-Ordering Axiom of the Natural Numbers]
+    Any subset $S$ of $\mathbb{N}$ contains a smallest element. That is, $\exists s \in S$ such that $\forall s' \in S, s \leq s'$.
+\end{definition}
+
+\begin{remark}
+    Note that we have not defined what a subset is yet (this will be discussed in the Set Theory section of the lecture). In this case, it is sufficient to think of $S$ as any set which contains only natural numbers. The Well-Ordering Axiom also applied to $\mathbb{N}_0 := \{0, 1, 2, \dots\}$, which is the set of non-negative integers.
+\end{remark}
+
+\begin{theorem}[Division Algorithm] \label{thrm:0}
+    Let $n$ and $m$ be natural numbers. There exist unique integers $q$ and $r$, where $0 \leq r \leq n - 1$, such that $m = nq + r$.
+\end{theorem}
+
+\begin{proof}
+    Let $m, n \in \mathbb{N}$. Define the set $S$ as follows: \begin{align*}
+        S := \{m - nk \mid k \in \mathbb{Z} \land m - nk \ge 0\}.
+    \end{align*} Note that $m, n, k$ are integers, so $m - nk$ is an integer by closure of integers under subtraction and multiplication. Furthermore, since we impose the constraint that $m - nk \ge 0$, it follows that $m - nk$ is a non-negative integer, so $S$ is a subset of $\mathbb{N}_0$. By the Well-Ordering Axiom, it follows that there exists a smallest element of $S$. Call this element $r$. By definition of $S$, there exists some integer $q$ such that $r = m - nq$. Note that $r \geq 0$ by definition of $S$. Observe that by manipulating, we have that $m = nq + r$, so it remains to show that $0 \leq r \leq n - 1$.
+
+    Assume by contradiction that $r \geq n$. Then, we have $r - nq \geq n \implies r - nq - n = r - n (q + 1) \geq 0$. Since $q \in \mathbb{Z}$, $q + 1 \in \mathbb{Z}$, so we have that $r - n = r - n(q + 1) \in S$ by definition of $S$. But $r - n < r$ since $n$ is a natural number, which contradicts the minimality of $r$ in $S$. Thus, it must be that $r \leq n - 1$. Since $r \geq 0$ and $r \leq n - 1$, we have $0 \leq r \leq n - 1$, thus proving the existence of integers $q, r$, where $0 \leq r \leq n - 1$, such that $m = nq + r$.
+
+    It remains to show uniqueness. We need to prove the following claim: If $m = nq + r$ and $m = nq' +  r'$ for integers $q, q', r, r'$, where $0 \leq r, r' \leq n - 1$, then $q = q'$ and $r = r'$. We prove this directly. Assume $m = nq + r$ and $m = nq' +  r'$ for integers $q, q', r, r'$, where $0 \leq r, r' \leq n - 1$. Thus, $nq + r = nq' + r'$. Manipulating, we have $nq - nq' = r' - r$. We claim that since $0 \leq r, r' \leq n - 1$, it must be that $-(n-1) \leq r' - r \leq n - 1$. To prove this, assume by contradiction that $r' - r \le -n$ or $r' - r \ge n$. We have two cases:
+
+    Case 1: $r' - r \leq -n$. Then, $-r \le -n - r' \implies r \ge n + r' \geq n$, a contradiction, since $r \leq n -1$.
+
+    Case 2: $r' - r \ge n$. Then, $r' \ge n + r \geq n$, a contradiction, since $r' \leq n - 1$.
+
+    Thus it must be that $-(n-1) \leq r' - r \leq n - 1$. Now, assume by contradiction that $q \neq q'$. Thus, $q - q' \geq 1$ or $q - q' \leq -1$. Multiplying both sides by $n$, we get $nq - nq' \geq n$ or $nq - nq' \leq -n$, and since $nq - nq' = r' -r$, we have $r' - r \leq -n$ or $r' - r \geq n$. But this contradicts our earlier claim that $-(n-1) \leq r' - r \leq n - 1$. Thus, it must be the case that $q = q'$. Since $q = q'$, we have $r - r' = n(q - q') = n(0) = 0$, thus, $r = r'$. Therefore, the uniqueness claim holds.
+\end{proof}
+
+Before we wrap up this section and move into Set Theory, we introduce the notion of absolute value of a number. This tool allows us to generalize the Division Algorithm to integers $m, n$, not just natural numbers.
+
+\begin{definition}[Absolute Value]
+    Let $x$ be a real number. We define the \textit{absolute value} of $x$, denoted by $|x|$, as follows: 
+    \begin{align*}
+        & |x| = x, \text{ if $x \geq 0$}. \\
+        & |x| = -x, \text{ if $x$ < 0}.
+    \end{align*}
+\end{definition}
+
+\begin{theorem}[Absolute Value Properties] \label{thrm:1}
+    Let $x$ and $y$ be real numbers. Then, \begin{enumerate}
+        \item $|x| \geq 0$, and $|x| = 0$ if and only if $x = 0$.
+        \item $|-x| = |x|$.
+        \item $|xy| = |x||y|$.
+        \item $|x^2| = x^2 = |x|^2.$
+        \item $|x| \le y$ if and only if $-y \leq x \leq y$.
+        \item $-|x| \leq x \leq |x|$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let $x, y \in \mathbb{R}$. We leave the proofs for 3, 4, and 6 as exercises.
+
+    1. We have two cases: $x \geq 0$ and $x <0$. In the first case, by definition of absolute value, we have $|x| = x \geq 0$. In the second case, $|x| = -x > 0$. To show the second claim, we first show the $\impliedby$ direction: Assume $x = 0$. Then, $x \geq 0$, so $|x| = x = 0$. For the $\implies$ direction, assume by contradiction $|x| = 0$ but $x \neq 0$. We have two cases, $x > 0$ and $x < 0$. In the $x < 0$ case, we've already shown that $|x| > 0$, so $|x| \neq 0$, a contradiction. In the $x > 0$ case, we have $|x| = x > 0$, so $|x| \neq 0$, a contradiction. 
+
+    2. We have three cases. $x < 0, x = 0, x > 0$. In the first case, since $x < 0$, we have $-x > 0$, thus by definition of absolute value, we have $|x| = -x$ and $|-x| = -x$. In the second case, we have $|-0| = 0 = |0|$. In the third case, we have $x > 0 \implies -x < 0$, so $|-x| = -(-x) = x$, and $|x| = x$ by definition of absolute value.
+
+    5. We first prove the $\implies$ direction. Assume $|x| \leq y$. We have two cases: $x \geq 0$ and $x < 0$. In the first case, we have $0 \leq x = |x| \leq y$. Since $y \geq 0$ it follows that $-y \leq 0$. Combining, we get $-y \leq 0 \leq x = |x| \leq y \implies -y \leq x \leq y$. In the second case, we have $x < 0 < -x = |x| \leq y$. Assume by contradiction that $x < -y$. Multiplying by -1, we have, $-x = |x| > y$, a contradiction. Thus, we have $-y \leq x < 0 < -x = |x| \leq y$, giving $-y \leq x \leq y$.
+
+    We now prove the $\impliedby$ direction. Assume by contradiction that $-y \leq x \leq y$ but $|x| > y$. We have two cases, $x \geq 0$ and $x < 0$. In the first case, we have $x = |x| > y$, contradicting $x \leq y$. In the second case, $-x = |x| > y \implies x < -y$, contradicting that $x \geq -y$.
+\end{proof}
+
+\begin{theorem}[Triangle Inequality]
+    Let $x, y \in \mathbb{R}$. Then, $|x + y| \leq |x| + |y|$.
+\end{theorem}
+
+\begin{proof}
+    Let $x, y \in \mathbb{R}$. By \ref{thrm:1} Property 6, we have $-|x| \leq x \leq |x|$ and $-|y| \leq y \leq |y|$, and by combining inequalities we get $-(|x| + |y|) \leq x + y \leq |x| + |y|$. By \ref{thrm:1} Property 5, it follows that $|x + y| \leq |x| + |y|$, proving the claim.
+\end{proof}
+
+\begin{theorem}[Division Algorithm - Integer Version]
+    Let $m, n$ be integers. There exist unique integers $q, r$, where $0 \leq r < |n|$, such that $m = nq + r$.
+\end{theorem}
+
+\begin{proof}
+    We leave the proof for this theorem as an exercise.
+\end{proof}
+
+\begin{remark}
+    The notion of absolute value can also help simplify elements of the proof for \ref{thrm:0}. We leave the discovery of these simplifications as an exercise.
+\end{remark}
+
+\section{Set Theory I}
+Recall that we have seen sets in previous lectures. Notably, the definition of sets, the $\in$ and $\notin$ operators, and set-builder notation. We recall these definitions here.
+
+\begin{definition}[Set]
+    A \textit{set} is a collection of unordered elements.
+\end{definition}
+
+\begin{definition}[Element Of]
+    Let $x$ be some object and let $S$ be a set. The following symbol $\in$ is the binary \textit{element of} operator, and we write $x \in S$ if $x$ \textit{is an element of} $S$. We also say $x$ is in $S$, or $x$ is a member of $S$. Conversely, we write $x \notin S$ if $x$ is not an element of $S$.
+\end{definition}
+
+\begin{definition}[Set-Builder Notation]
+    Let $P$ be a predicate defined on some domain $S$. The set $W$, defined to be the set of elements of $S$ where $P$ evaluates to true, can be defined using \textit{set-builder notation} as follows: $W := \{x \in S \mid P(x)\}$. If the domain $S$ is implied, we can simply write $W := \{x \mid P(x)\}$.
+\end{definition}
+
+We now introduce some set operators that allow us to manipulate sets.
+
+\begin{definition}[Universal Set]
+    The symbol $U$ is often used to denote a \textit{universal set}, which is a set containing all objects that may be considered for a particular problem or context.
+\end{definition}
+
+\begin{definition}[Set Complement]
+    Let $A$ be a set. The \textit{complement} of $A$ is the set containing all the elements of $U$ but not in $A$. We denote the complement of $A$ as $\overline A$, or $A^c$. We may use set-builder notation to define the complement of $A$ as well: \begin{align*}
+        A^c := \{x \mid x \in U \land x \notin A\}.
+    \end{align*} When the universal set is implied, we simply say that $A^c$ is the set of elements not in $A$. Using set-builder notation, this becomes: \begin{align*}
+        A^c := \{x \mid  x \notin A\}.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[Set Intersection]
+    Let $A$ and $B$ be sets. The \textit{intersection} of $A$ and $B$ is the set of all elements that are in both $A$ and $B$. We denote the intersection of $A$ and $B$ as $A \cap B$. The following is the set-builder definition for $A \cap B$: \begin{align*}
+        A \cap B := \{x \mid x \in A \land x \in B\}.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[Set Union]
+    Let $A$ and $B$ be sets. The \textit{union} of $A$ and $B$ is the set of all elements that are in $A$ or $B$. We denote the union of $A$ and $B$ as $A \cup B$. The following is the set-builder definition for $A \cup B$: \begin{align*}
+        A \cup B := \{x \mid x \in A \lor x \in B\}.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[Set Difference]
+    Let $A$ and $B$ be sets. The \textit{set difference} of $A$ and $B$ is the set of all elements that are in $A$, but not in $B$. We denote the set difference of $A$ and $B$ as $A - B$, or $A \backslash B$. The following is the set-builder definition for $A - B$: \begin{align*}
+        A - B := \{x \mid x \in A \land x \notin B\}
+    \end{align*}
+\end{definition}
+
+It is often useful to define a notion of ``containment,'' where a set may \textit{contain} other sets.
+
+\begin{definition}[Subset/Superset]
+    Let $A$ and $B$ be sets. We say that $A$ is a \textit{subset} of $B$, or $A$ is contained by $B$, if for all elements $x \in A$, we have $x \in B$. We denote that $A$ is a subset of $B$ with the notation $A \subseteq B$.
+
+    $A$ is a subset of $B$ if and only if $B$ is a \textit{superset} of $A$, denoted $B \supseteq A$.
+\end{definition}
+
+\begin{remark}
+    Recall that we used this term when introducing the Well-Ordering Axiom of the Natural Numbers. It may be worth connecting this definition to the earlier remark.
+\end{remark}
+
+We also define the notion of equal sets.
+
+\begin{definition}[Equal Sets]
+    Let $A$ and $B$ be sets. We say that $A$ \textit{equals} $B$ if $A \subseteq B$ and $B \subseteq A$, and we denote this as $A = B$.
+\end{definition}
+
+\begin{definition}[Proper Subset/Superset]
+    Let $A$ and $B$ be sets. We say that $A$ is a \textit{proper subset} of $B$ if $A \subseteq B$, but $A \neq B$. We denote this as $A \subset B$. Equivalently, $B$ is a \textit{proper superset} of $A$, denoted $B \supset A$.
+\end{definition}
+
+Finally, we introduce some special sets.
+
+\begin{definition}[Null/Empty Set]
+    There is a unique set containing no elements, called the \textit{null set} or the \textit{empty set}. We denote this as $\emptyset$.
+\end{definition}
+
+\begin{definition}[Singleton Set]
+    Let $A$ be a set. We say that $A$ is a \textit{singleton set}, or simply $A$ is a singleton, if $A$ contains exactly one element.
+\end{definition}
+
+We are now ready to begin proofs about sets.
+
+\begin{theorem}
+    Let $A$, $B$, and $C$ be sets. Then, $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+\end{theorem}
+
+\begin{proof}
+    It suffices to show that 1. $A \cup (B \cap C) \subseteq (A \cup B) \cap (A \cup C)$ and 2. $(A \cup B) \cap (A \cup C) \subseteq A \cup (B \cap C)$ by definition of equal sets.
+
+    1. Let $x \in A \cup (B \cap C)$ be arbitrary. By definition of union and intersection, we have that $x \in A$, or both $x \in B$ and $x \in C$, giving us two cases.
+
+    Case 1a. Let $x \in A$. Then, $x \in A \lor x \in B$ by addition rule of inference. Then, by definition of union, $x \in A \cup B$. Similarly, $x \in A \cup C$. By definition of intersection, $x \in (A \cup B) \cap (A \cup C)$.
+
+    Case 1b. Let $x \in B$ and $x \in C$. Then, $x \in B \lor x \in A$ and $x \in C \lor x \in A$ by addition rule of inference. Then, by definition of union, $x \in A \cup B$ and $x \in A \cup C$, and by definition of intersection $x \in (A \cup B) \cap (A \cup C).$
+
+    In both cases, we've shown that $x \in (A \cup B) \cap (A \cup C)$. By definition of subset, $A \cup (B \cap C) \subseteq (A \cup B) \cap (A \cup C)$.
+
+    2. Let $x \in (A \cup B) \cap (A \cup C)$. By definition of intersection, $x \in A \cup B \land x \in A \cup C$. By definition of union, $(x \in A \lor x \in B) \land (x \in A \lor x \in C)$. By distributive laws (Lecture 2), $x \in A \lor (x \in B \land x \in C)$. By definition of intersection, $x \in A \lor x \in B \cap C$, and by definition of union, $x \in A \cup (B \cap C)$. By definition of subset, $A \cup B) \cap (A \cup C) \subseteq A \cup (B \cap C)$.
+
+    Therefore, $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+\end{proof}
+
+\begin{remark}
+    You may realize that this theorem looks like the Distributive Law for propositions. Indeed, this is the distributive property for sets, and this is called a set identity. A good exercise is to refer to the equivalence identities from Lecture 2 and try to figure out what the corresponding set identities should be, and prove them.
+\end{remark}
+
+\begin{remark}
+    You may also realize that the proof for part 2 goes both ways, meaning it can be used to prove part 1 as well, and ends up being much simpler. The proof given here serves to provide two alternative ways of proving containment.
+\end{remark}
+
+\begin{theorem}
+    Let $A$, $B$, and $C$ be sets. If $A \subseteq B$ and $B \subseteq C^c$, then $A \cap C = \emptyset$.
+\end{theorem}
+
+\begin{proof}
+    Assume by contradiction that $A \subseteq B$ and $B \subseteq C^c$, but there exists an element in $A \cap C$. Then, $x \in A$ and $x \in C$ by definition of intersection. Since $x \in A$, by definition of subset, $x \in B$. Since $x \in B$, by definition of subset, $x \in C^c$, which by definition of complement means that $x \notin C$. Thus we have that $x \in C$ and $x \notin C$, which is a contradiction. Thus, it must be that $A \cap C = \emptyset$.
+\end{proof}
+
+\begin{remark}
+    This is the general strategy for proving that a set must be empty: assume there is an element in the supposed empty set, and then derive a contradiction.
+\end{remark}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will continue our discussion of Set Theory.
+  \item Specifically, we will discuss the notion of ordered tuples, Cartesian Products, Power Sets, and Cardinality.
+  \item We will also discuss functions.
+\end{itemize}
+
+\end{document}

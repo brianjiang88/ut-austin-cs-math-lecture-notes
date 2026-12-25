@@ -1,0 +1,183 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Algorithms and Complexity}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Graphs}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Graph Theory Crash Course}
+
+\begin{definition}[Graphs, Paths, Connectedness]
+    A graph $G$ is an ordered pair $(V, E)$, where $V$ is a set of vertices and $E$ is a set of edges. In an undirected graph, we denote an edge between vertices $u$ and $v$ as the set $\{u, v\} \in E$, and $u$ and $v$ are said to be adjacent to each other, and the edge $\{u, v\}$ is incident with both $u$ and $v$. In a directed graph, where an edge starts from $u$ and ends at $v$, we use the ordered pair notation $(u, v) \in E$, and $u$ is said to be adjacent to $v$, and $v$ is said to be adjacent from $u$. We may also use the ordered pair notation on undirected graphs when we want to emphasize the idea of going from a vertex $u$ to a vertex $v$. A path from $u$ to $v$ in a graph is a sequence of edges $e_1, e_2, \dots, e_\ell \in E$ where $e_1 = (u, w)$ for some $w \in V$, and $e_\ell = (z, v)$ for some $z \in V$. $\ell$ is said to be the length of the path. Two vertices $u$ and $v$ are connected in an undirected graph if there exists a path between $u$ and $v$. In a directed graph, two vertices $u$ and $v$ are strongly connected if there exists a path from $u$ to $v$, and if there exists a path from $v$ to $u$. Two vertices $u$ and $v$ are semiconnected if there either exists a path from $u$ to $v$ or there exists a path from $v$ to $u$, and two vertices $u$ and $v$ are weakly connected if $u$ and $v$ are connected in the underlying undirected graph. A subset $S \subset V$ of vertices is a connected component if for all $u, v \in S$, $u$ and $v$ are connected, and similar definitions follow for strongly connected components, semiconnected components, and weakly connected components. If the graph contains exactly one connected component, then the graph is said to be connected.
+\end{definition}
+
+\begin{definition}[Cycles]
+    Let $G = (V, E)$ be a graph. $G$ contains a cycle if there exists a vertex $v \in V$ such that there exists a path of length at least 3 that starts and ends at $v$. A graph $G$ is cyclic if it contains a cycle, and conversely, $G$ is acyclic if it does not contain a cycle.
+\end{definition}
+
+\begin{definition}[Tree]
+    If $G = (V, E)$ is a connected, acyclic graph, then $G$ is a tree.  
+\end{definition}
+
+\begin{definition}[Graph Coloring]
+    Let $G = (V, E)$ be an undirected graph. $G$ is said to be $k$-colorable if there exists a function $c: V \rightarrow [k]$ such that if $u$ and $v$ are adjacent, then $c(u) \neq c(v)$.
+\end{definition}
+
+\begin{definition}[Degree of a Vertex]
+    Let $G = (V, E)$ be a graph, and let $v \in V$. The degree of vertex $v$, denoted $\deg(v)$, is the number of edges incident with $v$.
+\end{definition}
+
+\begin{definition}[Directed Acyclic Graph (DAG)]
+    We say that a directed graph $G = (V, E)$ is a directed acyclic graph (DAG), if it is acyclic.
+\end{definition}
+
+\begin{definition}[Bipartite Graph]
+    We say that an undirected graph $G = (V, E)$ is bipartite if there exists a bipartition of $V$ (i.e., there exists $V_1, V_2 \subset V$ with $V_1 \cap V_2 = \emptyset$ and $V_1 \cup V_2 = V$), such that for all $e \in E$, $e$ is incident with exactly one vertex in $V_1$ and one vertex in $V_2$.
+\end{definition}
+
+\begin{lemma}[Handshaking Lemma]
+    Let $G = (V, E)$ be an undirected graph. Then, \begin{align*}
+        \sum_{v \in V} \deg(v) = 2|E|.
+    \end{align*}
+\end{lemma}
+
+\begin{lemma}[2-colorable characterizations]
+    Let $G = (V,E)$ be a graph. Then, the following are equivalent: \begin{enumerate}
+        \item $G$ is 2-colorable.
+        \item $G$ is bipartite.
+        \item $G$ does not contain an odd length cycle.
+    \end{enumerate}
+\end{lemma}
+
+\begin{lemma}[2-colorability of Trees]
+    Let $G = (V,E)$ be a tree. Then $G$ is 2-colorable.
+\end{lemma}
+
+\begin{lemma}[Properties of Trees]
+    Let $G = (V, E)$ be a graph. Any two of the following statements imply the third, and consequently, any two of the following statements imply that $G$ is a tree. \begin{enumerate}
+        \item $G$ is connected.
+        \item $G$ is acyclic.
+        \item $|E| = |V| - 1$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{definition}[Graph Representation - Adjacency List]
+    Let $G = (V, E)$ be a graph. The \textit{adjacency list} representation of $G$, which we will denote $A_G^\ell$, is the set containing an ordered pair $(v, N(v))$ for all $v \in V$. Here, $N(v)$ denotes the neighborhood of $v$, which is the set of vertices that $v$ is adjacent to.
+\end{definition}
+
+For the following two definitions, assume $V = \{v_1, \dots, v_n\}$ and $E = \{e_1, \dots, e_m\}$.
+
+\begin{definition}[Graph Representation - Adjacency Matrix]
+    Let $G = (V, E)$ be a graph. The \textit{adjacency matrix} representation of $G$, which we will denote $A_G$, is the $n \times n$ 0-1 matrix, where $n = |V|$, such that $A_{G_{ij}} = 0$ if $v_i$ and $v_j$ are not adjacent, and $A_{G_{ij}} = 1$ if $v_i$ and $v_j$ are adjacent. Here, $A_{G_{ij}}$ is the element in the $i$th row and $j$th column of $A_G$. To concisely communicate that $A_G$ is an $n \times n$ 0-1 matrix, we can write $A_G \in \{0,1\}^{n \times n}$.
+\end{definition}
+
+\begin{definition}[Graph Representation - Incidence Matrix]
+    Let $G = (V, E)$ be a graph. The \textit{incidence matrix} representation of $G$, which we will denote $I_G$, is the $n \times m$ 0-1 matrix, where $n = |V|, m = |E|$, and $I_{G_{ij}} = 0$ if edge $e_j$ is not incident with vertex $v_i$, and $I_{G_{ij}} = 1$ if edge $e_j$ is incident with vertex $v_i$.
+\end{definition}
+
+\section{Graph Exploration}
+
+In this section, we are interested in the following problem: given a graph $G = (V, E)$ and a source vertex $s \in V$ and destination vertex $t \in V$, is there a path from $s$ to $t$? There are two primary algorithms that can answer this question effectively: breadth-first search (\textsf{BFS}) and depth-first search (\textsf{DFS}).
+
+\section{Single-Source Shortest Path (SSSP)}
+
+\section{Cycle Detection}
+
+\section{Identifying Strongly Connected Components (SCC)}
+
+\section{Topological Ordering}
+
+\end{document}

@@ -1,0 +1,410 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Symbol Shorthands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\text{lcm}}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 11: Number Theory IV}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+In this lecture, we will learn about prime numbers. Primes are important because they are often thought of as the ``building blocks'' for the natural numbers, and they give rise to the Fundamental Theorem of Arithmetic, which allows us to think of numbers in a useful way for other results and applications.
+
+\section{Prime Numbers}
+You may have heard the common saying that a prime number is a number that is only divisible by one and itself. There are many different, but equivalent ways to characterize this definition, and each one has its merits in proving useful for other results. We provide one such definition here:
+\begin{definition}
+    A natural number $p$ is said to be \textit{prime} if and only if $p$ is not the product of natural numbers less than $p$.
+\end{definition}
+
+\begin{remark}
+    Indeed, we can reason about this to make sure it aligns with what we have been told about prime numbers. Consider the contrary where $p$ is prime but can be written as the product of natural numbers less than $p$. In the case where $p = 1$, there is nothing to prove, as there are no natural numbers less than $p$. In the case where $p \geq 2$, if a number is prime, then it can only be divisible by 1 and itself. But $p$ itself cannot appear in this product, so the product in question must be just a product of ones, which can't possibly by $p$.
+\end{remark}
+
+\begin{definition}
+    A natural number $n$ is said to be \textit{composite} if and only if $n$ is the product of natural numbers less than $n$.
+\end{definition}
+
+\begin{remark}
+    You may realize that in some ways, the notion of a composite number is the negation of a prime number. This only works if you're in the universe of natural numbers, and breaks down once you get into integers, rationals, reals, etc. Another way to think about this definition for composites is that $n = ab$ for natural numbers $a, b$ such that $1 < a, b < n$.
+\end{remark}
+
+The following lemma is another way to think about primes, and it is a good exercise to come up with other lemmas that give different characterizations of the definition of primes.
+
+\begin{lemma} \label{lem:1}
+    Let $p$ be a prime number and $a$ be a natural number. Then, $\gcd(p, a) = p$ or $\gcd(p, a) = 1$.
+\end{lemma}
+
+\begin{proof}
+    We consider the set of divisors of $p$ and $a$, $D_p$ and $D_a$ (remember how we defined this from many lectures ago). $D_p = \{-p, -1, 1, p\}$. We have two cases: $p \mid a$ and $p \nmid a$. If $p \mid a$, then $p \in D_a$, so it follows that $\gcd(p, a) = p$ since $p$ is the largest divisor in $D_p$. Otherwise if $p \nmid a$, we certainly have $1 \mid p$ and $1 \mid a$, so since $p \nmid a$, the next largest divisor in $D_p$, $1$, is guaranteed to also be in $D_a$, so $\gcd(p, a) = 1$.
+\end{proof}
+
+The following is a foundational theorem, but it is important.
+
+\begin{theorem} \label{thrm:0}
+    Let $n \geq 2$ be a natural number. Then, there exists a prime $p$ such that $p \mid n$.
+\end{theorem}
+
+\begin{proof}
+    We prove this by strong induction on $n$.
+
+    Base case: $n = 2$. 2 is a prime number, so $2 \mid 2$, proving the base case.
+
+    Inductive case: Assume that for all natural numbers $j$ such that $2 \leq j \leq k$, where $k \geq 2$, there exists a prime $p_j$ such that $p_j \mid j$. We need to show there exists a prime $p$ such that $p \mid k+1$. Here, we have two cases: if $k + 1$ is prime, then taking $p = k + 1$, we have $k + 1 \mid k + 1$, so we're done. If $k + 1$ is composite, then there exist natural numbers $a, b$ such that $1 < a, b < k + 1$ and $k + 1 = ab$. In particular, $2 \leq a, b \leq k$, so by the inductive hypothesis, there exists prime $p$ such that $p \mid a$. By divisibility, $lp = a$ for some integer $l$. Multiplying by $b$ on both sides, we have $lpb = ab = k + 1$, so by divisibility $p \mid k + 1$, so we're done. Thus the inductive case holds, and by induction the theorem holds.
+\end{proof}
+
+In particular we can use this proof ``flavor'' to prove an even stronger claim, which leads us into the next section.
+
+\section{Fundamental Theorem of Arithmetic}
+We will start this section by immediately presenting the Fundamental Theorem of Arithmetic (FTA). The FTA is a uniqueness theorem, so we need to show both existence and uniqueness. As such, as will prove the FTA in three parts: existence, some lemmas that will help with the uniqueness proof, and finish it off with uniqueness.
+
+\begin{theorem}[Fundamental Theorem of Arithmetic] \label{thrm:1}
+    Let $n \geq 2$ be a natural number. Then, $n$ is either prime, or can be written as a finite product of primes - that is, there exists distinct numbers $p_1, p_2, \dots, p_m$ and natural numbers $r_1, r_2, \dots, r_m$ such that \begin{align*}
+        n = p_1^{r_1}p_2^{r_2} \dots p_m^{r_m} = \prod_{i=1}^m p_i^{r_i}.
+    \end{align*} Moreover, this product of primes is unique to every $n$ (up to permutation). That is, if $P = \{p_1, p_2, \dots, p_m\}$, $Q = \{q_1, q_2, \dots, q_s\}$, $R = \{r_1, r_2, \dots, r_m\}$, $T = \{t_1, t_2, \dots, t_s\}$, such that \begin{align*}
+        n = \prod_{i=1}^m p_i^{r_i} = \prod_{i=1}^s q_i^{t_i},
+    \end{align*} then $P = Q$, and if $p_i = q_j$, then $r_i = t_j$.
+\end{theorem}
+
+\begin{remark}
+    We note here that although we are using set notation for $P, Q, T, S$, and indeed the elements of $P$ and $Q$ are distinct, the elements of $T$ and $S$ are not necessarily distinct (e.g. two primes could have the same power). 
+\end{remark}
+
+\begin{remark}
+    We call this unique prime or product of primes of $n$ the \textit{prime factorization of $n$}. Thus, this theorem can be collapsed to say ``every natural number $n \geq 2$ has a unique prime factorization.''
+\end{remark}
+
+\begin{proof}[Proof of FTA Existence Part]
+    We follow a similar proof to Theorem \ref{thrm:0} by strong induction on $n$.
+
+    Base case: $n = 2$. $2$ is prime, so the claim holds for the base case.
+
+    Inductive case: Assume that for all $j \in \N$ such that $2 \leq j \leq k$, $k \geq 2$, that $j$ is either prime or a product of primes. We need to show that $k + 1$ is either prime or a product of primes. If $k + 1$ is prime, we're done, so we assume $k + 1$ is composite. Thus, there exist natural numbers $a, b$ such that $ 1 < a, b < k + 1 \implies 2 \leq a, b \leq k$ such that $k + 1 = ab$. By the inductive hypothesis, $a$ and $b$ are either primes or product of primes, so certainty $ab$ is a product of primes, so we're done. Thus, by strong induction, the claim holds.
+\end{proof}
+
+\begin{lemma} \label{lem:2}
+    Let $p$ be a prime number and $a, b$ be natural numbers such that $p \mid ab$. Then, $p \mid a$ or $p \mid b$.
+\end{lemma}
+
+\begin{proof}
+    Assume by contradiction $p \mid ab$, but $p \nmid a$ and $p \nmid b$. Then, there exists $k \in \Z$ such that $pk = ab$. Following the proof from Lemma \ref{lem:1}, we have that $\gcd(p, a) = 1$. By Bezout's Identity, we have there exists integer solutions to the equations $px + ay = 1$. Multiplying by $b$, we have $pbx + aby = 1$. Substituting $pk = ab$, we have $pbx + pky = b \implies p(bx + ky) = b$, so by divisibility $p \mid b$, a contradiction. Thus, the claim holds.
+\end{proof}
+
+\begin{remark}
+    We note that the proof actually shows something stronger: if $p \mid ab$ and $p \nmid a$, then $p \mid b$ must be true (and vice versa).
+\end{remark}
+
+\begin{lemma} \label{lem:3}
+    Let $p$ and $q_1, q_2, \dots, q_n$ be primes and let $k$ be a natural number such that $p \mid q_1q_2\dots q_n$. Then, $p = q_i$ for some $i \in \{1, 2, \dots, n\}$. 
+\end{lemma}
+
+\begin{proof}
+    We prove this by induction over $n$.
+
+    Base case: $n = 1$. Then, assume $p \mid q_1$ where $p, q_1$ are primes. Since $q_1$ is prime, the only natural numbers that divide it are $1$ and $q_1$, so $p = 1$ or $p = q_1$. But $p = 1$ is impossible because $p$ is prime, so $p = q_1$, proving the base case.
+
+    Inductive case: Assume for any primes $q_1, q_2, \dots, q_\ell$, where $\ell \in \N$, and prime $p$, that if $p \mid q_1q_2\dots q_\ell$, then $p = q_i$ for some $i \in \{1, 2, \dots, \ell\}$. We need to show that for any primes $r_1, r_2, \dots, r_{\ell + 1}$, such that $p'$ is prime and $p' \mid r_1r_2\dots r_{\ell+1}$, that $p' = r_i$ for some $i \in \{1, 2, \dots, \ell + 1\}$. By Lemma \ref{lem:2}, we have that since $p' \mid r_1r_2 \dots r_{\ell + 1}$, then $p' \mid r_1r_2\dots r_\ell$ or $p' \mid r_{\ell+1}$. For the latter case, using the same logic from the base case, if $p' \mid r_{\ell + 1}$, it must be that $p' = r_{\ell + 1}$, proving this case. In the former case, we have by the inductive hypothesis, $p' = r_{i}$ for some $i \in \{1, 2, \dots, \ell\}$, proving this case. Thus, the inductive case is proven, so the lemma holds by induction.
+\end{proof}
+
+\begin{proof}[Proof of FTA Uniqueness Part]
+    Suppose $P = \{p_1, p_2, \dots, p_m\}$, $Q = \{q_1, q_2, \dots, q_s\}$, $R = \{r_1, r_2, \dots, r_m\}$, $T = \{t_1, t_2, \dots, t_s\}$, such that \begin{align*}
+        n = \prod_{i=1}^m p_i^{r_i} = \prod_{i=1}^s q_i^{t_i}.
+    \end{align*} We first show that $P = Q$. We show this by showing double containment (i.e. $P \subseteq Q$ and $P \supseteq Q$). Take $p_i \in P$ to be arbitrary. Then \begin{align*}
+        n = p_i \cdot p_1^{r_1} \dots p_i^{r_i - 1} \dots p_m^{r_m} = \prod_{i=1}^s q_i^{t_i},
+    \end{align*} so by divisibility, \begin{align*}
+        p_i \mid \prod_{i=1}^s q_i^{t_i}.
+    \end{align*} By Lemma \ref{lem:3}, we have that $p_i = q_j$ for some $q_j \in Q$, thus $p_i \in Q$, so $P \subseteq Q$. A symmetric argument can be made to show $P \supseteq Q$, so $P = Q$ (and consequently, $m = s$). Now, assume that $p_i = q_j$. We need to show that $r_i = t_j$. Assume by contradiction $r_i \neq t_j$ and WLOG assume $r_i > t_j \implies r_i - t_j > 0$. Then, we have \begin{align*}
+        & p_1^{r_1} \dots p_i^{r_i} \dots p_m^{r_m} = q_1^{t_1} \dots q_j^{t_j} \dots q_m^{t_m} \\
+        \implies& p_1^{r_1} \dots p_i^{r_i - t_j} \dots p_m^{r_m} = q_1^{t_1} \dots q_{j - 1}^{t_{j-1}} q_{j+1}^{t_{j+1}} \dots q_m^{t_m} \\
+        \implies& p_i \mid q_1^{t_1} \dots q_{j - 1}^{t_{j-1}} q_{j+1}^{t_{j+1}} \dots q_m^{t_m}.
+    \end{align*} By Lemma \ref{lem:3}, we have that $p_i = q_k$ for some $k \neq j$, which by transitivity gives $q_j = q_k$ where $j \neq k$. But recall that the primes $q_1, q_2, \dots, q_m$ are distinct, so this is a contradiction. Thus, it must be the case that $r_i = t_j$, proving the uniqueness claim of the FTA.
+\end{proof}
+
+\begin{remark}
+    The power of the theorem is that it makes proving a lot of theorems about the natural numbers much more straightforward. Below is a particularly powerful theorem that connects divisibility with the FTA.
+\end{remark}
+
+\begin{theorem}[Divisibility using the FTA] \label{thrm:2}
+    Let $a \geq 2, b \geq 2$ be natural numbers and let \begin{align*}
+        a = \prod_{i=1}^k p_i^{r_i}, \text{ } b = \prod_{i=1}^m q_i^{t_i}
+    \end{align*} be the unique prime factorizations of $a$ and $b$ by the FTA. Then, $a \mid b$ if and only if for all $i \leq k$ there exists $j \leq m$ such that $p_i = q_j$ and $r_i \leq t_j$.
+\end{theorem}
+
+\begin{proof}
+    $(\implies)$ Assume $a \mid b$. Then, by divisibility there exists an integer $\ell$ such that $a\ell = b$. Moreover, $\ell \in \N$ since $a, b \in \N$. We have two cases: $a < b$ and $a = b$. In the $a = b$ case, following the uniqueness proof of the FTA we have that $q_i = t_j$ for all $p_i = q_j$, so we proceed with the $a < b$ case. Then, $\ell = \frac{b}{a} > 1$, so $\ell \geq 2$. Then, take \begin{align*}
+        \ell = \frac{\prod_{i=1}^m q_i^{t_i}}{\prod_{i=1}^k p_i^{r_i}}.
+    \end{align*} Since all $p_i, q_i$ are primes, the above expression must be of some product of power of primes, where the powers could be negative. Furthermore, since $\ell \geq 2$ is a natural number, the FTA applies to $\ell$, so $\ell$ has a unique prime factorization. Combining these two facts, it follows that $\frac{\prod_{i=1}^m q_i^{t_i}}{\prod_{i=1}^k p_i^{r_i}}$ is the unique prime factorization of $\ell$, so it follows that the powers are non-negative, i.e. there must be $q_j$ such that $p_i = q_j$ and $t_j - r_i \geq 0 \implies t_j \geq r_i$, proving this direction.
+
+    $(\impliedby)$ Assume for all $i \leq k$, that there exists $q_j$ such that $p_i = q_j$ and $r_i \leq t_j \implies t_j  - r_i \geq 0$. Then, we have \begin{align*}
+        \frac{b}{a} = \frac{\prod_{i=1}^m q_i^{t_i}}{\prod_{i=1}^k p_i^{r_i}}.
+    \end{align*} Now, let $P = \{p_1, \dots, p_k\}$, $Q = \{q_1, \dots, q_m\}$. By our assumption, $P \subseteq Q$, since for all $p_i$, there exists $q_j$ such that $p_i = q_j \in Q$. Thus, we consider the partition of $Q$ into $P$ and $Q \backslash P$, so we have \begin{align*}
+        \frac{b}{a} = \frac{\prod_{i=1}^m q_i^{t_i}}{\prod_{i=1}^k p_i^{r_i}} = \left( \prod_{q_j = p_i \in P} p_i^{t_j - r_i} \right) \left( \prod_{q_j \in Q \backslash P} q_j^{t_j} \right),
+    \end{align*} where we note that all the powers are non-negative: in the first product, $t_j - r_i \geq 0$ from earlier, and in the second product, $t_j \geq 0$ is guaranteed by the FTA. Thus, the resulting product is a natural number (which is certainly an integer), so by divisibility, $a \mid b$.
+\end{proof}
+
+\begin{remark}
+    Some of the steps of this proof are a bit informal. You can certainly define every part of the proof where the process is being discussed concisely in words, but then there's a ton of notation that can easily get mixed up.
+\end{remark}
+
+\begin{corollary}
+    Let $a, b$ be natural numbers. If $a^2 \mid b^2$, then $a \mid b$.
+\end{corollary}
+
+\begin{proof}
+    By the FTA, let $a = p_1^{r_1} \dots p_k^{r_k}$ and $b = q_1^{t_1} \dots q_m^{t_m}$ be the unique prime factorizations of $a$ and $b$. Then, $a^2 =  p_1^{2r_1} \dots p_k^{2r_k}$ and $b^2 = q_1^{2t_1} \dots q_m^{2t_m}$ (which since these are prime factorizations, by the FTA, these are the unique factorizations for $a^2$ and $b^2$). By the divisibility theorem (Theorem \ref{thrm:2}), since $a^2 \mid b^2$, we have that for all $p_i$, there exists $q_j$ such that $p_i = q_j$ and $2r_i \leq 2t_j$. Dividing by 2 on both sides, we have $r_i \leq t_j$ for each $p_i$, so again applying the divisibility theorem, we have $a \mid b$.
+\end{proof}
+
+\begin{remark}
+    Similar to Bezout's Identity in the last lecture, we can see the power of biconditional theorems in this proof.
+\end{remark}
+
+Another powerful application of the FTA is that it gives a formula for computing the greatest common divisor and least common multiple of two natural numbers. Before we dive into this theorem, we will first ``relax'' the positivity constraint on the powers of primes in the original statement of FTA to non-negativity, and as such, we can express the prime factorization of a natural number as follows:
+
+\begin{definition}[Alternative Characterization to the Prime Factorization] \label{def:1}
+    Let $n \in \N$, and let $P$ be the set of all primes. Then, the following prime factorization of $n$ is unique: \begin{align*}
+        n = \prod_{p \in P} p^{r_p},
+    \end{align*} where $r_p$ is the associated power of prime $p$, and $r_p \in \N_0$ (non-negativity, instead of strict positivity).
+\end{definition}
+
+\begin{remark}
+    Note that $n$ also no longer has to be greater than 1. Why is this?
+\end{remark}
+
+\begin{theorem}[GCD and LCM Formula] \label{thrm:3}
+    Let $a, b$ be natural numbers with unique prime factorizations \begin{align*}
+        a = \prod_{p \in P} p^{r_p}, \text{ } b = \prod_{p \in P} p^{t_p}
+    \end{align*} following the characterization of \ref{def:1}. Then, \begin{align*}
+        & \gcd(a, b) = \prod_{p \in P} p^{\min(r_p, t_p)}, \\
+        & \lcm(a, b) = \prod_{p \in P} p^{\max(r_p, t_p)}.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    We first show the result for $\gcd(a, b)$. We first note that for all $p \in P$, we observe that $\min(r_p, t_p) \leq r_p$ and $\min(r_p, t_p) \leq t_p$. Then, by the divisibility theorem, we have that $\prod_{p \in P} p^{\min(r_p, t_p)} \mid \prod_{p \in P} p^{r_p} = a$ and $\prod_{p \in P} p^{\min(r_p, t_p)} \mid \prod_{p \in P} p^{t_p} = b$, so $\prod_{p \in P} p^{\min(r_p, t_p)}$ is a common divisor of $a$ and $b$. It remains to show that this is the greatest common divisor. Assume by contradiction that it isn't. Then, we consider two cases: either the true greatest common divisor has a prime with positive power that wasn't positive in $\prod_{p \in P} p^{\min(r_p, t_p)}$, or some $p$ already with positive power has an even larger power. But in the former case, letting $p'$ be this ``new'' prime, we have that $r_{p'} \geq 1$ and $t_{p'} \geq 1$ must be true by the divisibility theorem, which means that $\min(r_{p'}, t_{p'}) \geq 1$, so it would've been in the original formula, a contradiction. In the latter case, again letting $p'$ be this prime with even larger power $s_{p'}$, we would have $s_{p'} > \min(r_{p'},t_{p'})$, but $\min(r_{p'},t_{p'}) = r_{p'}$ or $t_{p'}$, so $s_{p'} > r_{p'}$ or $s_{p'} > t_{p'}$, but this contradicts the divisibility theorem. Thus, \begin{align*}
+        \gcd(a, b) = \prod_{p \in P} p^{\min(r_p, t_p)}.
+    \end{align*} The result for the LCM follows immediately from \begin{align*}
+        \gcd(a, b)\lcm(a, b) = ab = \prod_{p \in P} p^{r_p + t_p},
+    \end{align*} and the fact that $\min(r_p, t_p) + \max(r_p, t_p) = r_p + t_p$ for all $p \in P$.
+\end{proof}
+
+\begin{remark}
+    In particular, this method gives an alternative way to the Euclidean Algorithm of computing the greatest common divisor. A good thought experiment is to ask whether this method or the Euclidean Algorithm is better for this task, or if it depends on context.
+\end{remark}
+
+\begin{remark}
+    There are a lot of different results that follow from applying the FTA or one of these important theorems. Refer to the Number Theory through Inquiry book (Chapter 2), to find examples of theorems as exercises (you'll notice that, for example, we can prove that certain numbers are irrational).
+\end{remark}
+
+\section{Infinitude of Primes}
+In the last section, we let $P$ denote the set of all primes. In this section, we show that $P$ is actually an infinite set. Notably, this is a countable infinite set, since $P \subseteq \N$, which is by definition countable. In this section we provide the exposition to prove this important result.
+
+\begin{lemma} \label{lem:5}
+    Let $n$ be a natural number. Then, $\gcd(n, n+1) = 1$.
+\end{lemma}
+
+\begin{proof}
+    By applying one step of the Euclidean Algorithm, we have $n + 1 = n + 1 \implies \gcd(n + 1, n) = \gcd(n, 1) = 1$.
+\end{proof}
+
+\begin{lemma} \label{lem:6}
+    Let $k$ be a natural number. Then, there exists a natural number $n$ such that for all $i \in \{2, 3, \dots, k\}$, we have $i \nmid k$.
+\end{lemma}
+
+\begin{proof}
+    Consider $n := k! + 1$, so $n - 1 = k! = k(k-1)(k-2) \dots(1)$. Thus, for all $i \in \{2, 3, \dots, k\}$, we have $i \mid n - 1$. By Lemma \ref{lem:5}, we have that $\gcd(n-1, n) = 1$, so it must be that for all $i \in \{2, 3, \dots, k\}$, $i \nmid n$, otherwise $i > 1$ would be a common denominator of $n - 1$ and $n$. 
+\end{proof}
+
+\begin{lemma} \label{lem:7}
+    Let $k$ be a natural number. Then, there exists a prime number larger than $k$. 
+\end{lemma}
+
+\begin{proof}
+    Consider the number $k! + 1$. It's clear that $k! + 1 > k! \geq k$ for all $k \in \N$. If $k! + 1$ is prime, we're done, so we proceed with the case that $k! + 1$ is composite. Since $k! + 1$ is a composite number, by Theorem \ref{thrm:0}, there exists a prime $p$ such that $p \mid k! + 1$. Moreover, by Lemma \ref{lem:6}, we have that for all $i \in \{2, 3, \dots, k\}$, we have that $i \nmid p$. Thus, $p \neq 2, 3, \dots, k$, and $p \neq 1$ by definition, so $p > k$, proving the claim.
+\end{proof}
+
+\begin{theorem}[Infinitude of Primes] \label{thrm:4}
+    There exist infinitely many primes.
+\end{theorem}
+
+\begin{proof}
+    Assume by contradiction there exist finitely many primes, so $P = \{p_1, p_2, \dots, p_k\}$, and let $p_k$ be the maximal element of $P$. By Lemma \ref{lem:7}, there exists a prime $p > p_k$, violating maximality of $p_k$. Thus, there are infinitely many primes.
+\end{proof}
+
+\begin{remark}
+    You'll notice that a lot of these proofs are really simple. This was a result discovered in ancient times, where there was less ``known mathematical infrastructure,'' if you will. Its elegance definitely lies in its simplicity.
+\end{remark}
+
+In some cases, we can also show the infinitude of primes of a certain form.
+
+\begin{lemma} \label{lem:8}
+    Let $r_1, r_2, \dots, r_n$ be numbers congruent to 1 modulo 4 (i.e. $r_i \equiv 1$ (mod 4) for all $i$). Then, $r_1r_2 \dots r_n \equiv 1$ (mod 4).
+\end{lemma}
+
+\begin{proof}
+    We defer this proof as a review of topics from past lectures.
+\end{proof}
+
+\begin{theorem}[Infinitude of $4k+3$ Primes]
+    There exist infinitely many primes $p$ such that $p \equiv 3$ (mod 4).
+\end{theorem}
+
+\begin{proof}
+    Assume by contradiction that there are a finite number of primes congruent to 3 modulo 4, and let $P$ be the set of primes that are congruent to 3 modulo 4. That is, $P = \{p \mid  p \text{ is prime}, p \equiv 3 \text{ (mod 4)} \}$. Since $P$ is a finite set, $P = \{p_1, \dots p_n\}$ for some finite $n$. Let $m = 4(p_1 \dots p_n) - 1$. Note that $m = 4(p_1 \dots p_n - 1) + 3$, so $m - 3 = 4(p_1 \dots p_n - 1)$. Thus, $4 \mid m - 3$, so $m \equiv 3$ (mod 4). By Lemma \ref{lem:5}, $\gcd(4p_1 \dots p_n, 4p_1 \dots p_n - 1) = \gcd(4p_1 \dots p_n, m) = 1$, and since $p_i > 1$ for all $i$, it follows that $p_i \nmid m$. Furthermore, by the FTA, $m$ has a unique prime factorization: $m = \prod_j q_j^{m_j} \implies q_j \mid m$ for all primes $q_j$. Note that $m$ is odd, so $q_j \neq 2$. Since all other primes are odd, $q_j \equiv 1$ (mod 4) or $q_j \equiv 3$ (mod 4). If $q_j \equiv 1$ for all $j$, by Lemma \ref{lem:8}, $m \equiv 1$ (mod 4), contradicts the earlier statement that $m \equiv 3$ (mod 4). Thus, there must exist some $q_j$ such that $q_j \equiv 3$ (mod 4). Since $p_i \nmid m$ for all $i$ and $q_j \mid m$, we have $q_j \neq p_i$ for all $i$, giving that $q_j \notin P$. But by definition of $P$, $q_j$ should have been in $P$, which is a contradiction. 
+\end{proof}
+
+The following is a generalization of the previous theorem, which is a really powerful and interesting theorem, but its proof is out of the scope for this course and thus won't be tested on.
+
+\begin{theorem}[Dirichlet's Theorem of Primes]
+    Let $a, b$ be coprime natural numbers. Then there exist infinitely many primes $p$ such that $p \equiv b$ (mod $a$).
+\end{theorem}
+
+\section{Special Primes}
+
+As a primer (haha, get it? prime? primer?) for this section, we give a result that will be useful for proving the next two theorems.
+
+\begin{lemma}[Geometric Sum] \label{lem:9}
+    Let $x$ be a real number and $n$ a natural number. Then, \begin{align*}
+        \sum_{i=0}^{n-1} x^i = \frac{x^n - 1}{x - 1}.
+    \end{align*}
+\end{lemma}
+
+\begin{remark}
+    An equivalent expression of this result is \begin{align*}
+        (x - 1)\sum_{i=0}^{n-1} x^i = x^n - 1.
+    \end{align*}
+\end{remark}
+
+\begin{proof}
+    The proof of this is left as an exercise.
+\end{proof}
+
+\begin{theorem} \label{thrm:5}
+    Let $n$ be a natural number. If $2^n - 1$ is prime, then $n$ is prime.
+\end{theorem}
+
+\begin{proof}
+    Let $n$ be a natural number and assume $2^n - 1$ is prime. Assume by contradiction that $n$ is composite, thus it can be written as $n = ab$, where $a,b > 1$. Then, $2^n - 1 = 2^{ab} -1 = (2^a)^b - 1$. From Lemma \ref{lem:9}, we have $(2^a)^b - 1 = (2^a - 1)((2^a)^{b - 1} + (2^a)^{b - 2} + \dots 1)$. Since $a > 1$, we have $2^a > 2$, so $2^a - 1 > 1$. Since $b > 1$, $(2^a)^{b - 1} + (2^a)^{b - 2} + \dots 1 > 1$. Thus, $(2^a)^b - 1 = 2^n - 1$ is composite, contradicting our initial assumption.
+\end{proof}
+
+\begin{theorem} \label{thrm:6}
+    Let $n$ be a natural number. If $2^n + 1$ is prime, then $n$ is a power of 2.
+\end{theorem}
+
+\begin{proof}
+    Let $n$ be a natural number and assume that $2^n + 1$ is prime. Assume by contradiction that $n$ is not a power of 2. By the Fundamental Theorem of Arithmetic, $n \neq 2^k$, so there must exist some other prime factor(s) in $n$'s prime factorization. Further, since these primes are not 2, the product of these leftover prime factors is odd. Thus, $n$ can be written as the product of a power of 2 and an odd number. Let $n = 2^km$, where $m$ is odd. Then, $2^n + 1 = 2^{2^km} + 1 = (2^{2^k} + 1)(2^{2^k(m - 1)} - 2^{2^k(m - 2)} + 2^{2^k(m - 3)} \dots -2^{2^k} + 1)$. Since $2^k \geq 1$, we have $2^{2^k} + 1 > 1$, and since $m > 1$, the second factor is also greater than 1, so $2^n + 1$ is composite, a contradiction.
+\end{proof}
+
+\begin{remark}
+    Often, when we cite the FTA and write that $n = 2^k \cdot m$, we say that $m$ is the \textit{odd part} of $n$.
+\end{remark}
+
+\begin{definition}[Mersenne Prime]
+    A \textit{Mersenne prime} is a prime of the form $2^p - 1$, where $p$ is prime (by Theorem \ref{thrm:5}).
+\end{definition}
+
+\begin{definition}[Fermat Prime]
+    A \textit{Fermat prime} is a prime of the form $2^{2^k} + 1$, where $k$ is a natural number (by Theorem \ref{thrm:6}).
+\end{definition}
+
+\begin{remark}
+    Unfortunately, the converse of Theorems \ref{thrm:5} and \ref{thrm:6} are not true. However, this does not mean that it is \textit{impossible} for the converse to happen to be true for some primes $p$ (more so for Mersenne; only 5 numbers are known to be Fermat primes). In fact, a popular method for generating really large prime numbers operates by ``guessing'' that the converse for some known prime $p$ will be true, then performing some primality test on the result. This has important applications in cryptography, which rely on the supposed hardness of finding the prime factorization of really large numbers.
+\end{remark}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We continue our discussion of Number Theory.
+  \item Specifically, we will cover congruence classes and the Chinese Remainder Theorem.
+\end{itemize}
+
+\end{document}

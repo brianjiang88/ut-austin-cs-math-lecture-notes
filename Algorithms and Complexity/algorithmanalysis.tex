@@ -1,0 +1,324 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Algorithms and Complexity}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Algorithm Analysis}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+Algorithm analysis is the formal study of algorithms, using tools from math to prove properties such as correctness and complexity. This set of notes covers the tools for proving complexity and provides proofs of correctness for each algorithm studied.
+
+\section{Asymptotic Notation}
+
+It is often infeasible to study every single, granular, operation that an algorithm does. This motivates the idea of showing that an algorithm is asymptotically efficient. Asymptotic efficiency tells us that the time a particular algorithm takes to execute with respect to input size. More precisely, it tells us how this time changes as we change the input size (usually as we increase the input size).
+
+\begin{definition}[Operations = Time]
+    In algorithm analysis, we assume that one primitive operation (which includes arithmetic of sufficiently small numbers, usually those which fit within a reasonable representation size, e.g., 64 bits) takes a fixed amount of time. Thus, the time it takes for an algorithm to run is proportional to (or linear in) the number of operations.
+\end{definition}
+
+We often use function notation to represent the number of operations with respect to input size.
+
+\begin{definition}[Time Function]
+    Let $\mathcal A$ be an algorithm. We denote $T_{\mathcal A}: \R \rightarrow \R$ to be the time function of $\mathcal A$, where the $T_{\mathcal{A}}(n)$ is the number of operations the algorithm takes on an input size of $n$.
+\end{definition}
+
+\begin{remark}  
+    In the world of computation, the only reasonable inputs to $T_{\mathcal A}$ are natural numbers, but relaxing the mathematical definition to the real numbers allows us to use more mathematical tools while maintaining what we ultimately care about.
+\end{remark}
+
+As mentioned before, it's usually infeasible to exactly determine this function. Thus, we describe $T_{\mathcal A}$ asymptotically.
+
+\begin{definition}[Big-$O$]
+    Let $f, g: \R \rightarrow \R$ be functions. We say that $f(n)$ is $O(g(n))$, or that $f(n) = O(g(n))$, if there exists constants $C > 0$ and $k > 0$ such that if $n \geq k$, then $|f(n)| \leq C|g(n)|$. 
+\end{definition}
+
+\begin{remark}
+    Note that when trying to claim that $T_{\mathcal A}$ is $O(g(n))$, we know that both the domain and co-domain are non-negative, so we can drop the absolute value. Another note is that sometimes we treat $O(g(n))$ as a family of functions, and so it might also be written $f(n) \in O(g(n))$.
+\end{remark}
+
+\begin{definition}[Big-$\Omega$]
+    Let $f, g: \R \rightarrow \R$ be functions. We say that $f(n)$ is $\Omega(g(n))$, or $f(n) = \Omega(g(n))$, if there exist constants $C > 0$ and $k > 0$ such that if $n \geq k$, then $|f(n)| \geq C|g(n)|$
+\end{definition}
+
+\begin{definition}[Big-$\Theta$]
+    Let $f, g: \R \rightarrow \R$ be functions. We say that $f(n)$ is $\Theta(g(n))$, or that $f(n) = \Theta(g(n))$, if $f(n) = O(g(n))$ and $f(n) = \Omega(g(n))$.
+\end{definition}
+
+We also have little-$o$ and little-$\omega$ notation, but we will define them once we give the limit characterizations of the previous three definitions.
+
+\begin{definition}[Limit of a Real-Valued Function (as it approaches $\infty$)]
+    Let $f: \R \rightarrow \R$. Then, we say that \begin{align*}
+        \lim_{n \rightarrow \infty} f(n) = L,
+    \end{align*} if for all $\epsilon > 0$, there exists $k \in \R$ such that if $n \geq k$, \begin{align*}
+        |f(n) - L| < \epsilon.
+    \end{align*}
+\end{definition}
+
+\begin{proposition}[Limit Characterization of Asymptotic Notation]
+    Let $f, g: \R \rightarrow \R$ be non-negative functions, and assume that $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)}$ exists in the extended, non-negative reals (that is, $\R_{\geq0} \cup \{\infty\}$). Also, assume that $f(n), g(n) \neq 0$. Then, \begin{enumerate}
+        \item $f(n) = O(g(n))$ if and only if $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} < \infty$.
+        \item $f(n) = \Omega(g(n))$ if and only if $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} > 0$.
+        \item $f(n) = \Theta(g(n))$ if and only if $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = L$ for some $L \in \R_{>0}$. 
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of 1]
+    $(\implies)$ Let $f(n) = O(g(n))$, and assume by contradiction that $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = \infty$. Then, for any real number $C > 0$, there will exist some $k$ such that $n \geq k$ gives $\frac{f(n)}{g(n)} > C \implies f(n) > Cg(n)$, violating our condition that $f(n) = O(g(n))$.
+
+    $(\impliedby)$ Let $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = C < \infty$ for arbitrary $C$. Then, by definition of the limit, taking $\epsilon = 1$, there exists $k$ such that $n \geq k$ gives \begin{align*}
+        & \left| \frac{f(n)}{g(n)} - C \right| < 1 \\
+        \implies& \frac{f(n)}{g(n)} - C < 1 \implies f(n) < (C + 1)g(n) \implies f(n) \leq (C+1)g(n),
+    \end{align*} fulfilling the definition of big-$O$.
+\end{proof}
+
+\begin{proof}[Proof of 2]
+    $(\implies)$ Let $f(n) = \Omega(g(n))$, and assume by contradiction that $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = 0$. Then, for all $\epsilon > 0$, there exists $k$ such that $n \geq k$ gives $\frac{f(n)}{g(n)} < \epsilon \implies f(n) < \epsilon g(n)$, violating the definition of big-$\Omega$.
+
+    $(\impliedby)$ Let $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} > 0$. If the limit is finite, let $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = C > 0$. Then, for $\epsilon = \frac C2$, there exists a constant $k$ such that if $n \geq k$, we have \begin{align*}
+        \left| \frac{f(n)}{g(n)} - C \right| < \frac{C}{2} \implies& -\frac C 2 < \frac{f(n)}{g(n)} - C \\
+        \implies& \frac{C}{2} g(n) < f(n) \implies \frac C 2 g(n) \leq f(n),
+    \end{align*} fulfilling the definition of big-$\Theta$. If $\lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = \infty$, then for all $C > 0$, there exists $k$ such that $n \geq k$ gives $\frac{f(n)}{g(n)} > C \implies f(n) > Cg(n) \implies f(n) \geq Cg(n)$, fulfilling the definition of big-$\Omega$.
+\end{proof}
+
+\begin{proof}[Proof of 3]
+    Combine the results of 1 and 2.
+\end{proof}
+
+Sometimes, we may wish to express that an algorithm's time complexity is strictly upper- or lower-bounded, for which we use little-$o$ and little-$\omega$.
+
+\begin{definition}[little-$o$]
+    Let $f, g: \R \rightarrow \R$ be non-negative functions and let $f(n), g(n) \neq 0$. Then, $f(n)$ is $o(g(n))$, or $f(n) = o(g(n))$, if \begin{align*}
+        \lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = 0.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[little-$\omega$]
+    Let $f, g: \R \rightarrow \R$ be non-negative functions and let $f(n), g(n) \neq 0$. Then, $f(n)$ is $\omega(g(n))$, or $f(n) = \omega(g(n))$, if \begin{align*}
+        \lim_{n \rightarrow \infty} \frac{f(n)}{g(n)} = \infty.
+    \end{align*}
+\end{definition}
+
+\section{Case Study: Sorting}
+
+\begin{definition}[Sorting Problem]
+    Consider an ordered list $\mathbf{x}$ of (for the sake of simplicity, distinct) $n$ real numbers. The sorting problem takes an input $\mathbf{x}$ and outputs $\mathbf{x}'$, which rearranges the elements of $\mathbf{x}$ such that $i < j$ if and only if $\mathbf{x}'[i] < \mathbf{x}'[j]$.
+\end{definition}
+
+\begin{definition}[Insertion Sort]
+    Let $\mathbf{x}$ be an $n$-length ordered list of real numbers. Consider the following algorithm, $\mathsf{INSSORT}$: \begin{itemize}
+        \item Set $i \gets 1$. While $i < n$: \begin{itemize}
+            \item Set $\mathsf{key} \gets \mathbf{x}[i]$, $j \gets i - 1$.
+            \item While $j \geq 0$ and $\mathsf{key} < \mathbf{x}[j]$: \begin{itemize}
+                \item $\mathbf{x}[j+1] \gets \mathbf{x}[j]$.
+                \item $j \gets j - 1$.
+            \end{itemize}
+            \item $\mathbf{x}[j+1] \gets \mathsf{key}$
+            \item $i \gets i + 1$.
+        \end{itemize}
+    \end{itemize}
+\end{definition}
+
+\begin{theorem}[Correctness of Insertion Sort]
+    $\mathsf{INSSORT}$ is correct. That is, it takes an input $\mathbf{x}$ and returns $\mathbf{x}'$ (which is the elements of $\mathbf{x}$ in sorted order).
+\end{theorem}
+
+\begin{proof}
+    We prove this by proving an equivalent loop invariant: at the end of the $i$th iteration, the first $i+1$ elements of $\mathbf{x}$ will be sorted. We show this by induction on $i$.
+
+    Base case: $i = 1$. We need to show that the first 2 elements will be sorted. There are two cases. If $\mathbf{x}[0] < \mathbf{x}[1]$, then the inner while loop will not execute, since $\mathsf{key} > \mathbf{x}[0]$, and $\mathbf{x}[1] \gets \mathbf{x}[1]$, so the first two elements remain sorted. If $\mathbf x[0] > \mathbf x[1]$, then the inner while loop will execute once and set $\mathbf{x}[1] \gets \mathbf x[0]$. The while loop will fail when $j = -1$, so $\mathbf{x}[-1 + 1] = \mathbf{x}[0] \gets \mathsf{key}$, where $\mathsf{key}$ was the old $\mathbf{x}[1]$, again resulting in the first two elements being sorted.
+
+    Inductive case: Assume at the end of the $i$th iteration that the first $i+1$ elements are sorted. Then, on iteration $i + 1$, we set $\mathsf{key} \gets \mathbf{x}[i+1]$. Observe that the inner while loop looks for the largest index $j$ such that $\mathbf{x}[i+1]$ is greater than $\mathbf{x}[j]$. Furthermore, since contiguous substrings of sorted lists are sorted, and by construction we get $\mathbf{x}[j] < \mathbf{x}[i+1] < \mathbf{x}[j+1]$, substituting $\mathbf{x}[j+1] \gets \mathbf{x}[i+1]$ and moving the rest of the elements to the right gives us the first $i+2$ elements in sorted order.
+
+    Finally, the algorithm terminates since we increment $i$ by 1 every loop iteration, and this stops when $i = n$ (i.e., there are $n - 1$ iterations). By our loop invariant, it follows that the first $n$ elements are sorted, so the entire list is sorted.
+\end{proof}
+
+\begin{theorem}[Time Complexity of $\mathsf{INSSORT}$]
+    $\mathsf{INSSORT}$, in the worst case, runs in $O(n^2)$ time.
+\end{theorem}
+
+\begin{proof}
+    Observe that for each comparison, there is $O(1)$ extra work (two variable updates), and in the best case there must be $O(1)$ comparisons. Moreover, each outside iteration has $O(1)$ extra work. Thus, it suffices to count the number of comparisons in the worst case. In the worst case, every element must be shifted to the very beginning of the list. Thus, the worst case number of comparisons is: $\sum_{i=1}^{n-1} i = \frac{n(n-1)}{2} = O(n^2)$.
+\end{proof}
+
+\begin{definition}[Binary Heap]
+    A binary heap is a data structure that represents a binary tree using an array as follows: \begin{enumerate}
+        \item An $n$-node binary tree is represented by an array with $n$ elements.
+        \item Using $0$-based indexing, the node at index 0 is the root, and for a node at index $i$, its left child is at index $2i + 1$, and its right child is at $2i + 2$. If such a child index exceeds $n - 1$, then the child does not exist.
+        \item The ``heap property'' is maintained: If the node at index $i$ is the parent of the node at index $j$, then the value stored at index $i$ is less than the value stored at index $j$.
+    \end{enumerate}
+\end{definition}
+
+We want to leverage this data structure to obtain a subquadratic sorting algorithm. The ultimate algorithm, called $\mathsf{HEAPSORT}$, achieves this, but we need to first construct and analyze a few subroutines that will ultimately be used in $\mathsf{HEAPSORT}$.
+
+\begin{definition}[Binary Heap $\mathsf{INSERT}$]
+    Given a binary heap $\mathbf{x}$ containing $n$ elements and a new value $y$, we say that inserting $y$ into $\mathbf{x}$ gives a new binary heap $\mathbf{x}'$ containing the elements of $\mathbf{x}$ and the element $y$. The following algorithm $\mathsf{INSERT}$, does this: \begin{enumerate}
+        \item Place $y$ at $\mathbf{x}[n]$.
+        \item The heap property may be violated between $\mathbf{x}[n]$ and its parent, $\mathbf{x}[\lfloor (n-1)/2 \rfloor]$.
+        \item ``Bubble $y$ up'' until the heap property is restored (i.e., swap the current node corresponding to $y$ with its parent if $y$ is less than the value of its parent).
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Correctness and Time Complexity of $\mathsf{INSERT}$]
+    $\mathsf{INSERT}$ is correct and in the worst case runs in $O(\log n)$ time, where $n$ is the size of the binary heap before the insertion.
+\end{theorem}
+
+\begin{proof}
+    Note that before the insertion, by the definition of a binary heap, $\mathbf{x}$ obeys the heap property, so every parent is less than both of its children. We have two cases: $y$ is greater than its parent, or $y$ is less than its parent. In the former case, the heap property is maintained, and no work is done, so the resulting array is still a binary heap. In the latter case, let $y'$ be the value in the parent node of $y$, and let $z$ be the value in the other child of $y'$ (if it exists). Since the heap property is violated by $y$, we have $y < y'$, and by the heap property we have $y' < z$, so by the transitive property, we have $y < z$. Thus, swapping $y$ and $y'$ restores (and maintains) the heap property for the ``sub'' binary heap with root $y$. Inductively, repeating the swap of child and parent when the heap property is violated also restores and maintains the heap property of the sub-binary heap with root $y$. Thus, at some point, either the heap property of $\mathbf{x}$ is restored before $y$ reaches the root, or $y$ reaches the root, and the heap property of $\mathbf{x}$ is restored by the induction.
+
+    For time complexity, observe that the depth of the binary tree represented by $\mathbf{x}$ is $\lceil \log n \rceil$, thus there are in the worst-case $O(\log n)$ comparisons that take place during $\mathsf{INSSORT}$. Each comparison requires $O(1)$ extra work for potential swapping; thus the entire algorithm runs in $O(\log n)$ time.
+\end{proof}
+
+\begin{definition}[Binary Heap $\mathsf{DELMIN}$]
+    Given a binary heap $\mathbf x$ containing $n$ elements and a new value $y$, we say that deleting the minimum value of $\mathbf x$ gives a new binary heap $\mathbf x'$ containing all the elements of $\mathbf{x}$ except for $\mathbf{x}$'s smallest element. The following algorithm $\mathsf{DELMIN}$, does this: \begin{enumerate}
+        \item Let $\mathbf{x}[0] \gets \mathbf{x}[n-1]$, and remove $\mathbf{x}[n-1]$ from the array.
+        \item The heap property may be violated between the new $\mathbf{x}[0]$ (root) and its children.
+        \item ``Bubble the element in $\mathbf{x}[0]$ down until the heap property is restored (swap this element with the smaller of its two children).
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Correctness and Time Complexity of $\mathsf{DELMIN}$]
+    $\mathsf{DELMIN}$ is correct and in the worst case runs in $O(\log n)$ time, where $n$ is the size of the binary heap before the deletion.
+\end{theorem}
+
+\begin{proof}
+    Observe that by the heap property, $\mathbf{x}[0]$ is necessarily the minimum element of $\mathbf{x}$, thus substituting $\mathbf{x}[n-1]$ into $\mathbf{x}[0]$ and deleting $\mathbf{x}[n-1]$ is equivalent to deleting $\mathbf{x}[0]$. If the heap property is not violated, there is nothing to prove. Thus, we proceed in the case that the heap property is violated, and let $y = \mathbf{x}[n-1]$ before the deletion. Since we swap with the smaller of the two children, we restore and maintain the heap property of the ``sub'' binary heap which ``ends'' at the level where $y$ currently is. Inductively, repeating the swap of the parent with the smaller of its two children will restore and maintain the heap property of the ``sub'' binary heap that ends at the next level. Thus, at some point, either the heap property of $\mathbf x$ will be restored before $y$ reaches the leaf level, or $y$ reaches the leaf level, in which case the induction restores the heap property of $\mathbf x$.
+
+    For time complexity, observe that the depth of the binary tree represented by $\mathbf x$ is $\lceil \log n \rceil$; thus there are in the worst case $O(\log n)$ comparisons that take place during $\mathsf{DELMIN}$ (at each level, two children are compared). Each comparison requires $O(1)$ extra work for potential swapping; thus, the entire algorithm runs in $O(\log n)$ time.
+\end{proof}
+
+\begin{definition}[Heap Sort]
+    Let $\mathbf{x}$ be a list of $n$ real numbers. Consider the following algorithm, $\mathsf{HEAPSORT}$. \begin{itemize}
+        \item Initialize an empty binary heap $\mathbf y$.
+        \item For $i \in [n]$, $\mathbf{y} \gets \mathsf{INSERT}(\mathbf{y}, \mathbf{x}[i])$
+        \item For $i \in [n]$, $\mathbf{x}[i] \gets \mathsf{DELMIN}(\mathbf{y})$.
+        \item Return $\mathbf{x}$.
+    \end{itemize}
+\end{definition}
+
+\begin{theorem}[Correctness of Heap Sort]
+    $\mathsf{HEAPSORT}$ is correct.
+\end{theorem}
+
+\begin{proof}
+    After the first loop, $\mathbf{y}$ is populated with the elements of $\mathbf{x}$, and by the correctness of $\mathsf{INSERT}$, $\mathbf{y}$ is a binary heap. Since $\mathbf{y}$ is a binary heap, the correctness of $\mathsf{DELMIN}$ repopulates $\mathbf{x}$ with its elements in ascending order.
+\end{proof}
+
+\begin{theorem}[Time Complexity of Heap Sort]
+    The time complexity of $\mathsf{HEAPSORT}$ is $O(n\log n)$.
+\end{theorem}
+
+\begin{proof}
+    Observe that the initialization and return steps of $\mathsf{HEAPSORT}$ take $O(n)$ time. Each loop does $n$ iterations of an $O(\log n)$ operation, so each loop takes $O(n \log n)$ time. Since $n \log n$ dominates $n$, the resulting time complexity for $\mathsf{HEAPSORT}$ is $O(n \log n)$. 
+\end{proof}
+
+\begin{remark}
+    We can speed up the construction of the binary heap by filling $\mathbf{y}$ with the elements of $\mathbf x$ in arbitrary order, and ``heapify'' the subtrees rooted at indices $n - 1, n - 2, \dots, 0$. This results in a construction that takes $O(n)$ time. Nonetheless, the runtime of $\mathsf{HEAPSORT}$ remains $O(n\log n)$, due to the cost of $\mathsf{DELMIN}$.
+\end{remark}
+
+\begin{theorem}[Lower-Bound on Complexity of Comparison-Based Sorting]
+    Any deterministic comparison-based sorting algorithm, in the worst-case, uses $\Omega(n \log n)$ comparisons.
+\end{theorem}
+
+\begin{proof}
+    For a list of $n$ elements, there exist $n!$ permutations, and any such algorithm must determine the unique permutation that corresponds to the given input.
+
+    Let $S_i$ denote the set of permutations consistent with the first $i$ comparisons made by such an algorithm; we note that while $|S_i| > 1$, the algorithm cannot terminate. Since there are two outcomes for any comparison, there is always a possible outcome such that $|S_{i+1}| \geq |S_i|/2$. 
+
+    Inductively, it follows that the worst-case number of comparisons is $\log n!$. Using the inequality $n! \geq (n/2)^{n/2}$, taking logs we get $\log n! \geq \frac n2 \log \frac n2$, which results in the desired $\Omega(n \log n)$ lower bound.
+
+    Moreover, Stirling's approximation gives $n! = \sqrt{2 \pi n} (n/e)^{n} (1 + O(1/n))$, thus $\log n! = (1 - o(1))n \log n$ (i.e. $\log n!$ behaves asymptotically like $n \log n$).
+\end{proof}
+
+\end{document}

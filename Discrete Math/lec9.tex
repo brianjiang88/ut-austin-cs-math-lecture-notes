@@ -1,0 +1,468 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 9: Relations and Equivalence Classes}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+In this section, we discuss relations and equivalence classes. Intuitively, relations give us a way to analyze which elements of a set are ``related'' to each other.
+
+\section{Relations}
+
+\begin{definition}[Binary Relation]
+    Let $S$ be a set. Then, a \textit{binary relation} $R \subseteq S \times S$ can be defined on $S$, where for all $(s, t) \in R$, the proposition $sRt$ is true. Otherwise if $(s, t) \in (S \times S) \backslash R$, $sRt$ is false. We say $s$ is related to $t$ with respect to $R$ if $sRt$ holds true.
+\end{definition}
+
+\begin{remark}
+    $sRt$ is simply notation that has become the standard for most relations. This notation is called \textit{in-set} notation.
+\end{remark}
+
+\begin{remark}
+    We also remark that some of our binary operators are a type of binary relation - so this mathematical structure officially allows us to formally define operators that we have been using in all of the past lectures.
+\end{remark}
+
+We will first look at some examples of relations to get us familiar with thinking about the definition.
+
+\begin{example}
+    The following are binary relations: $=$, $\equiv$ (both logical equivalence and modular congruence), $<$, $\land$, $\lor$, $\implies$, $\iff$, $\mid$. Determine suitable sets for which these relations are defined on, and give a mathematical definition for all of them.
+\end{example}
+
+\begin{solution}
+    We give the following mathematical definitions.
+    \begin{enumerate}
+        \item $=$ is defined on $\mathbb{R} \times \mathbb{R}$. We can define equals on arbitrary $(x, y) \in \mathbb{R} \times \mathbb{R}$ by saying that $x = y$ if and only if $x$ and $y$ are the same element in $\mathbb{R}$. We note that the $=$ relation is arguably the most primitive of the relations, so we usually just think about $=$ in the natural way.
+        \item $\equiv$ (logical equivalence). We can define $\equiv$ on the set of all propositions $\mathcal{P}$, i.e. for all $(p, q) \in \mathcal{P} \times \mathcal{P}$, we have $p \equiv q$ if and only if their truth tables match. As a corollary, the logical operators $\land$, $\lor$, $\implies$, and $\iff$ can be defined as $pRq \equiv T$ (or its corresponding truth table column induces a tautology).
+        \item $\mid$ (divides). We can define $\mid$ on the set of integers, and we have $a \mid b$ if and only if $ak = b$ for some integer $k$.
+        \item $\equiv$ (congruence)> We can define $\equiv$ on the set of integers, and we have $a \equiv b$ (mod $n$) if and only if $n \mid a - b$.
+        \item $<$ (less than). We first define $<$ on the natural numbers, by saying $a < b$ if and only if $b - a \in \mathbb{N}$. We can extend this to integers and rational numbers, and it also applies to the real numbers.
+    \end{enumerate}
+\end{solution}
+
+\begin{remark}
+    The relation $<$ is special in that if it satisfies additional properties (trichotomy: only one of $a < b$, $a = b$, and $a > b$ is true, where $a > b \iff b < a$, and transitivity: $a < b, b < c \implies a < c$), then the set it is defined on is an ordered set - a useful tool in analysis.
+\end{remark}
+
+\begin{remark}
+    You may also see that sometimes it can be tricky coming up with definitions for these! Intuitively, these relations are so simple, but when you really get granular in the ``what does this actually mean?'' the answers can be quite nontrivial.
+\end{remark}
+
+We continue by generalizing relations outside of the binary world.
+
+\begin{definition}[$n$-ary relation]
+    Let $S$ be a set and $n \in \mathbb{N}$. An $n$-ary relation $R \subseteq S \times S \times \dots \times S = S^n$ (where there are $n$ $S$'s, and $S^n$ is an informal shorthand), can be defined on $S$. The $n$-tuple $(s_1, s_2, \dots, s_n) \in S^n$ is in $R$ if the propositions $R(s_1, s_2, \dots, s_n) \equiv T$, where the proposition is written in \textit{preset/predicate} notation. We have special names for special cases of $n$: \begin{enumerate}
+        \item A $1$-ary relation is called a \textit{unary relation}.
+        \item A $2$-ary relation is called a \textit{binary relation}.
+        \item A $3$-ary relation is called a \textit{ternary relation}.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    An example of an unary relation we've seen is the logical not ($\lnot$) operator.
+\end{remark}
+
+\begin{example}
+    Consider the ternary relation $R$ defined on $\mathbb{N}$ that states $R(x, y, z) := x + y + z < 10$. Determine if the following triples are in $R$: \begin{enumerate}
+        \item $(1, 3, 3)$
+        \item $(2, 7, 2)$
+        \item $(10, 0, 0)$
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    The following are solutions to the above examples. \begin{enumerate}
+        \item Yes, in $R$.
+        \item No, not in $R$.
+        \item No, not in $R$.
+    \end{enumerate}
+\end{solution}
+
+We also note that relations need not be defined on a single set. Sometimes, it might be useful to relate elements in two different sets.
+\begin{definition}[Generalized Binary Relation]
+    Let $A, B$ be sets. The \textit{binary relation} $R \subseteq A \times B$ can be defined on $A$ and $B$, where $(x, y) \subseteq A \times B$ is in $R$ if and only if $xRy$ is true.
+\end{definition}
+
+\begin{remark}
+    It is a useful exercise to determine what the definition should look like for a generalized $n$-ary relation.
+\end{remark}
+
+\begin{example}
+    The $\in$ operator is a relation. Determine the sets it is defined on.
+\end{example}
+
+\begin{solution}
+    We let $U$ be a universal set. Then, the relation $\in$ is defined on $U$ and $\mathcal{P}(U)$.
+\end{solution}
+
+\begin{remark}
+    Intuitively, the following statement $x \in S$ only makes sense when $x$ is some \textit{legal} element, i.e., it's in the universal set, and $S$ is some \textit{legal} set, i.e., it must be a subset of the universal set.
+\end{remark}
+
+We continue this section by giving some alternate representations of relations, since the Cartesian Product method can be a bit abstract and hard to visualize.
+
+\begin{remark}
+    Before we start, I want to note that this is not a linear algebra course, and Graph Theory will be a topic later in the lecture notes. That being said, I think it's important to give these representations so that you have a high-level picture of them, and we will revisit (at least the graph representation) later in the course.
+\end{remark}
+
+\begin{definition}[Matrix Representation of a Binary Relation]
+    Let $R$ be a relation on $A = \{a_1, a_2, \dots, a_n\}$ and $B = \{b_1, b_2, \dots, b_m\}$. Then, we can define a 0-1 $n \times m$ matrix $M$, where \begin{align*}
+        & M_{ij} = \begin{cases}
+            1 & \text{if $(a_i, b_j) \in R$}, \\
+            0 & \text{if $(a_i, b_j)\notin R$}.
+        \end{cases}
+    \end{align*} $M$ is called a \textit{matrix representation} of $R$.
+\end{definition}
+
+\begin{definition}[Graph Representation of a Binary Relation]
+    Let $R$ be a relation on $A = \{a_1, a_2, \dots, a_n\}$ and $B = \{b_1, b_2, \dots, b_m\}$. Then, we can define a directed graph $G = (V, E)$ with vertex set $V$ and edge set $E$, where $V = A \cup B$ and $E = R$ (i.e. there is an edge from $a_i$ to $b_j$, denoted identically as the ordered pair $(a_i, b_j)$ if $(a_i, b_j) \in R$.
+\end{definition}
+
+\begin{example}
+    Consider the relation $R$ defined on $A = \{3, 5\}$ and $B = \{1, 2, 3, \dots, 10\}$ such that $R := \{(a, b) \in A \times B \mid (a \mid b)\}$. Give a matrix representation for $R$.
+\end{example}
+
+\begin{solution}
+    The following $M$ is a matrix representation of $R$. \begin{align*}
+        M = \left( \begin{array}{cccccccccc} 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \end{array} \right).
+    \end{align*}
+\end{solution}
+
+\begin{remark}
+    This is an analog of FizzBuzz, which is the standard coding problem that it used as a practice test for companies who do software engineering OAs in their hiring process. 
+\end{remark}
+
+\begin{example}
+    Consider the relation $R$ defined on $A = \{1, 2, 3, 4, 5\}$, where $R := \{(a, b) \in A \times A \mid a \equiv b \text{ (mod } 2)\}$.
+\end{example}
+
+\begin{solution}
+    The following is a graph that models this relation.
+    \begin{center}
+
+        \begin{tikzpicture}
+
+              % Draw pentagon nodes using polar coordinates (72° apart)
+              \foreach \i in {1,...,5} {
+                \node[circle, draw, fill=white, inner sep=4pt] 
+                  (\i) at ({90 + (\i-1)*72}:2cm) {\i};
+              }
+            
+              % Draw edges between consecutive nodes
+            \foreach \i/\j in {1/3, 2/4, 3/5, 5/1} {
+                \draw[-{latex}, bend left=10] (\i) to (\j);
+                \draw[-{latex}, bend left=10] (\j) to (\i);
+            }
+
+            \foreach \i/\angle in {1/90, 2/162, 3/234, 4/306, 5/18} {
+  \draw[-{latex}] (\i) edge [loop, in={\angle-30}, out={\angle+30}, looseness=8] (\i);
+}
+
+    \end{tikzpicture}
+    \end{center}
+\end{solution}
+
+We wrap up this section by defining some properties that we can use to describe certain (binary) relations.
+
+\begin{definition}[Reflexivity]
+    Let $R$ be a binary relation on set $S$. We say that $R$ is \textit{reflexive} if for all $s \in S$, $sRs$. is true.
+\end{definition}
+
+\begin{definition}[Symmetry]
+    Let $R$ be a binary relation on set $S$. We say that $R$ is \textit{symmetric} if for all $s, t \in S$, if $sRt$, then $tRs$.
+\end{definition}
+
+\begin{definition}[Antisymmetric]
+    Let $R$ be a binary relation on set $S$. We say that $R$ is \textit{antisymmetric} if for all $s, t \in S$, if $aRb$ and $bRa$, then $a = b$.
+\end{definition}
+
+\begin{definition}[Transitivity]
+    Let $R$ be a binary relation on set $S$. We say that $R$ is \textit{transitive} if for all $s, t, u \in S$, if $sRt$ and $tRu$, then $sRu$.
+\end{definition}
+
+We defer most proofs of these properties on certain relations to the next section, where this theory is put together in a very nice way. We will, however, provide an example of an antisymmetric relation.
+
+\begin{example}
+    Consider the relation $\leq$ on the set $\mathbb{Z}$. Prove that $\leq$ is antisymmetric.
+\end{example}
+
+\begin{proof}
+    Let $a, b \in \mathbb{Z}$ be arbitrary, and assume that $a \leq b$ and $b \leq a$. It follows immediately that $a = b$, otherwise one of the assumptions would be false.
+\end{proof}
+
+\begin{example}
+    $\subseteq$ and $\mid$ (divides relation) are also antisymmetric.
+\end{example}
+
+\begin{proof}
+    We defer the proof of these as an exercise.
+\end{proof}
+
+\section{Equivalence Classes}
+We begin our discussion of equivalence classes by defining a special type of relation.
+
+\begin{definition}[Equivalence Relation]
+    Let $R$ be a binary relation on a set $A$. We say that $R$ is an equivalence relation if $R$ is reflexive, symmetric, and transitive.
+\end{definition}
+
+\begin{remark}
+    The simplest example of an equivalence relation is $=$. In fact, it is defined so that it is reflexive, symmetric, and transitive.
+\end{remark}
+
+This also brings us to our first theorems about some of the relations we've seen far.
+
+\begin{theorem}
+    The congruence operator $\equiv$ with respect to modulo $n$, where $n \in \mathbb{N}$, is an equivalence relation on $\mathbb{Z}$. 
+\end{theorem}
+
+\begin{proof}
+    We prove this by showing that congruence is reflexive, symmetric, and transitive.
+
+    1. We need to show that for all $x \in \mathbb{Z}$, $x \equiv x$ (mod $n$). Indeed, starting from the fact that $x = x$, we have $x - x = 0 = 0(n)$. Thus, by definition of divisibility, $n \mid x - x$, so by definition of congruence, $x \equiv x$ (mod $n$).
+
+    2. We need to show that if $a \equiv b$ (mod $n$), then $b \equiv a$ (mod $n$). Let $a, b \in \mathbb Z$ be arbitrary and assume that $a \equiv b$ (mod $n$). By definition of congruence, we have $n \mid a - b$. Thus, there exists an integer $k$ such that $nk = a - b$. Multiplying by -1 on both sides, we have $n(-k) = b - a$. Since $k \in \mathbb{Z}$, $-k \in \mathbb{Z}$, so by definition of divisibility, $n \mid b - a$. Thus, by definition of congruence, $b \equiv a$ (mod $n$).
+
+    3. We need to show that if $a \equiv b$ (mod $n$) and $b \equiv c$ (mod $n$), then $a \equiv c$ (mod $n$). Let $a, b, c \in \mathbb{Z}$ and assume that $a \equiv b$ (mod $n$) and $b \equiv c$ (mod $n$). By definition of congruence, $n \mid a - b$ and $n \mid b - c$. By definition of divisibility, there exist integers $k, l$ such that $nk = a - b$ and $nl = b - c$. Combining the two equations, we have $nk + nl = a - b + b - c = a - c \implies n(k+l) = a - c$. Since $k, l \in \mathbb{Z}$, $k+l \in \mathbb{Z}$ by closure of integers under addition. By definition of divisibility, $n \mid a - c$, and by congruence, $a \equiv c$ (mod $n$).
+
+    Since congruence is reflexive, symmetric, and transitive, it follows that congruence is an equivalence relation.
+\end{proof}
+
+\begin{example} \label{ex:1}
+    Consider the relation $\sim$ on $\mathbb Z \backslash \{0\}$, defined as follows: For all $x, y \in \mathbb{Z} \backslash \{0\}$, $x \sim y$ if and only if $x \cdot y > 0$. Prove that $\sim$ is an equivalence relation.
+\end{example}
+
+\begin{proof}
+    We show that $\sim$ is reflexive, symmetric, and transitive.
+
+    1. Let $x \in \mathbb{Z} \backslash \{0\}$. Then, $x \cdot x = x^2 \geq 0$, where equality holds only when $x = 0$, which isn't possible, thus $x^2 > 0$, giving us $x \sim x$.
+
+    2. Let $x, y \in  \mathbb{Z} \backslash \{0\}$ be arbitrary, and assume that $x \sim y$. By definition of $\sim$, $x \cdot y > 0$. Note that $x \cdot y = y \cdot x$, so $y \cdot x > 0$, thus by definition of $\sim$, $y \sim x$.
+
+    3. Let $x, y, z \in  \mathbb{Z} \backslash \{0\}$ be arbitrary, and assume that $ x \sim y$ and $y \sim z$. By definition of $\sim$, $x \cdot y > 0$ and $y \cdot z > 0$. Since multiplying two positive numbers gives a positive number, $xy^2z > 0$. Dividng both sides by $y^2 > 0$, we get that $xz > 0$. Thus, $x z > 0$, so by definition of $\sim$, $x \sim z$.
+
+    Since $\sim$ is reflexive, symmetric, and transitive, $\sim$ is an equivalence relation.
+\end{proof}
+
+\begin{example}
+    Show that $\leq$ defined on $\mathbb{Z}$ is reflexive and transitive, but not symmetric, thus proving that $\leq$ is not an equivalence relation. Use the definition that $x \leq y$ if and only if $y - x \in \mathbb{N}_0$.
+\end{example}
+
+\begin{proof}
+    We show that $\leq$ is reflexive and transitive.
+
+    1. Let $x \in \mathbb{Z}$ be arbitrary. Then, $x = x$, so $x \leq x$, giving us that $\leq$ is reflexive.
+
+    2. Let $x, y, z \in \mathbb{Z}$ be arbitrary, and assume that $x \leq y$ and $y \leq z$. Then by definition of $\leq$, we have $y - x \in \mathbb{N}_0$ and $z - y \in \mathbb{N}_0$ Thus, $z - y + y - x = z - x \in \mathbb{N}_0$, since the non-negative integers are closed under addition. Thus, $x \leq z$ by definition of $\leq$, so $\leq$ is transitive.
+
+    3. However, $\leq$ is not symmetric. Consider the counterexample of $x = 1$ and $y = 2$. $1 \leq 2$, but $2 \leq 1$ is false.
+\end{proof}
+
+\begin{remark}
+    We note that to simply show that something is not an equivalence relation, you only need to show that one of the three conditions (reflexivity, symmetry, and transitivity) fail, and you can prove this by providing a counterexample. Thus, the earlier parts of the proof were unnecessary, but a good way to practice proofs.
+\end{remark}
+
+Sometimes, we would like to analyze which elements are related to each other in an equivalence relation. This motivates the following definition.
+
+\begin{definition}[Equivalence Class]
+    Let $R$ be an equivalence relation defined on set $S$, and let $a \in S$. Then, the \textit{equivalence class of a}, or the class of $a$, with respect to $R$ is denoted by $[a] \subseteq S$, and defined as such: \begin{align*}
+        [a] := \{s \in S \mid sRa\}.
+    \end{align*} In other words, it is the set of elements in $S$ that are related to $a$.
+\end{definition}
+
+We note that by this definition, for all elements $a \in S$, we have that $[a]$ is an equivalence class. Many of these, however, end up being the same set. So when we say that we are interested in the equivalence classes of $S$ with respect to $R$, we really mean the \textit{distinct} equivalence classes.
+
+To prove that $[a]$ is indeed an equivalence class, the strategy is to usually choose an arbitrary element of $[a]$ and show that $sRa$.
+
+\begin{lemma} \label{lem:1}
+    Let $R$ be an equivalence relation on set $S$, and let $a, b \in S$. If $aR b$, then $[a] = [b]$.
+\end{lemma}
+
+\begin{proof}
+    Let $a, b \in S$ be arbitrary and assume $aRb$. We prove this by showing containment in both sides.
+
+    1. Let $x \in [a]$ be arbitrary. By definition of $[a]$, $x Ra$. Since $aRb$, by transitivity of $R$, we have $xRb$. Thus, by definition of $[b]$, $x \in [b]$, so by definition of subsets, $[a] \subseteq [b]$.
+
+    2. Let $x \in[b]$ be arbitrary. By definition of $[b]$, $xRb$. Since $aRb$, by symmetry of $R$, $bRa$, and by transitivity of $R$, we have $xRa$. Thus, $x \in [a]$, so by definition of subsets, $[b] \subseteq [a]$.
+
+    Thus, $[a] = [b]$, proving the claim.
+\end{proof}
+
+\begin{remark}
+    When we are reasoning about the distinct equivalence classes, we are free to choose whichever $a \in S$ we want for listing $[a]$. We can think of our choice of $a$ as a ``representative'' of the equivalence class. Often, we try to choose the ``simplest'' representatives possible.
+\end{remark}
+
+\begin{example}
+    Consider the $=$ relation on the $\mathbb{N}$. Give all of the equivalence classes with respect to $=$.
+\end{example}
+
+\begin{solution}
+    We claim that with respect to $=$, we have that for all $n \in \mathbb{N}$, $[n] = \{n\}$. Indeed, this follows from the definition of $=$. Thus, the equivalence classes are $[1], [2], [3], \dots$.
+\end{solution}
+
+\begin{example}
+    Consider the $\sim$ relation from Example \ref{ex:1}, defined on $\mathbb{Z} \backslash \{0\}$. Determine the equivalence classes with respect to $\sim$.
+\end{example}
+
+\begin{solution}
+    We have that $[1] = \{x \mid x > 0\}$ and $[-1] = \{x \mid x < 0\}$ are the equivalence classes with respect to $\sim$. Indeed, take $x \in [1]$, thus, $x > 0 \implies x(1) > 0 \implies x \sim 1$. Similarly, take $x \in [-1]$, thus $x < 0 \implies x(-1) > 0 \implies x \sim -1$.
+\end{solution}
+
+\begin{remark}
+    But how do we prove these are the only equivalence classes? Certainly it is all great in the world that we can find these equivalence relations, but to claim that there are no more without proof seems fishy. To prove this, we introduce the last major concept of this lecture.
+\end{remark}
+
+\begin{definition}[Partition]
+    Let $S$ be a set. Then, $P \subseteq \mathcal{P}(S)$ is a \textit{partition} of $x$ if the following conditions are true: \begin{enumerate}
+        \item The elements of $P$ (which are subsets of $S$) are \textit{pairwise disjoint}. That is, if $A, B \in P$ such that $A \neq B$, then $A \cap B = \emptyset$.
+        \item The union of all the subsets in $P$ give all of $S$: \begin{align*}
+            \bigcup_{A \in P} A = S.
+        \end{align*}
+    \end{enumerate}
+    In the special case where $|P|=2$, then we call $P$ a \textit{bipartition}. In this case, we often denote a bipartition as an ordered pair rather than a set, and claim that while $(A, B)$ and $(B, A)$ are not the same partition, they are the same up to \textit{isomorphism}.
+\end{definition}
+
+\begin{remark}
+    Intuitively, if you try to visualize a set as a region in space, then a partition kind of looks like you cut the set up into separate pieces. Putting the pieces back together, similar to a jigsaw puzzle, gives you the entire set, and also similar to a jigsaw puzzle, none of the pieces overlap.
+\end{remark}
+
+The following key result is the reason why we were initially able to claim that we have found all equivalence classes.
+\begin{theorem}\label{thrm:1}
+    Let $R$ be an equivalence relation on set $S$. Then, the set of equivalence classes with respect to $R$ form a partition of $S$. Conversely, if $P \subseteq \mathcal{P}(S)$ is a partition of $S$, there exists an equivalence relation $R$ where the set of equivalence classes is exactly $P$.
+\end{theorem}
+
+\begin{proof} 
+    We prove the first claim. Let $R$ be an equivalence relation on set $S$, and consider $P$ defined to be the set of equivalence classes with respect to $R$. Thus, we need to show that the subsets in $P$ are pairwise disjoint, and their union gives all of $S$
+
+    1. Let $A, B \in S$, and assume that $A \neq B$. Since $A$ and $B$ are equivalence classes, they have the form $[a]$ and $[b]$ respectively, where $a$ and $b$ are representatives. We first claim that $aRb$ is false. Indeed, by Lemma \ref{lem:1}, if $aRb$ is true, then $[a] = [b]$, contradicting our assumption that $[a] = A \neq B = [b]$. Now, we show that $[a] \cap [b] = \emptyset$. Assume by contradiction there exists a element $x \in [a] \cap [b]$. Thus, $x \in [a]$ and $x \in [b]$, so $xRa$ and $xRb$. By symmetry of $R$, $aRx$, and by transitivity, $aRb$, which contradicts the claim we showed earlier. Thus, elements of $P$ are pairwise disjoint.
+
+    2. Now, we need to show that $\bigcup_{A \in P} A = S$. Clearly, $\bigcup_{A \in P} A \subseteq S$, since any element in a equivalence class is a legal element when invoking relation $R$, which is defined on $S$. Thus, we need to show $S \subseteq \bigcup_{A \in P} A$. Let $s \in S$ be arbitrary. By reflexivity of $R$, $xRx$, so $x \in [x] \in P$, so by definition of union, $x \in \bigcup_{A \in P} A$. Thus, $S = \bigcup_{A \in P} A$.
+
+    Thus, the equivalence classes with respect to $R$ give a partition of $S$.
+
+    Conversely, let $P$ be some arbitrary partition of $S$. Define the relation $R$ where $xRy$ if and only if $x, y \in A$ for some $A \in P$. Clearly, $x$ and $x$ belong to the same $A$, so $xRx$ implies $R$ is reflexive. To some symmetry, assume $xRy$. Thus, $x, y \in A \implies y, x \in A$, so $yRx$. To show transitivity, let $xRy$ and $yRz$. Thus, $x, y \in A$, $y, z \in A$. Thus, $x, z \in A$, so $x Rz$. Thus, $R$ is an equivalence relation.
+\end{proof}
+
+\begin{corollary}
+    If $[a]$ and $[b]$ are two separate equivalence classes, i.e. $[a] \neq [b]$, then $[a] \cap [b] = \emptyset$.
+\end{corollary}
+
+\begin{proof}
+    See proof of Theorem \ref{thrm:1}.
+\end{proof}
+
+\begin{example}
+    Consider the congruence modulo 5 relation on $\mathbb Z$. Determine the equivalence classes with resepct to this relation and prove the correctness of your claim.
+\end{example}
+
+\begin{solution}
+    We claim that $[0], [1], [2], [3], [4]$ are the equivalence relations with respect to this relation, where $[i] := \{x \in \mathbb{Z} \mid x \equiv i \text{ (mod 5)}\}$. We now prove the correctness of this claim. \begin{proof}
+        We first show that each of these are equivalence relations. That is, we need to show that an arbitrary $[i]$ is an equivalence class. This follows immediately from the definition of $R$.
+
+        It remains to show that these equivalence classes form a partition of $\mathbb{Z}$. We first show that for arbitrary $[i], [j]$ such that $i \neq j$, $[i] \cap [j] = \emptyset$. Assume by contradiction, that there exists an $x \in \mathbb{Z}$ such that $x \in [i] \cap [j]$. Then, $x \in [i]$ and $x \in [j]$, so by definition $x \equiv i$ (mod $5$) and $x \equiv j$ (mod $5$). Then, $5 \mid x - i$ and $5 \mid x - j$ by definition of definition of divisibility, there exist integers $k, l$ such that $5k = x - i$ and $5l = x - j$. Thus, $x = 5k + i$ and $x = 5l + j$, where $0 \leq i, j \leq 4$. By the uniqueness part of the Division Algorithm, it follows that $k = l$ and $i = j$, but we initially assumed $i \neq j$, a contradiction. Thus, $[i] \cap [j] = \emptyset$. 
+        
+        Now, let $x \in \mathbb{Z}$ be arbitrary. By the Division Algorithm, there exist integers $q, r$, where $0 \leq r \leq 4$, such that $x = 5q + r$. Then, $x - r = 5q$, so by definition of divisibility, $5 \mid x - r$, and by definition of congruence, $x \equiv r$ (mod $5$). Then, by definition, $x \in [r]$, where $r = 0, 1, 2, 3$ or $4$. In any case, $x \in [0], [1], [2], [3]$ or $[4]$, so by definition of union, $x \in \bigcup_{i=0}^4 [i]$, so $\bigcup_{i=0}^4 [i] \supseteq \mathbb{Z}$. $\bigcup_{i=0}^4[i] \subseteq \mathbb{Z}$ follows immediately since $R$ is defined on $\mathbb{Z}$ so any element in an equivalence class is an integer.
+
+        Thus, $[0], [1], [2], [3], [4]$ form a partition of $\mathbb{Z}$, so these are the only equivalence relations with respect to $R$.
+    \end{proof} 
+\end{solution}
+
+\begin{remark}
+    The existence and uniqueness of the Division Algorithm is the key result that allows us to obtain what we call \textit{congruence classes} in Number Theory. We will study congruence classes in later lectures when we discuss residue systems.
+\end{remark}
+
+Hopefully, I made true to my promise that this lecture was significantly less intense than the past few.
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We continue our discussion of Number Theory.
+  \item Specifically, we will discuss the Euclidean Algorithm for computing GCD, Bezout's Identity, and Linear Diophantine equations.
+\end{itemize}
+
+\end{document}

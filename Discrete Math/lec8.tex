@@ -1,0 +1,586 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 8: Strong and Structural Induction, Recurrences}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+This lecture builds on Induction from previous lecture. This is one of my favorite lectures since it touches upon a lot of different topics in Math and Computer Science.
+
+\section{Strong Induction}
+Recall that in the inductive step of mathematical induction, we only assume the preceding $k$ when trying to prove the theorem for $k+1$. Sometimes, this is not a strong enough assumption to prove the theorems that we would like to prove. This is where strong induction comes in handy.
+
+\begin{theorem}[Strong Induction]
+    Let $\forall n \in \mathbb{N}, P(n)$ be a theorem. This theorem is true if the following are true: \begin{enumerate}
+        \item Base case(s): $P(1), P(2), \dots, P(b)$ are true.
+        \item Inductive step: $(\forall j \in \mathbb{N}, 1 \leq j \leq k, k \geq b, P(j)) \implies P(k+1)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let $Q(n) := \forall k \in \{1, 2, \dots, n\}, P(k)$ be a predicate. We first establish that $\forall n \in \mathbb{N}, P(n) \iff \forall n \in \mathbb{N}, Q(n)$.
+
+    ($\implies$) Assume $\forall n \in \mathbb{N}, P(n)$. Then, taking $n$ to be arbitrary, clearly the $P(n)$ holds true for all elements in $\{1, 2, \dots, n\}$, so by definition of $Q$, $Q(n)$ holds. Since $n$ was arbitrary, $\forall n \in \mathbb{N}, Q(n)$ is true.
+
+    ($\impliedby$) Assume $\forall n \in \mathbb{N}, Q(n)$ is true. Let $n$ be arbitrary, Thus, $P(1), P(2), \dots, P(n)$ are all true. Since $n$ was arbitrary, generalizing on $P(n)$ we have $\forall n \in \mathbb{N}, P(n)$ is true.
+
+    Now, assume the above two conditions hold. In the first case, we have that $\bigwedge_{i=1}^b P(i) \equiv Q(b)$, and in the second case, we have that $\bigwedge_{j=1}^kP(j) \equiv Q(k)$, $k \geq b$, so $Q(k) \implies P(k+1)$. We claim that this allows us to conclude $Q(k) \implies Q(k+1)$. Indeed,
+    \begin{align*}
+        Q(k) \implies Q(k + 1) &\equiv Q(k) \implies (Q(k) \land P(k+1)) \\
+        &\equiv \lnot Q(k) \lor (Q(k) \land (P(k+1)) \\
+        &\equiv (\lnot Q(k) \lor Q(k)) \land (\lnot Q(k) \lor P(k+1)) \\
+        & \equiv T \land (Q(k) \implies P(k+1)) \\
+        &\equiv T \land T \equiv T.
+    \end{align*} Thus, by the theorem of mathematical induction, we have the conditions to conclude $\forall n \in \mathbb{N}, Q(n)$, which we showed earlier is equivalent to $\forall n \in \mathbb{N}, P(n)$.
+\end{proof}
+
+\begin{lemma}
+    Let $f: \mathbb{N} \rightarrow \mathbb{N}$ be recursively-defined as follows: \begin{align*}
+        & f(1) = 1, f(2) = 2, \\
+        & f(n) = 5f(n-1) - 6 f(n-2), n > 2.
+    \end{align*} Then, $f(n) = 2^{n-1}$.
+\end{lemma}
+
+\begin{proof}
+    We strongly induct over $n$.
+
+    Base cases: $n = 1$, $n = 2$. We need to show that $f(1) = 2^0$ and $f(2) = 2^1$. Indeed, $f(1) = 1 = 2^0$, and $f(2) = 2 = 2^1$.
+
+    Inductive case: Assume for all $j\in \mathbb{N}$ such that that $1 \leq j \leq k$, where $k \geq 2$, $f(j) = 2^{j-1}$. We need to show that $f(k+1) = 2^k$. Starting from the LHS, we have: \begin{align*}
+        f(k+1) = 5f(k) - 6f(k-1) = 5 \cdot 2^{k-1} - 6 \cdot 2^{k-2} &= 5 \cdot 2^{k-1} - 3 \cdot 2 \cdot 2^{k-2} \\
+        &= 5 \cdot 2^{k-1} - 3 \cdot 2^{k-1} = 2 \cdot 2^{k-1} = 2^k.
+    \end{align*} Thus, by strong induction, the lemma holds.
+\end{proof}
+
+\begin{lemma}
+    Consider the equation $3x + 4y = n$. Then, for all $n \in \mathbb{N}$ such that $n \geq 6$, there exist non-negative integer solutions $x, y$ to the equation.
+\end{lemma}
+
+\begin{proof}
+    We strongly induct over $n$.
+
+    Base cases: $n = 6, 7, 8$, We need to show there exist non-negative integers $x, y$ such that $3x + 4y = n$. Indeed, $3(2) + 4(0) = 6, 3(1) + 4(1) = 7,$ and $3(0) + 4(2) = 8$.
+
+    Inductive case: Assume that $\forall j \in \mathbb{N}$ such that $6 \leq j \leq k$, where $k \geq 8$, that there exists non-negative integer solutions $x$ and $y$ to the equation $3x + 4y = j$. We need to show that there exists integer solutions to $3x + 4y = k+1$. Note that since $k \geq 8$, $k - 2 \geq 6$, so by the inductive hypothesis, there exist integer solutions, call them $x_0, y_0$ such that $3x_0 + 4y_0 = k - 2$. Adding 3 to both sides, we have $3x_0 + 3 + 4y_0 = 3(x_0 + 1)+ 4y_0 = k + 1$. Thus, we have integer solutions $x = x_0 + 1, y = y_0$ to the equation $3x + 4y = k + 1$. Thus, by strong induction, the claim holds.
+\end{proof}
+
+\begin{example}
+    Imagine you are playing a game where you have $n$ stones in a single pile, and you start with 0 points. The only legal move in the game is to split any pile into two smaller piles, and you may not remove stones from the game (e.g. if your original pile had $m$ stones, the two smaller piles after splitting have $p$ stones and $q$ stones, where $m = p + q$). Piles may not merge after splitting. Each split accrues $pq$ points, where $p$ and $q$ are the number of stones in each pile after splitting. The game ends when every single stone is in its own pile (i.e. there are $n$ piles of stones, with 1 stone in each pile). Prove that no matter how you choose your splits, the total points accrued at the end of the game is always $\frac{n(n-1)}{2}$.
+\end{example}
+
+\begin{proof}
+    We strongly induct over $n$.
+
+    Base case: $n = 1$. We need to show that at the end of a 1-stone game, we have $\frac{1(1-1)}{2}$ points. Indeed, the game ends immediately after starting since the one stone is in its own pile, so we accrue $0 = \frac{0}{2} = \frac{1(0)}{2} = \frac{1(1-1)}{2}$ points.
+
+    Inductive step: Assume that for all $j \in \mathbb{N}$ such that $1 \leq j \leq k$, where $k \geq 1$, that a $j$-stone game will always accrue $\frac{j(j-1)}{2}$ points. We need to show that for a $k+1$-stone game, we always accrue $\frac{(k+1)(k)}{2}$ points. Since we are allowed to split in any way, let us arbitrarily split the $k+1$-stone pile into a $p$-stone pile and a $q$-stone pile $p,q \in \mathbb{N}$ be arbitrary such that $p + q = k + 1$. Note that $p, q \geq 1$, which also means that $p, q \leq k$. Thus, by the inductive hypothesis, the amount of points accrued from these piles is $\frac{p(p-1)}{2}$ and $\frac{q(q-1)}{2}$ points respectively. Additionally, the split from $k+1$-stones to $p$-stone and $q$-stone piles accrued $pq$ points. Thus, the total number of points accrued in this game will be \begin{align*}
+        \frac{p(p-1)}{2} + \frac{q(q-1)}{2} + pq &= \frac{p^2 - p + q^2 - q + 2pq}{2} \\
+        &= \frac{p^2 + 2pq + q^2 - p - q}{2} \\
+        &= \frac{(p + q)^2 - (p + q)}{2} \\
+        &= \frac{(k+1)^2 - (k+ 1)}{2} = \frac{(k + 1)(k + 1 -1)}{2} = \frac{(k+1)(k)}{2}.
+    \end{align*} Thus, by strong induction, the claim holds.
+\end{proof}
+
+\begin{remark}
+    We note that in this example, we only have one base case. This is an easy mistake of strong induction: it isn't always necessarily to have multiple base cases.
+\end{remark}
+
+Before we go into the next example, we first quickly define another mathematical structure: sequences.
+
+\begin{definition}[Sequence]
+    A \textit{sequence}, denoted $\{a_n\}_{n=1}^\infty$ is a function $f: \mathbb{N} \rightarrow S$, where $S$ is a set. Instead of using function notation, we often use \textit{subscript notation} instead. For example, if we choose to use $a$ as our sequence, we have that $a_n := f(n)$. Each element $a_n$ is called a \textit{term}, and specifically $a_n$ is the $n$th term. We may define sequences explicitly and recursively similar to how we define functions. In general, $S = \mathbb{R}$, but in other branches of math, it might be useful to define sequences of vectors, or other structures instead of numbers.
+\end{definition}
+
+Really, the notion of a sequence is just another way to represent functions, but they are helpful notation in branches of math like analysis.
+
+\begin{lemma}
+    Let $\{\mathcal{F}_n\}_{n=1}^\infty$ be the $2\times2$ matrix sequence defined as follows. \begin{align*}
+        \mathcal{F}_n := \left( \begin{array}{cc} F_{n+3} & F_{n+2} \\ F_{n+1} & F_n \end{array} \right),
+    \end{align*} where $\{F_n\}_{i=1}^\infty$ is the Fibonacci sequence defined as follows. \begin{align*}
+        & F_1 = 0, F_2 = 1, \\
+        & F_n = F_{n - 1} + F_{n - 2}, n > 2.
+    \end{align*} Then, $\det(\mathcal{F}_n) = (-1)^{n}$.
+\end{lemma}
+
+Note, recall that the determinant of a $2\times2$ matrix $A = \left( \begin{array}{cc} a & b \\ c & d \end{array} \right)$, is $\det(A) = ad - bc$.
+
+\begin{proof}
+    We strongly induct on $n$.
+
+    Base cases: $n=1$ and $n = 2$. We first show that $\det( \mathcal{F}_1) = (-1)^1.$ Indeed \begin{align*}
+        \det(\mathcal{F}_1) = F_4F_1 - F_3F_2 &= (F_3 + F_2)F_1 - (F_2 + F_1)F_2 \\
+        &= (F_2 + F_1 + F_2)F_1 - (F_2 + F_1)F_2 \\
+        &= (1 + 0 + 1)(0) - (1 + 0)(1) = -1 = (-1)^1.
+    \end{align*} We next show that $\det( \mathcal{F}_2) = (-1)^2.$ Indeed, \begin{align*}
+        \det(\mathcal{F}_2) = F_5F_2 - F_4F_3 &= (F_4 + F_3)F_2 - (F_3 + F_2)(F_2 + F_1) \\
+        &= (F_3 + F_2 + F_2 + F_1)F_2 - (F_2 + F_1 + F_2)(F_2 + F_1) \\
+        &= (F_2 + F_1 + F_2 + F_2 + F_1)F_2 - (F_2 + F_1 + F_2)(F_2 + F_1) \\
+        &= (3)(1) - (2)(1) = 1 = (-1)^2.
+    \end{align*}
+
+    Inductive step: Assume for all $j \in \mathbb{N}$ such that $1 \leq j \leq k$, $k \geq 2$, that $\det(\mathcal{F}_j) = (-1)^j$. We need to show that $\det(\mathcal{F}_{k+1}) = (-1)^{k+1}$. Starting from LHS, we have \begin{align*}
+        \det(\mathcal{F}_{k+1}) &= F_{k+4}F_{k+1} - F_{k+3}F_{k+2} \\
+        &= (F_{k+3} + F_{k+2})(F_k + F_{k-1}) - (F_{k+2} + F_{k+1})(F_{k+1} + F_{k}) \\
+        &= (F_{k+3}F_k + F_{k+2}F_{k} + F_{k+3}F_{k-1} + F_{k+2}F_{k - 1}) \\
+        &\hspace{0.5cm} -(F_{k+2}F_{k+1} + F_{k+1}F_{k+1} + F_{k+2}F_{k} + F_{k+1}F_{k}).
+    \end{align*} Canceling like terms and grouping, we have \begin{align*}
+        &= F_{k+3}F_k - F_{k+2}F_{k+1} + F_{k+3}F_{k-1} + F_{k+2}F_{k-1} - F_{k+1}F_{k+1} + F_{k+1}F_{k} \\
+        &= (-1)^k + F_{k+3}F_{k-1} + F_{k+2}F_{k-1} - F_{k+1}F_{k+1} + F_{k+1}F_{k} \\
+        &= (-1)^k + (F_{k+2} + F_{k+1})(F_{k - 1}) + F_{k+2}F_{k-1} - F_{k+1}F_{k+1} - F_{k+1}F_{k} \\
+        &= (-1)^k + F_{k+2}F_{k-1} + F_{k+1}F_{k-1} + F_{k+2}F_{k-1} - F_{k + 1}F_{k+1} - F_{k + 1}F_k,
+    \end{align*} where the $(-1)^k$ comes from the inductive hypothesis. After grouping, \begin{align*}
+        &= (-1)^k + F_{k+2}F_{k-1} - F_{k + 1}F_k + F_{k+1}F_{k-1} + F_{k+2}F_{k - 1} - F_{k+1}F_{k+1} \\
+        &= (-1)^k + (-1)^{k-1} + F_{k+1}F_{k-1} + F_{k+2}F_{k - 1} - F_{k+1}F_{k+1} \\
+        &= F_{k+1}F_{k-1} + F_{k + 2}F_{k-1} - F_{k+1}(F_k + F_{k-1}) \\
+        &= F_{k+1} F_{k-1} + F_{k+2}F_{k-1} - F_{k+1}F_k- F_{k+1}F_{k - 1}.
+    \end{align*} Finally, applying the inductive hypothesis and canceling like terms, we have \begin{align*}
+        &= (-1)^{k-1} = (-1)^2(-1)^{k-1} = (-1)^{k+1}.
+    \end{align*} Thus, by strong induction, the lemma holds.
+\end{proof}
+
+\begin{remark}
+    This definitely is a lot of hairy, tedious algebra. However, it's a good way to practice manipulating algebraic terms to get things into a form that you can work with (e.g. canceling, applying the inductive hypothesis). Just be careful!
+\end{remark}
+
+\begin{lemma}
+    Let $n$ be a non-negative integer. Prove that there always exists a set $S \subseteq \mathbb{N}_0$ such that \begin{align*}
+        n = \sum_{s \in S} 2^s.
+    \end{align*}
+\end{lemma}
+
+\begin{proof}
+    We strongly induct over $n$.\\
+
+    Base case: $n = 0$. We need to show that there exists $S \subseteq \mathbb{N}_0$ such that $0 = \sum_{s \in S} 2^s$. Indeed, take $S = \emptyset$. There is nothing to sum, so the RHS is 0.
+
+    Inductive step: Assume for all $j \in \mathbb{N}$, such that $0 \leq j \leq k$, where $k \geq 0$, there exists a set $S_j \subseteq \mathbb{N}_0$ such that $j = \sum_{s \in S_j} 2^s$. We need to show that there also exists a set $S \subseteq \mathbb{N}_0$ such that $k+1 = \sum_{s \in S} 2^s$. We consider two cases: $k+1$ is odd, and $k+1$ is even.
+
+    Case 1: $k+1$ is odd. Then, $k$ is even. We claim that $0 \notin S_k$. Indeed, if $0 \in S_k$, then $k = 2^0 + \sum_{s \in S\backslash \{0\}} 2^s$, where the latter term is even since every term of the sum is even, implying that $k$ is odd, a contradiction. We claim that $S := S_k \cup \{0\}$ is witness to the claim. Indeed, \begin{align*}
+        \sum_{s \in S_k \cup \{0\}} 2^s = \sum_{s \in S^k} 2^s + 2^0 = k + 2^0 = k + 1.
+    \end{align*} Case 2: $k+1$ is even. Then, $\frac{k+1}{2}$ is an integer. Since $k \geq 0$, $k+1 \geq 1$, so $\frac{k+1}{2} \geq \frac{1}{2} \geq 0$. Also, $\frac{k + 1}{2} < k + 1$, so $\frac{k+1}{2} \leq k$. Thus, by the inductive hypothesis, we have that $S_{\frac{k+1}{2}} \subseteq \mathbb{N}_0$ is a set such that $\frac{k+1}{2} = \sum_{s \in S_{\frac{k+1}{2}}} 2^s$. We claim that $S:= \{1 + s \mid s \in S_{\frac{k+1}{2}}\}$ is witness to the claim. Indeed, \begin{align*}
+        \sum_{s \in S} 2^s = \sum_{s \in S_{\frac{k+1}{2}}} 2^{s+1} = 2 \sum_{s \in S_{\frac{k+1}{2}}} 2^{s} = 2( \frac{k+1}{2}) = k + 1.
+    \end{align*} Thus, by strong induction, the claim holds.
+\end{proof}
+
+\begin{remark}
+    The essence behind this lemma is that any natural number can be written as the sum of distinct powers of 2. This is the fundamental theory behind how computers work, as computers encode information as $0$s and $1$s!
+\end{remark}
+
+\section{Structural Induction}
+The idea behind structural induction is that instead of showing a universal theorem over the natural numbers, we want to show a universal theorem over a recursively-defined set. The following is the framework for structural induction, which for this class we will take for granted (without proof).
+
+\begin{definition}[Structural Induction]
+    Let $\forall s \in S, P(s)$ be a theorem on a recursively-defined set, where the recursive definition of $S$ follows the following framework: \begin{enumerate}
+        \item $x_0 \in S$, where $x_0$ is the basis element.
+        \item If $x \in S$, then $x' \in S$.
+    \end{enumerate} Then, we have the following \textit{structural induction} framework, which is sufficient for proving the theorem: \begin{enumerate}
+        \item $P(x_0)$ is true.
+        \item $\forall x \in S, P(x) \implies P(x')$, where $x'$ follows by running one recursive step in the definition of $S$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    Note that if we replace $S$ with the recursive definition of $\mathbb{N}$, we get exactly the theorem of mathematical induction.
+\end{remark}
+
+We begin with a theorem about full binary trees.
+
+\begin{theorem}
+    Let $T$ be a full binary tree. Then, $n(T) \leq  2^{h(T) + 1} - 1$.
+\end{theorem}
+
+\begin{proof}
+    We induct over $T$, and prove the result for all $T \in \mathcal{T}$ (the set of full binary trees).
+
+    Base case: $T = (\{v\}, \emptyset)$. We need to show that $n(T) \leq 2^{h(T) + 1} - 1$. Note that by the basis definition of $n(T)$ and $h(T)$, we have $n(T) = 1$ and $h(T) = 0$. Plugging into the inequality we can verify that $1 \leq 2^{0 + 1} - 1 = 1$.
+
+    Inductive step: Let $T_1, T_2 \in \mathcal{T}$ be arbitrary, and assume that $n(T_1) \leq 2^{h(T_1) + 1} - 1$ and $n(T_2) \leq 2^{h(T_2) + 1} - 1$. We need to show that $n(T_1 \cdot T_2) \leq 2^{h(T_1 \cdot T_2) + 1} - 1$. Recall that the recursive definitions for $n(T)$ and $h(T)$ give us $n(T_1 \cdot T_2) = n(T_1) + n(T_2) + 1$, and $h(T) = \max(h(T_1), h(T_2)) + 1$.  Then, \begin{align*}
+        n(T_1 \cdot T_2) = n(T_1) + n(T_2) + 1 &\leq 2^{h(T_1) + 1} - 1 + 2^{h(T_2) + 1} - 1 + 1 \\
+        &\leq 2^{\max(h(T_1), h(T_2)) + 1} + 2^{\max(h(T_1), h(T_2)) + 1} - 1 \\
+        &= 2^{\max(h(T_1), h(T_2)) + 1 + 1} - 1 = 2^{h(T_1 \cdot T_2)  + 1} - 1,
+    \end{align*} where the first inequality comes from the inductive hypothesis, and the second comes from the fact that $h(T_1), h(T_2) \leq \max(h(T_1), h(T_2))$. Thus, by structural induction, the theorem holds.
+\end{proof}
+
+\begin{example}
+    We are interested in full binary trees that contain integer values in their nodes. We can think of a vertex (or node) $v$ in this tree as a 3-tuple $v = (x, l, r)$, where $x \in \mathbb{Z}$, and $v$ is adjacent to $l$ and $r$, which are the left vertex and right vertex, respectively. Note: if $v$ is a leaf, then it's representation can be written as $v = (x, \textrm{null}, \textrm{null})$.
+    
+    We are interested in finding out what is the maximum value stored in a full binary tree. The following function hopes to achieve this:
+    \begin{algorithm}
+        \caption{Hopefully calculates the maximum value in a full binary tree $T$ which has root $n$}
+        \begin{algorithmic}[1]
+            \Function{\textit{MAX}}{$n$}
+                \If{$n.l \textrm{ is null and } n.r \textrm{ is null}$}
+                    \State $\textbf{return } n.x$
+                \Else
+                    \State $maxLeft \gets MAX(n.l)$
+                    \State $maxRight \gets MAX(n.r)$
+                    \State $maxSubTrees \gets \max(maxLeft, maxRight)$
+                    \State $\textbf{return } \max(maxSubTrees, n.x)$
+                \EndIf
+            \EndFunction
+        \end{algorithmic}
+    \end{algorithm} \begin{note}
+    The $\max$ function (lowercase), takes two integer arguments $a$ and $b$. $\max(a, b)$ returns $a$ if $a > b$ and $b$ otherwise.
+    \end{note} Using structural induction, prove that the above algorithm indeed correctly computes the maximum value for any full binary tree.
+\end{example}
+
+\begin{proof}
+    We induct over $T \in \mathcal{T}$, the set of full binary trees.
+
+    Base case: $T = (\{v\}, \emptyset)$. We need to show that the algorithm computes the maximum of the tree correctly. Clearly, the max value in the tree is the only value in the tree at vertex $v$, which we will call $v.x$. Thus, we need to show that the algorithm computes $v.x$ correctly for input $T$. Indeed, it checks that $v$ has no left and child children, and returns $v.x$ correct.
+
+    Inductive step: Assume for arbitrary $T_1, T_2 \in \mathcal{T}$, that the algorithm computes $MAX(T_1)$ and $MAX(T_2)$, that is $MAX(T_1)$ is indeed the maximum value in $T_1$, and likewise for $T_2$. We need to show that the algorithm returns $MAX(T_1 \cdot T_2)$ correctly, that is $MAX(T_1\cdot T_2)$ indeed computes the maximum value in $T_1 \cdot T_2$ correctly. We have three cases: the maximum value is in $T_1$, the maximum value is in $T_2$, and the maximum value is in the root of $T_1 \cdot T_2$, which will we call $v$. Indeed, the function correctly obtains the values of all three of these and gives the largest of the three. Thus, by structural induction, the algorithm is correct.
+\end{proof}
+
+The following example is a brief exposure to automata theory and formal languages.
+\begin{example}
+    We define the binary alphabet $\Sigma = \{0, 1\}$, and we define the set of all binary strings $\Sigma^*$ recursively as follows: \begin{enumerate}
+        \item Basis: $\epsilon \in \Sigma^*$, where $\epsilon$ is the empty string.
+        \item Recursive Step: If $\alpha \in \Sigma$ and $s \in \Sigma^*$, then $\alpha s, s \alpha \in \Sigma^*$. Here, the ``multiplicative'' notation represents string concatenation.
+    \end{enumerate} We also define the language $L \subseteq \Sigma^*$ as a set of strings recursively as follows: \begin{enumerate}
+        \item Basis: $\epsilon, 0, 1\in L$.
+        \item Recursive Step: If $s \in L$, then $0s0, 1s1 \in L$. 
+    \end{enumerate}
+
+    We also define the string reversal function $R: \Sigma^* \rightarrow \Sigma^*$ recursively as follows: \begin{enumerate}
+        \item Basis: $R(\epsilon) = \epsilon$. 
+        \item Recursive Step: $R(\alpha s) = R(s)\alpha$, and $R(s \alpha) = \alpha R(s)$, where $\alpha \in \Sigma$ and $s \in \Sigma^*$.
+    \end{enumerate} Prove that for all $s \in L$, $s$ is a palindrome. That is, show that $R(s) = s$.
+\end{example}
+
+\begin{proof}
+    We induct over $s \in L$.
+
+    Base case: We need to show $R(\epsilon) = \epsilon$, $R(0) = 0$, and $R(1) = 1$.  The first follows immediately from the basis step of the reversal function. We prove the $R(0) = 0$ claim, and $R(1) = 1$ follows similarly. We note that $0 = 0\epsilon = \epsilon0$, so definition of reversal, $R(0) = R(\epsilon0) = 0 R(\epsilon) = 0\epsilon = 0$.
+
+    Inductive step: Let $s \in L$ be arbitrary, and assume that $R(s) = s$. We need to show that $R(0s0) = 0s0$ and $R(1s1) = 1s1$. We show the $R(0s0) = 0s0$ claim and the other claim follows similarly. $R(0s0) = 0R(0s) = 0R(s)0 = 0s0$, where the first two steps come from the recursive reversal definition, and the last comes from the inductive hypothesis. Thus, by structural induction, the original claim holds.
+\end{proof}
+
+We wrap up this section with a proof for the polynomial remainder theorem.
+\begin{example}
+    Let $\mathcal{P}$ be the set of real-value coefficient polynomials. We give a recursive definition for $\mathcal{P}$. \begin{enumerate}
+        \item Basis: $a \in \mathbb{R}$ and the variable $x$ are polynomials. That is, $p(x) = a, q(x) = x \in \mathcal{P}$.
+        \item Recursive Step: If $p_1(x), p_2(x) \in \mathcal{P}$, then $p_1(x) + p_2(x), p_1(x)p_2(x) \in \mathcal{P}$. (Closure of polynomials under addition and multiplication)
+    \end{enumerate}
+\end{example}
+
+\begin{theorem}[Polynomial Remainder Theorem]
+    Let $p(x) \in \mathcal{P}$ be a polynomial, and $a \in \mathbb{R}$. There exists another polynomial $q(x) \in \mathcal{P}$, such that \begin{align*}
+        p(x) = (x - a) q(x) + p(a).
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    We induct over $p(x) \in \mathcal{P}$.
+
+    Base case: $p(x) = a$ and $p(x) = x$. We need to show the existence of $q(x)$ as witness to the claim.
+
+    In the case of $p(x) = a$, we claim that $q(x) = 0$ is witness to the claim. Indeed, \begin{align*}
+        (x - a)q(x) + p(a) = (x-a)(0) + a = a = p(x).
+    \end{align*}
+
+    In the case of $p(x) = x$, we claim that $q(x) = 1$ is witness to the claim. Indeed, \begin{align*}
+        (x - a)q(x) + p(a) = (x - a)(1) + a = x = p(x).
+    \end{align*} Inductive step: Let $p_1(x), p_2(x)$ be arbitrary polynomials, and assume there exist polynomials $q_1(x)$ and $q_2(x)$ such that \begin{align*}
+        & p_1(x) = (x-a)q_1(x) + p(a), \\
+        & p_2(x) = (x-a)q_2(x) + p(a).
+    \end{align*} We need to show that there exists a polynomial $q(x)$ such that both \begin{align*}
+        & p_1(x) + p_2(x) = (x - a)q(x) + p_1(a) + p_2(a), \\
+        & p_1(x)p_2(x) = (x - a)q(x) + p_1(a)p_2(a).
+    \end{align*} We proceed with the first claim. $p_1(x) + p_2(x)$. Indeed, \begin{align*}
+        p_1(x) + p_2(x) &= (x - a)q_1(x) + p_1(a) + (x-a)q_2(x) + p_2(a) \\
+        &= (x - a)(q_1(x) + q_2(x)) + p_1(a) + p_2(a),
+    \end{align*} where $q(x) := q_1(x) + q_2(x)$ is a polynomial by closure of polynomials under addition.
+
+    For the second claim, we have \begin{align*}
+        p_1(x)p_2(x) &= ((x -a )q_1(x) + p_1(a))((x-a)q_2(x) + p_2(a)) \\
+        &= (x-a)(x - a)q_1(x)q_2(x) + (x - a)(p_1(a)q_2(x) + p_2(a)q_1(x)) + p_1(a)p_2(a) \\
+        &= (x-a)[(x - a)q_1(x)q_2(x) + p_1(a)q_2(x) +p_2(a)q_1(x)] + p_1(a)p_2(a),
+    \end{align*} where $q(x) := (x - a)q_1(x)q_2(x) + p_1(a)q_2(x) +p_2(a)q_1(x)$ is a polynomial by closure of polynomials under addition and multiplication. Thus, by structure induction, the theorem holds.
+\end{proof}
+
+\section{Recurrences}
+
+\begin{definition}[Recurrence Relation]
+    A \textit{recurrence relation} is simply a recursively-defined function.
+\end{definition}
+
+\begin{remark}
+    Then why are we studying these again? These are important in applications to giving meaningful, concise definitions to important patterns. We also take this section to explore techniques to find explicit, closed-forms for these functions. Such techniques are considered methods to \textit{solve} recurrence relations.
+\end{remark}
+
+\begin{remark}
+    Another thing to note is that we may switch between function and sequence notation for ease of readability.
+\end{remark}
+
+\begin{definition}[Linear Recurrence Relation] \label{def:1}
+    The following function $f: \mathbb{N} \rightarrow \mathbb{R}$ is a \textit{linear recurrence relation} if the recursive definition follows the following framework: \begin{align*}
+        & f(1) = y_1, f(2) = y_2, \dots, f(k) = y_k, \\
+        & f(n) = a_1f(n - 1) + a_2f(n - 2) + \dots + a_kf(n - k), \text{ where $n > k$}.
+    \end{align*} Often, the basis terms are called the \textit{initial conditions} for the recurrence.
+\end{definition}
+
+We give the following two techniques for solving recurrence relations with a single linear term. These recurrences are often called \textit{first-order recurrences}.
+
+\begin{definition}[Telescoping]
+    Consider a recurrence relation of the following form: \begin{align*}
+        & a_1 = c, \\
+        & a_n = a_{n - 1} + g(n),
+    \end{align*} where $g: \mathbb{N} \rightarrow \mathbb{R}$. Then, the following technique, called telescoping, is able to derive the closed form for $a_n$. \begin{align*}
+        a_n &= a_n - a_{n - 1} + a_{n - 1} - a_{n - 2} + a_{n - 2} - \dots - a_1 + a_1 \\
+        &= a_1 + \sum_{i=2}^n a_i - a_{i - 1} = c + \sum_{i=2}^{n} g(i).
+    \end{align*} We are then able to prove that this is the correct closed-form, usually by induction.
+\end{definition}
+
+\begin{example}
+    Find and prove the closed-form of the following recurrence: \begin{align*}
+        & a_1 = 4, \\
+        & a_n = a_{n-1} + n.
+    \end{align*}
+\end{example}
+
+\begin{solution}
+    Using the telescoping technique, we have that \begin{align*}
+        a_n = 4 + \sum_{i=2}^n i = 3 + \sum_{i=1}^n i = 3 + \frac{n(n+1)}{2}.
+    \end{align*} We defer the proof of correctness as an exercise.
+\end{solution}
+
+\begin{definition}[Iteration]
+    Consider a recurrence relation of the following form: \begin{align*}
+        &a_1 = c_1,\\
+        &a_n = c_2a_{n - 1} + g(n),
+    \end{align*} where $g: \mathbb{N} \rightarrow \mathbb{R}$. Then, the following technique, called \textit{iteration} or \textit{iterating the recurrence}, is able to derive the closed form for $a_n$. \begin{align*}
+        a_n &= c_2a_{n-1} + g(n) \\
+        &= c_2(c_2 a_{n-2} + g(n)) + g(n) \\
+        &= c_2(c_2 (c_2 a_{n-3} + g(n)) + g(n)) + g(n) \\
+        &= \dots \\
+        &= c_2(c_2(c_2(\dots c_2(c_1) + g(n)) + \dots) + g(n)) + g(n)) + g(n) \\
+        &= c_2^{n-1}c_1 + \sum_{i=0}^{n-2} c_2^{i} \cdot g(n-i).
+    \end{align*}
+\end{definition}
+
+\begin{remark}
+    This is definitely my least-favorite method to solve a recurrence since it is so messy. In fact, while writing this I made several mistakes and had to correct a lot of things.
+\end{remark}
+
+\begin{example}
+    Find and prove the closed-form for the following recurrence: \begin{align*}
+        &a_1 = 4, \\
+        &a_n = 2a_{n-1} + 3n.
+    \end{align*}
+\end{example}
+
+\begin{solution}
+    By iterating the recurrence, we have that \begin{align*}
+        a_n &= 2a_{n-1} + 3n \\
+        &= 2(2a_{n-2} + 3(n-1)) + 3n \\
+        &= 2(2(2a_{n-3} + 3(n - 2)) + 3(n - 1) + 3n \\
+        &= \dots\\
+        &= 2(2(2(\dots(2(4) + 3(2)) + \dots) + 3(n - 2)) + 3(n - 1)) + 3n. \\
+        &= 2^{n-1}(4) + 3\sum_{i=0}^{n-2} 2^{i}(n - i) = 2^{n-1}(4) + 3n \sum_{i=0}^{n-2} 2^i - 3\sum_{i=0}^{n -2} i\cdot 2^i \\
+        &= 2^{n-1}(4) + 3n(2^{n - 1} - 1) - 3((n-3) 2^{n - 1} + 2) \\
+        &= (3n - 3(n-3) + 4)2^{n-1} - 3n - 6 = 13(2^{n-1}) - 3n - 6.
+    \end{align*} Here, we used the geometric sum result and the result that $\sum_{i=0}^{m} i \cdot 2^i = 2 + (m - 1)2^{m+1}$. We defer the latter results proof as a good exercise in induction. We now prove the correctness of the formula.
+
+    \begin{proof}
+        We induct on $n$.
+
+        Base case: $n = 1$. We need to show that $a_1 = 13(2^{0}) - 3(1) - 6$. Indeed, $a_1 = 4 = 13- 3 - 6 = 13(2^0) - 3 - 6$.
+
+        Inductive case: Let $k \in \mathbb{N}$ and assume that $a_k = 13(2^{k-1}) - 3k - 6$. We need to show that $a_{k+1} = 13(2^{k}) - 3(k+1) - 6$. From the LHS, we have: \begin{align*}
+            a_{k+1} &= 2a_k + 3(k+1) \\
+            &= 2(13(2^{k-1}) -3k - 6) + 3(k+1) \\
+            &= 13(2^k) - 6k + 3k - 12 + 3 \\
+            &= 13(2^k) - 3k - 9 = 13(2^k) - 3k - 3 - 6 = 13(2^k) -3(k+1) - 6.
+        \end{align*} Thus, by induction, the formula is correct.
+    \end{proof}
+\end{solution}
+
+We now provide the technique for general linear recurrences. 
+\begin{definition}[Characteristic Roots Technique]
+    Consider the definition of the general linear recurrence relation (Definition \ref{def:1}). Then, the following technique involves solving the following equation, called the \textit{characteristic polynomial} of the recurrence: \begin{align*}
+        r^{k} = a_1 r^{k-1} + a_2 r^{k - 2} + \dots + a_{k-1} r + a_k.
+    \end{align*} The solutions to this polynomial $r_1, r_2, \dots, r_k$ are called the \textit{characteristic roots} of the polynomial, and if the characteristic roots are distinct, the following is a solution the linear recurrence \begin{align*}
+        f(n) = c_1r_1^n + c_2r_2^n + \dots + c_kr_k^n,
+    \end{align*} where $c_1, c_2, \dots, c_k$ can be found by inducing a system of linear equations via the initial conditions of the recurrence. 
+\end{definition}
+
+\begin{example}
+    Consider the Fibonacci sequence, defined recursively as: \begin{align*}
+        & F_0 = 0, F_1 = 1, \\
+        & F_n = F_{n-1} + F_{n-2}, n > 1.
+    \end{align*} Find and prove the closed form of the recurrence.
+\end{example}
+
+\begin{solution}
+    The corresponding characteristic polynomial is $r^2 = r + 1 \iff r^2 - r - 1 = 0$. Solving, we get $r_1 = \frac{1 + \sqrt{5}}{2}$ and $r_2 = \frac{1 - \sqrt{5}}{2}$ are the characteristic roots. Thus, \begin{align*}
+        F_n = c_1 \left( \frac{1 + \sqrt 5}{2} \right)^{n} + c_2 \left( \frac{1 - \sqrt 5}{2} \right)^n.
+    \end{align*} Using the initial conditions $F_0 = 0$ and $F_1 = 1$, we have the following system of linear equations: \begin{align*}
+        & 0 = c_1 \left( \frac{1 + \sqrt5}{2} \right)^0 + c_2 \left( \frac{1 - \sqrt 5}{2} \right)^0 \\
+        & 1 = c_1\left( \frac{1 + \sqrt 5}{2} \right)^1 + c_2 \left( \frac{1 - \sqrt 5}{2} \right)^1
+    \end{align*} We proceed by solving for $c_1$: \begin{align*}
+        -c_1 = c_2 \implies& 1 = c_1 \left(\frac{1 + \sqrt5}{2} - \frac{1 - \sqrt{5}}{2} \right) = c_1\sqrt5 \\
+        \implies& c_1 = \frac{1}{\sqrt5} \\
+        \implies& c_2 = -\frac{1}{\sqrt5}.
+    \end{align*} Thus, the closed-form solution for the Fibonacci Sequence is: \begin{align*}
+        F_n = \frac{1}{\sqrt5} \left( \frac{1 + \sqrt5}{2} \right)^n - \frac{1}{\sqrt5}\left( \frac{1 - \sqrt5}{2}\right)^n.
+    \end{align*} We defer the proof of correctness as an exercise.
+\end{solution}
+
+The last part of this lecture will involve solving divide-and-conquer recurrences.
+
+\begin{definition}[Divide and Conquer Recurrence Relation]
+    Let $a ,b, c \in \mathbb{R}$ be constants. Then, $f: \{b^n \mid n \in \mathbb{N}_0\} \rightarrow \mathbb{R}$ is a \textit{divide-and-conquer recurrence relation} if it is recursively defined as follows: \begin{align*}
+        & f(1) = c, \\
+        & f(n) = af(\frac{n}{b}) + g(n),
+    \end{align*} where $g: \mathbb{N} \rightarrow \mathbb{R}$.
+\end{definition}
+
+\begin{remark}
+    In Computer Science, this recurrence relation is frequently used to model the runtime of divide-and-conquer algorithms, where $a$ represents the number of recursive subproblems, $\frac{n}{b}$ represents the subproblem size, and $g(n)$ represents the extra work required to combine answers.
+\end{remark}
+
+We give the following method to find the closed-form for a divide-and-conquer recurrence
+\begin{definition}[Table Unrolling]
+    Let $f$ be a divide-and-conquer recurrence relation, and imagine $f(n)$ models the amount of work required to solve a problem of size $n$. Then, the following technique, called the \textit{table unrolling} method, gives the closed-form of the recurrence. \begin{center}
+        \begin{tabular}{c|c|c|c}
+            Level & Problem Size & Number of Problems & Total Work/Level \\
+            \hline
+            0 & $n$ & 1 & $g(n)$ \\
+            1 & $\frac{n}{b}$ & $a$ & $ag(\frac{n}{b})$ \\
+            2 & $\frac{n}{b^2}$ & $a^2$ & $a^2 g(\frac{n}{b^2})$ \\
+            $\dots$ & $\dots$ & $\dots$ & $\dots$ \\
+            $k - 1$ & $\frac{n}{b^{k-1}}$ & $a^{k-1}$ & $a^{k-1}g(\frac{n}{b^{k-1}})$ \\
+            $k$ & $\frac{n}{b^k} = 1$ & $a^k$ & $a^kc$
+        \end{tabular} 
+    \end{center} The closed-form for $f(n)$, i.e. the total amount of work required, is the summation of all the terms in the last column: \begin{align*}
+            f(n) &= a^{k}c + \sum_{i=0}^{k-1} a^i g(\frac{n}{b^i}) \\
+            &= a^{\log_bn}c + \sum_{i=0}^{\log_b n - 1} a_i g(\frac{n}{b^i}).
+        \end{align*}
+\end{definition}
+
+\begin{remark}
+    The $\log_bn$ comes from $n = b^k \iff \log_b n = k$.
+\end{remark}
+
+\begin{example}
+    Find and prove the closed form for the following divide-and-conquer recurrence: \begin{align*}
+        & f(1) = 3, \\
+        & f(n) = 2f(\frac{n}{2}) + n.
+    \end{align*}
+\end{example}
+
+\begin{solution}
+    Using the table unrolling method, we have \begin{center}
+        \begin{tabular}{c|c|c|c}
+            Level & Problem Size & Number of Problems & Total Work/Level \\
+            \hline
+            0 & $n$ & 1 & $n$ \\
+            1 & $\frac{n}{2}$ & $2$ & $2(\frac{n}{2}) = n$ \\
+            2 & $\frac{n}{2^2}$ & $2^2$ & $2^2 (\frac{n}{2^2}) = n $ \\
+            $\dots$ & $\dots$ & $\dots$ & $\dots$ \\
+            $k - 1$ & $\frac{n}{2^{k-1}}$ & $2^{k-1}$ & $2^{k-1}(\frac{n}{2^{k-1}})$ \\
+            $k$ & $\frac{n}{2^k} = 1$ & $2^k$ & $2^k(3) = 3n$
+        \end{tabular} 
+    \end{center} Summing the last column, we get \begin{align*}
+        f(n) &= 3n + \sum_{i=0}^{k-1} 2^i(\frac{n}{2^i}) \\
+        &= 3n + \sum_{i=0}^{k-1} n = 3n + nk = 3n + n\log_2n.
+    \end{align*} We defer the proof of correctness as an exercise, but as a hint, note that the domain of $f$ is no longer the natural numbers, but rather it is powers of 2. Thus, for $n$ in the domain of $f$, there exists an $m \in \mathbb{N}_0$ such that $n = 2^m$. Induct over $m$ to prove correctness.
+\end{solution}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We discuss of relations, equivalence relations, and equivalence classes. 
+  \item I promise that the next lecture is chill, unlike the past few lectures which have been densely packed with content.
+\end{itemize}
+
+\end{document}

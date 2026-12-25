@@ -1,0 +1,410 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% Symbol Shorthands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\text{lcm}}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 10: Number Theory III}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+In this lecture, we explore more ideas of number theory, using the foundations we have learned so far.
+
+\section{Euclidean Algorithm}
+We begin this section by recapping a big theorem we discussed earlier in the course.
+
+\begin{theorem}[Division Algorithm]
+    Let $a, b \in \Z$. Then, there exist unique integers $q, r$, where $0 \leq r < |b|$, such that \begin{align*}
+        a = qb + r.
+    \end{align*} Here, $q$ is sometimes referred to as the \textit{quotient}, and $r$ is referred to as the \textit{remainder}.
+\end{theorem}
+
+This theorem is a key part in establishing an efficient method to determine the greatest common divisor of two numbers. We provide the exposition building up to this big result here.
+
+\begin{lemma} \label{lem:1}
+    Let $a, b, q, r, k \in \Z$ such that $a = qb + r$. If $k \mid a$ and $k \mid b$, then $k \mid r$.
+\end{lemma}
+
+\begin{proof}
+    By definition of divisibility, there exist integers $x, y$ such that $kx = a$ and $ky = b$. Then, by substitution, we have \begin{align*}
+        a = qb + r \implies kx = qky + r \implies k(x - qy) = r.
+    \end{align*} Since $x, q, y$ are integers, $x - qy$ is an integer, so by definition of divisibility, $k \mid r$.
+\end{proof}
+
+\begin{lemma} \label{lem:2}
+    Let $a, b, q, r \in \Z$ such that $a = qb + r$. Then, $\gcd(a, b) = \gcd(b, r)$.
+\end{lemma}
+
+\begin{proof}
+    Define $d := \gcd(a, b)$. Then, $d \mid a$ and $d \mid b$, so by Lemma \ref{lem:1}, $d \mid r$, so $d$ is a common divisor of $b$ and $r$. Now we need to show that $d$ is the greatest common divisor. Assume by contradiction there exists $d' > d$ where $d' \mid b$ and $d' \mid r$. By definition of divisibility, there exist integers $x, y$ such that $d'x = b$ and $d'y = r$. By substitution, we have \begin{align*}
+        a = qd'x + d'y = d'(qx + y),
+    \end{align*} so it follows by definition of divisibility that $d' \mid a$, so $d'$ is a common divisor of $a$ and $b$. But this is a contradiction, since $d' > d$ but $d$ was the greatest common divisor of $a$ and $b$, thus proving the claim.
+\end{proof}
+
+Using this key lemma, Lemma \ref{lem:2}, we are ready to give the key theorem for this section of the lecture.
+
+\begin{theorem}[Euclidean Algorithm]
+    Let $a, b \in \mathbb{N}_0$, but $a$ and $b$ not both 0. Then, the following algorithm, which we will call EuclAlgo, correctly returns $\gcd(a, b)$. \begin{enumerate}
+        \item If $a = 0$ or $b = 0$, return $\max(a, b)$.
+        \item Otherwise, let $M \gets \max(a, b)$, $m \gets \min(a, b)$, and apply the division algorithm on $M, m$. That is, find unique integers $q, r$ such that $M = qm + r$. Then, return $\text{EuclAlgo}(m, r)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    We remark that in practice, $q$ isn't used, and often programming languages have the \% (mod, or remainder) operator (which is related, but not equivalent to $\equiv$ in math), which computes $r$, effectively doing what we want when we say to apply the division algorithm. So a line of code would look something like this: $r \gets M \text{ \% } m$.
+\end{remark}
+
+\begin{proof}
+    We prove this by strong induction by letting $M = \max(a, b)$ and $M = \min(a, b)$ and inducting on $M$. We first note that $\gcd(M, m) = \gcd(a, b)$, so it suffices to show that the algorithm correctly computes $\gcd(M, m)$, since there's a natural one-to-one correspondence between the sets.
+
+    Base case: $M = 1$. Note that it is not possible for $M = 0$ since this would imply $m = 0$, which violates the condition of the theorem. In this case, it must be the case that either $m = 0$ or $m = 1$. In the $m = 0$ case, the algorithm will return $\max(a, b) = M = 1$, which is correct. In the $m = 1$ case, the recursive step will take find $r = 0$ and compute $\text{EuclAlgo}(1, 0)$, which puts us back in the $m = 0$ case, so this proves the base case.
+
+    Inductive case: Assume that for all $1 \leq j \leq M$, where $M \geq 1$, that for all $0 \leq m \leq j$, EuclAlgo$(j, m)$ correctly computes $\gcd(M, m)$. We need to show that for all $0 \leq m \leq M + 1$, EuclAlgo$(M+1, m)$ is correctly computed. If $m = 0$, the algorithm simply returns $M + 1$ from the base case, which is correct. In the case that $m = M + 1$, one step of the recursive step will return EuclAlgo$(M+1, 0)$, which puts us in the $m = 0$ case. Otherwise, the algorithm will apply the division algorithm and find integers $q, r$ where $0 \leq r < m$ such that $M = qm + r$, and compute EuclAlgo$(m, r)$. Note that in this case, $0 < m < M+1 \implies 1 \leq m \leq M$, and furthermore $r < m$, so by the inductive hypothesis, EuclAlgo$(m, r)$ correctly computes $\gcd(m, r)$. By Lemma \ref{lem:2}, Since $M = mq + r$, we have that $\gcd(M, m) = \gcd(m, r)$, so the output of the algorithm correctly computes $\gcd(M, m)$. 
+
+    Finally, we need to show that the algorithm will terminate. Indeed, since $r < m$ and $m$ and $r$ are integers, the ``problem size'' of the recursive step will decrease by at least 1 each time, so the number of recursive steps is upper bounded by $m$. 
+\end{proof}
+
+\begin{remark}
+    We can also frame the algorithm iteratively instead of recursively. In this case, an alternative proof arises, which inducts over loop iterations instead of the actual parameters to the algorithm. We leave this alternate proof as an exercise.
+\end{remark}
+
+It's helpful to practice applying this algorithm with an example.
+
+\begin{example}
+    Using the Euclidean Algorithm, determine $\gcd(129, 15)$.
+\end{example}
+
+\begin{solution}
+    The first step will apply the division algorithm on 129 and 15, which gives us $129 = 8(15) + 9$, so we recursively compute $\gcd(15, 9)$. Applying the division algorithm we get $15 = 1(9) + 6)$, so we recursively compute $\gcd(9, 6)$. Applying the division algorithm, we get $9 = 1(6) + 3$, so we recursively compute $\gcd(6, 3)$. Applying the division algorithm, we get $6 = 2(3) + 0$, so we recursively compute $\gcd(3, 0)$. Here, we've arrived at the base case, so we return 3, which is indeed $\gcd(129, 15)$.
+\end{solution}
+
+\section{Linear Diophantine Equations}
+To prepare for the key theorem of this section, we prepare by proving a few lemmas. You may recognize this informally as ``undoing'' the Euclidean Algorithm.
+
+\begin{lemma} \label{lem:3}
+    Let $a,b, q$ be integers such that $b = aq + 1$. Then, there exist integers $x, y$ such that $ax + by = 1$.
+\end{lemma}
+
+\begin{proof}
+    Manipulating the equation, we have $b - aq = 1$. Thus, taking $x = -q$ and $y = 1$, we indeed have $ax + by = a(-q) + b(1) = b - aq = 1$.
+\end{proof}
+
+\begin{lemma} \label{lem:4}
+    Let $a, b, c, q_1, q_2$ be integers such that $b = aq_1 + 1$ and $c = bq_2 + a$. Then, there exist integers $x, y$ such that $bx + cy = 1$.
+\end{lemma}
+
+\begin{proof}
+    We manipulate the first equation to obtain $a = \frac{b -1}{q_1}$. Substituting into the second equation, we have \begin{align*}
+        c = bq_2 + \frac{b-1}{q_1} \implies cq_1 = bq_1q_2 + b - 1 \implies b(q_1q_2 + 1) - cq_1 = 1. 
+    \end{align*} Thus, taking $x = q_1q_2 + 1$, are $y = -q_1$, we have the claim.
+\end{proof}
+
+We can continue this method of ``generating equations'' (the next equation would be that $d = cq_3 + b$ for integers $d, c, q_3, b$, and we can show that there exist integers $x, y$ such that $cx + dy = 1$). As you may notice, it seems like we are starting toward the ``bottom'' on the Euclidean Algorithm recursive chain and working back up to a larger problem size. The type of equation in the conclusions of these lemmas is famous enough that it has a name, which we introduce below.
+
+\begin{definition}[Linear Diophantine Equation]
+    Let $a, b, c \in \R$. A \textit{Linear Diophantine equation} is of the form $ax + by = c$, where $x, y$ are said to be \textit{solutions} to the equation.
+\end{definition}
+
+\begin{remark}
+    These equations are really important in many areas of mathematics. Geometrically, this is simply a line in the 2D plane. A generalization of this in simply a linear equation, of the form $a_1x_1 + a_2x_2 + \dots + a_nx_n = b$, which is directly related to Linear Programming (LP), a famous portion of Algorithm Analysis (which is the foundation of lots of Theoretical Computer Science).
+\end{remark}
+
+\begin{remark}
+    In Number Theory, we often are interested in analyzing Linear Diophantine equations with integer coefficients and determining whether they have integer solutions, which aligns with the title of this course ``Discrete Mathematics.''
+\end{remark}
+
+The following is our first key theorem in this section of the lecture.
+
+\begin{theorem}[Bezout's Identity - Coprime Case]
+    Let $a, b \in \Z$. Then, there exist integer solutions $x, y$ to $ax + by = 1$ if and only if $a$ and $b$ are coprime (recall that this means $\gcd(a, b) = 1$).
+\end{theorem}
+
+\begin{proof}
+    ($\implies$) This is the easier direction to prove. Assume by contradiction there exist integer solutions $x, y$ to $ax + by  = 1$, but $\gcd(a, b) = d > 1$. Then, $d \mid a$ and $d \mid b$, so there exist integers $k, l$ such that $dk = a$ and $dl = b$. Then, we have $dlx + dky = 1 \implies lx + ky = \frac{1}{d} \notin\Z$, a contradiction.
+
+    ($\impliedby$) Since $\gcd(a, b) = 1$, we employ the Euclidean Algorithm to generate a finite $k \in \N$ number of equations, where \begin{align*}
+       & a = bq_1 + r_1, 0 \leq r_1 < |b| \\
+       & b = r_1q_2 + r_2, 0 \leq r_2 < r_1 \\
+       &\vdots \\
+       & r_{k-2} = r_{k-1}q_{k} + 1.
+    \end{align*} Note that we can claim this since we showed the termination of the Euclidean Algorithm, and this is essentially an ``unrolling'' of the recursion. This is also a hint to what is alluded to in Remark 2. We prove the result by induction on $k$.
+
+    Base case: $k = 1$. The claim holds immediately by applying Lemma \ref{lem:3}.
+
+    Inductive case: Assume that for $k \in \N$, that any coprime integers $a, b$ that take $k$ iterations of the Euclidean algorithm to converge to an equation of the form $r_{k-2} = r_{k-1}q_k + 1$, that there exist integer solutions $x, y$ to $ax + by = 1$ (in subsequent references to this fact, we will simply say that the Euclidean Algorithm converges in some number of steps). Then, take arbitrary coprime integers $a, b$ such that it takes $k+1$ iterations to converge. Applying the Division Algorithm once (or equivalently, one step of the Euclidean Algorithm), we have that there exist unique integers $q, r$ such that $a = bq + r$, where $0 \leq r < |b|$. Then, for integers $b, r$, it takes $k$ iterations of the Euclidean Algorithm to converge, and by Lemma \ref{lem:2}, we have that $1 = \gcd(a, b) = \gcd(b, r)$, so by the Inductive Hypothesis, there exist integer solutions to $bx + ry = 1$. Rearranging, we have $r = \frac{1- bx}{y}$. Then, \begin{align*}
+        & a = bq + r = bq + \frac{1 - bx}{y} \\
+        \implies& ay = bqy + 1 - bx = b(qy - x) + 1 \\
+        \implies& ay - b(qy-x) = ay + b(x - qy) = 1.
+    \end{align*} Since $x, q, y$ are integers, $y$ and $x - qy$ are also integers, thus proving the inductive case.
+
+    Thus by induction, the theorem holds.
+\end{proof}
+
+\begin{remark}
+    Not only does this proof give show the existence of such solutions, we can see that this method of determining such numbers is recursive/iterative in nature. We demonstrate this with the next example.
+\end{remark}
+
+\begin{example}
+    Find integer solutions to the equation $162x + 31y = 1$.
+\end{example}
+
+\begin{solution}
+    We apply the Euclidean algorithm to obtain the following system of equations: \begin{align*}
+        & 162 = 5(31) + 7, \\
+        & 31 = 4(7) + 3, \\
+        & 7 = 2(3) + 1.
+    \end{align*} We have that $7(1) + 3(-2) = 1$. Then, plugging in the corresponding results to the formula from the proof of Bezout's Identity (i.e. $x = 1, y = -2, q = 4$), we have $31(-2) + 7(1 - (4)(-2)) = 31(-2) + 7(9) = 1$. Again, applying the corresponding results, $x = -2, y = 9, q = 5$, we have $162(9) + 31(-2 - (9)(5)) = 162(9) + 31(-47) = 1$. Indeed, we can verify this, as $162(9) + 31(-47) = 1458 - 1457 = 1$, so $x = 9, y = -47$ are integer solutions to the equation $162x + 31y = 1$.
+\end{solution}
+
+Bezout's Identity also allows us to prove some interesting and useful corollaries, which are used as lemmas for proving many other theorems we will see later in the course. Since this is the case, we will sparingly use the word corollary to term these statements, but for ease of naming, we will still use this word.
+
+\begin{theorem}[Corollary 1 of Bezout's Identity]
+    Let $a, b$ be integers not both 0. There exist integer solutions to $ax + by = \gcd(a, b)$.
+\end{theorem}
+
+\begin{proof}
+    The proof here is nearly identical to the one for the $(\impliedby)$ direction of Bezout's Identity. Writing out the full proof is deferred as an exercise.
+\end{proof}
+
+\begin{lemma}[Corollary 2 of Bezout's Identity] \label{lem:5}
+    Let $a, b, c$ be integers such that $\gcd(a, b) = 1$. If $a \mid bc$, then $a \mid c$.
+\end{lemma}
+
+\begin{proof}
+    By Bezout's Identity, there exist integers $x, y$ such that $ax + by = 1$. By definition of divisibility, we have there exists an integer $k$ such that $ak = bc$. Then, we have \begin{align*}
+        ax + by = 1 \implies acx + bcy = c \implies acx + aky = c \implies a(cx+ ky) = c,
+    \end{align*} where $cx + ky$ is an integer, so by divisibility $a \mid c$, proving the claim.
+\end{proof}
+
+\begin{corollary} \label{cor:1}
+    Let $a, b, c$ be integers and let $n$ be a natural number such that $\gcd(c, n) = 1$. Then, if $ac \equiv bc$ (mod $n$), then $a \equiv b$ (mod $n$).
+\end{corollary}
+
+\begin{proof}
+    Let $ac \equiv bc$ (mod $n$). Then by definition of congruence, $n \mid ac - bc \implies n \mid c(a-b)$. Since $\gcd(c, n) = 1$, by Lemma \ref{lem:5}, we have $n \mid a - b$, and by definition of congruence, $a \equiv b$ (mod $n$), proving the claim.
+\end{proof}
+
+\begin{lemma}[Corollary 3 of Bezout's Identity] \label{lem:6}
+    Let $a, b, n$ be integers. If $a \mid n$, $b \mid n$, and $\gcd(a, b) = 1$, then $ab \mid n$.
+\end{lemma}
+
+\begin{proof}
+    By definition of divisibility, there exist integers $k, l$ such that $ak = bl = n$. By Bezout's Identity, there exist integers $x, y$ such that $ax + by = 1$. Manipulating, we have $b = \frac{1 - ax}{y}$. Then, we have \begin{align*}
+        & n^2 = abkl \implies kl = \frac{n^2}{ab}, \\
+        & a = \frac{n}{k}, b = \frac{n}{l} \implies \frac{nx}{k} + \frac{ny}{l} = 1 \implies nlx + nky = kl = \frac{n^2}{ab}, \\
+        & n(lx + ky)(ab) = n^2 \implies (ab)(lx + ky) = n,
+    \end{align*} where $lx + ky$ is an integer, so $ab \mid n$, proving the claim.
+\end{proof}
+
+\begin{lemma}
+    Let $a, b, c$ be integers. If $\gcd(a, c) = \gcd(b, c) = 1$, then $\gcd(ab, c) = 1$.
+\end{lemma}
+
+\begin{proof}
+    By Bezout's Identity, we have there exist integers $x_1, y_1$ such that $ax_1 + cy_1 = 1$, and integers $x_2, y_2$ such that $bx_2 + cy_2 = 1$. Then, $ax_1 = 1 - cy_1$ and $bx_2 = 1 - cy_2$, so \begin{align*}
+        & abx_1x_2 = (1 - cy_1)(1 - cy_2) = 1 - cy_1 - cy_2 - c^2y_1y_2 \\
+        \implies& abx_1x_2 + c(y_1 + y_2 + cy_1y_2) = 1,
+    \end{align*} where $x_1x_2$ and $y_1 + y_2 + cy_1y_2$ are integers. Thus, by Bezout's Identity, $\gcd(ab, c) = 1$, proving the claim.
+\end{proof}
+
+\begin{remark}
+    This is the only corollary presented here that uses both directions of Bezout's identity, demonstrating the power of biconditional theorems!
+\end{remark}
+
+Up to now, we've been operating in the world of coprimeness, but it turns out that Bezout's Identity generalizes to the non-coprime case as well, as we will show below.
+
+\begin{theorem}[Bezout's Identity]
+    Let $a, b, c$ be integers. Then, there exist integer solutions to the equation $ax + by = c$ if and only if $\gcd(a, b) \mid c$.
+\end{theorem}
+
+\begin{proof}
+    $(\implies)$ Assume that there exist integer solutions to $ax + by = c$. Let $d = \gcd(a, b)$, so $d \mid a$ and $d \mid b$. By definition of divisibility, there exist integers $k, l$ such that $dk = a$, $dl = b$. Then, $dkx + dly = d(kx + ly) = c$, where $kx + ly$ is an integer. Thus, by definition of divisibility, $d \mid c$, but $d = \gcd(a, b)$, so $\gcd(a, b) \mid c$.
+
+    $(\impliedby)$ Assume that $\gcd(a, b) \mid c$. Then there exists an integer $k$ such that $\gcd(a, b)k = c$. By Corollary 1 of Bezout's Identity (Coprime Case), there exist integers $x_0, y_0$ that satisfy $ax_0 + by_0 = \gcd(a, b)$. Multiplying by $k$ on both sides, we have $akx_0 + bky_0 = \gcd(a, b)k =c$, where $kx_0, ky_0$ are integers, thus proving the claim.
+\end{proof}
+
+So far, we have proved the existence of solutions to Linear Diophantine equations. But can we do more? As in, can we figure out what all integer solutions to these Diophantine equations should look like? The answer is yes.
+
+\begin{lemma} \label{lem:7}
+    Let $a, b, c$ be integers, and let $x_0, y_0$ be integers satisfying $ax_0 + by_0 = c$. Then, for $x, y$ such that \begin{align*}
+        x = x_0 + \frac{b}{\gcd(a, b)}, \text{ } y = y_0 - \frac{a}{\gcd(a, b)}, 
+    \end{align*} we also have $ax + by = c$, and $x, y \in \Z$.
+\end{lemma}
+
+\begin{proof}
+    Starting from the LHS, we have \begin{align*}
+        ax + by &= a(x_0 + \frac{b}{\gcd(a, b)}) + b(y_0 - \frac{a}{\gcd(a, b)}) \\
+        &= ax_0 + by_0 + \frac{ab}{\gcd(a, b)} - \frac{ab}{\gcd(a, b)} = ax_0 + by_0 = c.
+    \end{align*} Furthermore, since $\gcd(a, b) \mid a$ and $\gcd(a, b) \mid b$, both $\frac{a}{\gcd(a, b)}$ and $\frac{b}{\gcd(a, b)}$ are integers, so $x$ and $y$ are integers, proving the claim.
+\end{proof}
+
+\begin{lemma} \label{lem:8}
+    Let $a, b$ be integers such that $\gcd(a, b) = d$. Then, $\gcd(k, l) = 1$, where $dk = a$, $dl = b$ (from applying divisibility).
+\end{lemma}
+
+\begin{proof}
+    Assume by contradiction $\gcd(k,l) = m > 1$. Then, there exist integers $x, y$ such that $mx = k$, $my = l$, so $dmx = a$, $dmy = b$. Thus, $dm \mid a$ and $dm \mid b$, so $dm > d$ is a common divisor of $a, b$ contradicting that $\gcd(a, b) = d$.
+\end{proof}
+
+\begin{theorem}[Integer Solutions to Diophantine Equations]
+    Let $a, b, c$ be integers, and let $x_0, y_0$ be integers satisfying $ax_0 + by_0 = c$. Then, for all $k \in \Z$, we have $x, y$ are also integer solutions to $ax + by = c$, where \begin{align*}
+        x := x_0 + \frac{kb}{\gcd(a, b)}, \text{ } y := y_0 - \frac{ka}{\gcd(a, b)}.
+    \end{align*} Moreover, these are the only integer solutions to this equation.
+\end{theorem}
+
+\begin{proof}
+    For the first claim, the case for all positive integers follows by repeatedly applying Lemma \ref{lem:7}, and symmetrically the first claim holds for all negative integers. For $k = 0$, the first claim holds trivially. It remains to show that these are the only solutions.
+
+     Assume by contradiction that $x', y'$ are integers such that $ax' + by' = c$, but $x'$ cannot be expressed as $x_0 + \frac{kb}{\gcd(a, b)}$ and $y' = y_0 - \frac{ka}{\gcd(a, b)}$, where $k \in \mathbb{Z}$. Since $x', y' \in \mathbb{Z}$, there must exist some $h, k \in \mathbb{Z}$ with $h, k$ not both 0 such that $x' = x_0 + h$ and $y' = y_0 + k$. Then, $a(x_0 + h) + b(y_0 + k) = c \implies ah + bk = 0 \implies ah = -bk$. By Lemma \ref{lem:8}, $\gcd(k_1, k_2) = 1$, where $k_1 = \frac{a}{(a, b)} \implies (a, b)k_1 = a$ and $k_2 = \frac{b}{(a, b)} \implies (a, b)k_2 = b$. By substitution, we have $\gcd(a, b)k_1h = -\gcd(a, b)k_2k \implies k_1h = -k_2k$. By definition of divisibility, $k_1\mid k_2k$ and $k_2\mid k_1h$. By Lemma \ref{lem:5}, since $\gcd(k_1, k_2) = 1$, we can conclude $k_1\mid k$ and $k_2 \mid h$.
+
+    Thus, there exist integers $s, t$ such that $sk_1 = k$ and $tk_2 = h$. Substituting, we have $k_1h = -k_2k \implies k_1tk_2 = -k_2sk_1 \implies t = -s$. Recall that  $k_1 = \frac{a}{(a, b)}$ and $k_2 = \frac{b}{(a, b)}$. Thus, we have $h = \frac{tb}{(a, b)}$ and $k = \frac{sa}{(a,b)} = -\frac{ta}{(a, b)}$. Thus, $x' = x_0 + \frac{tb}{(a, b)}$ and $y' = y_0 - \frac{ta}{(a, b)}$. This contradicts the initial assumption that $x'$ and $y'$ could not be expressed in these forms.
+\end{proof}
+
+\begin{remark}
+    To formalize the above proof of the first claim, you can induct over $k$. We leave this as an exercise. For the second claim, you'll see that this is a really good exercise in applying the previous lemmas. It's a good idea to review this proof a couple of times to really understand it.
+\end{remark}
+
+\section{Least Common Multiple}
+
+We wrap up this section with a quick primer on the notion of the least common multiple.
+
+\begin{definition}[Multiple]
+    Let $a$ be an integer. We say that $m$ is a \textit{multiple} of $a$ if $a \mid m$.
+\end{definition}
+
+\begin{definition}[Least Common Multiple]
+    Let $a, b$ be integers. We say that $m \in \N$ is the least common multiple of $a$ and $b$, denoted $m = \lcm(a, b)$, if $a \mid m$ and $b \mid m$, and for all $s \in \N$ such that $a \mid s$ and $b \mid s$, $m \leq s$.
+\end{definition}
+
+\begin{theorem} \label{thrm:1}
+    Let $a, b$ be natural numbers. Then, $\gcd(a, b) \lcm(a, b) = ab$. 
+\end{theorem}
+
+\begin{proof}
+    Assume $a, b \in \mathbb{N}$. Let $d = \gcd(a, b)$. By definition of greatest common divisor, $d\mid a$ and $d\mid b$, and if $s$ is also a common divisor of $a$ and $b$, then $s \leq d$. Let $c = \lcm(a, b)$. By definition of lcm, $a\mid c$ and $b\mid c$, and $t$ is also a common multiple of $a$ and $b$, then $c \leq t$. By definition of divisibility, there exist integers $k,l$ such that $dk = a$, $dl = b$. By Lemma \ref{lem:8}, $\gcd(k, l) = 1$. Therefore, $dk\mid c$ by substitution, and it follows that $d\mid c$. Thus, $\frac{c}{d}$ is an integer, and it follows that $\frac{a}{d} \mid \frac{c}{d} \implies k \mid \frac{c}{d}$, and $\frac{b}{d} \mid \frac{c}{d} \implies l \mid  \frac{c}{d}$. Thus, $\frac{c}{d}$ is a common multiple of $k$ and $l$.
+    
+    We now show that $kl$ is the least common multiple of $k$ and $l$ (clearly it is a common multiple). Let $m$ be a common multiple of $k$ and $l$. Then, $k \mid m$ and $l \mid m$, so by definition of divisibility, there exist integers $q, r$ such that $kq = lr = m$. By substitution, $k\mid m \implies k\mid lr$, and since $\gcd(k, l) = 1$, by Lemma \ref{lem:5}, $k\mid r$. So, there exists some integer $u$ such that $ku = r$. Substituting, we have $lr = m \implies lku = m$. By the definition of divisibility, $kl \mid m \implies kl \leq m$. Since $m$ was arbitrary, it follows that $kl$ is the least common multiple of $k$ and $l$.
+    
+    Now, by definition of least common multiple, since we showed earlier that $\frac{c}{d}$ was a common multiple of $k$ and $l$, $kl \leq \frac{c}{d} \implies dkl \leq c$. We now show that $dkl \geq c$. Indeed, we have $a = dk \mid dkl$, and $b = dl \mid dkl$, so $dkl$ is a common multiple of $a$ and $b$. Since $c = \lcm(a, b)$, by definition of least common multiple, $c \leq dkl$. Thus, $dkl \leq c \leq dkl \implies c = dkl$. Finally, since we set $d = \gcd(a, b)$, we have \begin{align*}
+        \gcd(a, b) \lcm(a, b) = d(dkl) = (dk)(dl) = ab.
+    \end{align*}
+\end{proof}
+
+\begin{remark}
+    This is definitely an involved proof that is difficult to come up with on your own. Again, it's a good exercise for learning how to apply previous lemmas to prove other results.
+\end{remark}
+
+\begin{corollary}
+    Let $a, b$ be integers. Then $a$ and $b$ are coprime if and only if $\lcm(a, b) = ab$.
+\end{corollary}
+
+\begin{proof}
+    This follows immediately from Theorem \ref{thrm:1}: \begin{align*}
+        \lcm(a, b) = ab = \gcd(a, b) \lcm(a, b) \iff \gcd(a, b) = 1.
+    \end{align*}
+\end{proof}
+
+\begin{remark}
+    An interesting application of a lot of this theory, specifically integer Linear Diophantine equations is the problem of Integer Linear Programming (ILP), which is well-known to be $NP$-complete (i.e. it is a ``hard'' problem in theoretical computer science; no known algorithm can solve it efficiently). Advancements in this field of number theory could inform breakthroughs in finding better algorithms for ILP, and possibly contribute toward solving the famous unsolved $P = NP$ problem.
+\end{remark}    
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We continue our discussion of Number Theory.
+  \item Specifically, we will discuss prime numbers, the Fundamental Theorem of Arithmetic, and the infinitude of primes.
+\end{itemize}
+
+\end{document}

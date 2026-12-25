@@ -1,0 +1,539 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 4: Instantiation and Generalization, Proofs, Number Theory I}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Rules of Inference with Quantifiers}
+Sometimes, we want to include quantified statements in arguments. This motivates the following definitions.
+
+\begin{definition}[Universal Instantiation]
+    Let $P$ be a predicate defined on domain $S$. Then, we have the following rule of inference, called \textit{universal instantiation}. \begin{center}
+        \begin{tabular}{l}
+            $\forall x \in S, P(x)$ \\
+            \hline
+            $\therefore P(c)$.
+        \end{tabular}
+    \end{center} Here $c \in S$ is said to be \textit{arbitrary}.
+\end{definition}
+
+\begin{definition}[Universal Generalization]
+    Let $P$ be a predicate defined on domain $S$, and let $c \in S$ be arbitrary. Then, we have the following rule of inference, called \textit{universal generalization}. \begin{center}
+        \begin{tabular}{l}
+            $P(c)$ \\
+            \hline
+            $\therefore \forall x \in S, P(x)$.
+        \end{tabular}
+    \end{center}
+\end{definition}
+
+\begin{definition}[Existential Instantiation]
+    Let $P$ be a predicate defined on domain $S$. Then, we have the following rule of inference, called \textit{existential instantiation}. \begin{center}
+        \begin{tabular}{l}
+            $\exists x \in S, P(x)$ \\
+            \hline 
+            $\therefore P(c^*)$.
+        \end{tabular}
+    \end{center} Here, $c^*$ is said to be \textit{specific}. We also call $c^*$ a \textit{witness}.
+\end{definition}
+
+\begin{definition}[Existential Generalization]
+    Let $P$ be a predicate defined on domain $S$, and let $c^* \in S$ be either specific or arbitrary. Then, we have the following rule of inference, called \textit{existential generalization}. \begin{center}
+        \begin{tabular}{l}
+            $P(c^*)$ \\
+            \hline
+            $\exists x \in S, P(x)$.
+        \end{tabular}
+    \end{center}
+\end{definition}
+
+\begin{remark}
+    To think about what \textit{arbitrary} means,  think of an \textit{arbitrary} $c$ as a representative of $S$, where every element of $c$ has the same ``properties'' of $c$. Then, when reasoning about $P(c)$, you can only apply facts that ``maintain'' the arbitrariness, or \textit{generality} of $c$. That way, it is still legal to universally generalize.
+\end{remark}
+
+\begin{remark}
+    To think about what \textit{specific} means, it is a ``special'' member of $S$ where this predicate holds true. You cannot guarantee that every element will evaluate the predicate to true, but you can guarantee that \textit{some} element satisfies the predicate, which we call $c^*$.
+\end{remark}
+
+\begin{remark}
+    It may also be tempting to recognize that these are biconditionals (e.g. $\forall x \in S, P(x)$ is equivalent to $P(c)$). Indeed, if $c$ is arbitrary, this equivalence is true, and similarly if $c^*$ is specific, the corresponding equivalence for existentials is true. However, if $c$ is arbitrary, you cannot existentially instantiate, and similarly if $c^*$ is specific, you cannot universally generalize.
+\end{remark}
+
+\begin{example} \label{ex:1}
+    Consider the following argument, with $S$ is the domain of students. All students take Calculus. For all students, if a student takes Calculus, then the student is a freshman. For all students, if a student is a freshman, then they must take a writing course. Therefore, all students must take a writing course. Define the argument in terms of predicates and quantifiers and prove that it is valid.
+\end{example}
+
+\begin{solution}
+    Let $P(x):$ ``$x$ takes Calculus,'' $Q(x):=$ ``$x$ is a freshman,'' $R(x):=$ ``$x$ takes a writing course.'' Then, the above argument can be written as such: \begin{center}
+        \begin{tabular}{l}
+            $\forall x \in S, P(x)$ \\
+            $\forall x \in S, P(x) \implies Q(x)$ \\
+            $\forall x \in S, Q(x) \implies R(x)$ \\
+            \hline
+            $\therefore \forall x \in S, R(x)$.
+        \end{tabular}
+    \end{center}
+    \begin{proof}
+        We now prove validity. \begin{center}
+            \begin{tabular}{ccc}
+                Number & Proposition & Justification \\
+                \hline
+                1 & $\forall x \in S, P(x)$ & Premise \\
+                2 & $\forall x \in S, P(x) \implies Q(x)$ & Premise \\
+                3 & $\forall x \in S, Q(x) \implies R(x)$ & Premise \\
+                4 & $P(c)$ & Universal Instantiation (1) \\
+                5 & $P(c) \implies Q(c)$ & Universal Instantiation (2) \\
+                6 & $Q(c) \implies R(c)$ & Universal Instantiation (3) \\
+                7 & $Q(c)$ & Modus Ponens (4, 5) \\
+                8 & $R(c)$ & Modus Ponens (6, 7) \\
+                9 & $\forall x \in S, R(x)$ & Universal Generalization (8)
+            \end{tabular}
+        \end{center}
+    \end{proof}
+\end{solution}
+
+\begin{example}
+    Consider the following argument, with $S$ being the domain of all people. There exists a person who had access to the answer key. For all people who have access to the answer key,  they will get a 100 on the exam. Therefore, there exists a person who got a 100 on the exam. Define the argument in terms of predicates and quantifiers and prove that it is valid.
+\end{example}
+
+\begin{solution}
+    Define $P(x):=$ ``$x$ had access to the answer key,'' and $Q(x):=$ ``$x$ got a 100 on the exam.'' Then, the above argument can be written as such: \begin{center}
+        \begin{tabular}{l}
+            $\exists x \in S, P(x)$ \\
+            $\forall x \in S, P(x) \implies Q(x)$ \\
+            \hline
+            $\therefore \exists x \in S, Q(x)$.
+        \end{tabular}
+    \end{center} \begin{proof}
+        We now prove validity. \begin{center}
+            \begin{tabular}{ccc}
+                Number & Proposition & Justification \\
+                1 & $\exists x \in S, P(x)$ & Premise \\
+                2 & $\forall x \in S, P(x) \implies Q(x)$ & Premise \\
+                3 & $P(c^*)$ & Existential Instantation (1) \\
+                4 & $P(c^*) \implies Q(c^*)$ & Universal Instantiation (2) \\
+                5 & $Q(c^*)$ & Modus Ponens (3, 4) \\
+                6 & $\exists x \in S, Q(x)$ & Existential Generalization (5)
+            \end{tabular}
+        \end{center}
+    \end{proof}
+\end{solution}
+
+\begin{remark}
+    Note that even though we universally instantiate in the proof, we instantiated with $c^*$ a specific variable. This is perfectly legal in universal instantiation, choosing any element of $S$ to instantiate with is a valid logical step, and $c^*$ is in $S$.
+\end{remark}
+
+\section{Proofs}
+We are finally ready to tackle the most important skill in our Discrete Math toolkit - proofs. Beware, this section is jam-packed with definitions. To become comfortable with proofs, one should read this section (in conjunction with the Number Theory section for examples) over and over and really internalize the material.
+
+\begin{definition}[Proof]
+    A \textit{proof} is a valid argument that establishes the truth of a statement.
+\end{definition}
+
+\begin{remark}
+    Note that in rules-of-inference style proofs, every step we take can be thought of as ``preserving'' truth under the assumption that the premises are true. This ties in exactly to one of the proof techniques we will see later in this lecture. 
+\end{remark}
+
+\begin{remark}
+    Unlike the proof techniques we have already seen, where the level of detail is very granular, we often do not go as deep when writing paragraph-style proofs. This is because if we went into that level of detail, proofs for even the most simple statements can take ages to write.
+\end{remark}
+
+In mathematics, we have special names for mathematical arguments:
+
+\begin{definition}[Mathematical Definition]
+    A mathematical statement is a \textit{definition} of some mathematical \textit{term} if it prescribes the exact meaning of the term.
+\end{definition}
+
+\begin{remark}
+    This definition feels very meta-mathematical - we're using definitions to define definitions, which seems circular. One way to think about definitions is to connect them to English: when you think of a word, you may often think of some description of that word. Conversely, when you have the description of that word, you might think of the word itself. This translates to how definitions work in mathematics. We will see this at play when we enter the number theory section of this lecture.
+\end{remark}
+
+\begin{definition}[Theorem]
+    An argument is a \textit{theorem} if it is a true mathematical statement.
+\end{definition}
+
+\begin{definition}[Lemma]
+    A theorem is a \textit{lemma} if it can be used in a proof to establish the truth of another theorem.
+\end{definition}
+
+\begin{definition}[Corollary]
+    A theorem is a \textit{corollary} if it can be proven immediately from some other theorem.
+\end{definition}
+
+\begin{definition}[Axiom]
+    A mathematical statement is an \textit{axiom} if we assume it to be true without proof.
+\end{definition}
+
+\begin{definition}[Conjecture]
+    A mathematical statement is a \textit{conjecture} if there is no proof establishing its truth. Rather, it is proposed to be true by some other evidence or intuition. When a proof is found for the conjecture, it becomes a theorem.
+\end{definition}
+
+Often, a mathematical theorem claims that some conditional statement is true for all elements of a domain. That is, there is an implicit universal quantifier, which the inside of the quantifier being an implication. We will call this type of theorem a \textit{universal theorem} To prove the theorem, we often follow this strategy: \begin{enumerate}
+    \item Universally instantiate with some \textit{particular but arbitrary element} of the domain.
+    \item Use lemmas, definitions, rules of inferences, etc. to prove the conditional statement to be true.
+    \item Universally generalize and conclude the theorem holds true.
+\end{enumerate}
+
+There are also theorems that claim existence (and uniqueness). We will call these theorems \textit{existence (and uniqueness) theorems}.
+
+Now, we are ready to discuss proof techniques for universal theorems. 
+
+\begin{definition}[Trivial Proof]
+    Let $P(c) \implies Q(c)$ be the resulting statement after universally instantiating the claim of a theorem. We can claim that this statement is true by \textit{trivial proof} if $Q(c)$ is known to be true. 
+\end{definition}
+
+\begin{theorem}
+    If $x = y$, then $x = x$.
+\end{theorem}
+
+\begin{proof}
+    The statement is trivially true, since $x = x$ is always true.
+\end{proof}
+
+\begin{definition}[Vacuous Proof]
+    Let $P(c) \implies Q(c)$ be the resulting statement after universally instantiating the claim of a theorem. We can claim that this statement is true by \textit{vacuous proof} if $P(c)$ is known to be false.
+\end{definition}
+
+\begin{theorem}
+    If $2 + 2 = 5$, then $x = x + 1$.
+\end{theorem}
+
+\begin{proof}
+    The statement is vacuously true, since $2 + 2 \neq 5$.
+\end{proof}
+
+For the following five proof techniques, we will provide the definitions first and then see examples of them in the Number Theory section of the lecture.
+
+\begin{definition}[Direct Proof]
+    Let $P(c) \implies Q(c)$ be the resulting statement after universally instantiating the claim of a theorem. We can show that this statement is true by \textit{direct proof} by assuming $P(c)$ is true, and use valid logical and mathematical steps to derive that $Q(c)$ is necessarily true.
+\end{definition}
+
+\begin{definition}[Exhaustive Proof]
+    Let $S = \{s_1, s_2, \dots, s_n \}$ be the domain for the universal quantifier in the theorem, and let $P$ be the predicate inside the quantifier. Then, we can show that the theorem is true by \textit{exhaustive proof} if we can individually show that $P(s_1), P(s_2), \dots, P(s_n)$ are all true.
+\end{definition}
+
+\begin{remark}
+    Note that exhaustive proofs do not require the inside predicate to be a conditional.
+\end{remark}
+
+\begin{definition}[Proof by Cases]
+    Let $P(c) \implies Q(c)$ be the resulting statement after universally instantiating the claim of a theorem, and let $P(c) \equiv P_1(c) \lor P_2(c) \lor \dots \lor P_n(c)$. Then, we can show that the theorem is true by \textit{proof by cases} if we can show that $P_1(c) \implies Q(c), P_2(c) \implies Q(c), \dots, P_n(c) \implies Q(c)$ are all true.
+\end{definition}
+
+The next two proof techniques are called \textit{indirect proofs} in that you have to do some logical steps before applying a proof technique.
+
+\begin{definition}[Contrapositive Proof]
+    Let $P(c) \implies Q(c)$ be the resulting statement after universally instantiating the claim of a theorem. We can show that this statement is true by proving that its contrapositive, $\lnot Q(c) \implies \lnot P(c)$, is true.
+\end{definition}
+
+\begin{definition}[Contradiction Proof]
+    Let $p$ be a statement. We can prove that this statement is true \textit{by contradiction} if we assume that $\lnot p$ is true and derive a contradiction.
+\end{definition}
+
+\begin{remark}
+    You may realize that contradiction proofs do not exactly follow the strategy of universally instantiating first. Indeed, contradiction can be used to prove not just universal conditional statements.
+\end{remark}
+
+The next two proof techniques are methods for existence theorems.
+
+\begin{definition}[Constructive Proof]
+    Let $\exists x \in S, P(x)$ be a theorem. We can show that this theorem is true by \textit{constructive proof} by finding an explicit $s \in S$ such that $P(s)$ is true. In this case, $s$ is called a \textit{witness}.
+\end{definition}
+
+\begin{definition}[Nonconstructive Proof]
+    Let $\exists x \in S, P(x)$ be a theorem. We can show that this theorem is true by \textit{nonconstructive proof} by not finding a witness, but showing existence some other way using valid logical and mathematical steps.
+\end{definition}
+
+Lastly, we have uniqueness proofs.
+
+\begin{definition}[Uniqueness Proof]
+    Let $\exists! x \in S, P(x)$ be a uniqueness theorem. We can show that this theorem is true by proving the corresponding existence theorem $\exists x \in S, P(x)$, where $s$ is a witness, and then prove the following statement: $\forall y \in S, P(y) \implies y = s$. If the existence theorem was proven nonconstructively, we can alternatively prove the following statement: $\forall y, z \in S, P(y) \land P(z) \implies y = z$.
+\end{definition}
+
+We wrap up this section with a quick discussion about disproofs and without loss of generality. Sometimes, one may claim a mathematical statement that is fallacious. To show that a statement is false, we simply need to show the negation is true.
+
+\begin{definition}[Counterexample]
+    Let $\forall x \in S, P(x)$ be a theorem. To show that this theorem is false, it suffices to provide a \textit{counterexample}. That is, find an $x \in S$ such that $P(x)$ is false.
+\end{definition}
+
+\begin{remark}
+    For existence theorems, you may realize that when negating quantifiers, you get a universal quantifier. Then, it follows naturally to apply of the proof techniques from earlier.
+\end{remark}
+
+\begin{definition}[Without Loss of Generality]
+    Sometimes, a proof way write \textit{without loss of generality}, or WLOG, and proceed with some stronger assumption than what was initially given. This is legal when the proof for the excluded cases follows similarly from the logic for the assumption induced after WLOG. This can help simplify proofs and make them easier to read, but it is a double-edged sword. Misuse of WLOG leads to \textit{loss of generality}, which makes it illegal to universally generalize (the implied step at the end of most universal theorems).
+\end{definition}
+
+\section{Number Theory I: Defining Numbers and Divisibility}
+
+We begin our discussion of Number Theory and apply proof techniques to prove some theorems.
+
+\begin{definition}[Natural Numbers]
+    We define the set of \textit{natural numbers}, $\mathbb{N}$, as: 
+    \begin{align*}
+        \mathbb{N} := \{1, 2, 3, \dots\}.
+    \end{align*} If $x \in \mathbb{N}$, we say $x$ is a natural number.
+\end{definition}
+
+\begin{remark}
+    You may recall that in the first lecture, I mention that $:=$ is the ``assignment'' operator. It is also known as the ``define'' operator, which makes it useful for writing definitions.
+\end{remark}
+
+\begin{remark}
+    Another note is that you may realize that the set of natural numbers seems to have no end as evident by the ellipsis (in other words, infinite). We will explore infinite sets more deeply in later lectures on Set Theory.
+\end{remark}
+
+\begin{definition}[Integers]
+    We define the set of \textit{integers} $\mathbb{Z}$ as: \begin{align*}
+        \mathbb{Z} := \{\dots, -2, -1, 0, 1, 2, \dots\}.
+    \end{align*} If $x \in \mathbb{Z}$, we say $x$ is an integer.
+\end{definition}
+
+Before we introduce the definition of rational numbers, we first present a useful notation for sets.
+
+\begin{definition}[Set-Builder Notation]
+    Let $P$ be a predicate defined on some domain $S$. The set $W$, defined to be the set of elements of $S$ where $P$ evaluates to true, can be defined using \textit{set-builder notation} as follows: $W := \{x \in S \mid P(x)\}$. If the domain $S$ is implied, we can simply write $W := \{x \mid P(x)\}$.
+\end{definition}
+
+\begin{remark}
+    An important note is that the left-hand argument of the vertical bar need not just be $x$. We can do whatever we want to it depending on how we want to define $W$. For example, we can have something like $W := \{2x + 5 \mid P(x)\}$, or $W := \{x + 3y - 1 \mid P(x, y) \}$.
+\end{remark}
+
+\begin{definition}[Rational Numbers]
+    We define the set of \textit{rational numbers, $\mathbb{Q}$}, as: \begin{align*}
+        \mathbb{Q} := \{ \frac{p}{q}  \mid p, q \in \mathbb{Z}, q \neq 0 \}.
+    \end{align*} If $x \in \mathbb{Q}$, we say $x$ is a rational number, or $x$ is rational.
+\end{definition}
+
+The definition of real numbers is outside the scope of this course. A rigorous definition of the real numbers (the unique ordered field with least upper bound property) is deferred to an analysis course. However, we will use the notation $\mathbb{R}$ to represent the set of real numbers, and if $x \in \mathbb{R}$, we say $x$ is a real number, or $x$ is real.
+
+\begin{definition}[Irrational Numbers]
+    A number $x$ is \textit{irrational} if $x \in \mathbb{R}$, but $x \notin \mathbb{Q}$.
+\end{definition}
+
+Finally, we provide the \textit{closure} axioms about these numbers.
+
+\begin{definition}[Closure Axioms]
+    We accept the following without proof. \begin{enumerate}
+        \item ($\mathbb{N}$ is \textit{closed} under addition and multiplication): If $x, y \in \mathbb{N}$, then $x + y, xy \in \mathbb{N}$.
+        \item ($\mathbb{Z}$ is \textit{closed} under addition, subtraction, and multiplication): If $x,y \in \mathbb{Z}$, then $x + y, x - y, xy \in \mathbb{Z}$.
+        \item ($\mathbb{Q}$ is \textit{closed} under addition, subtraction, and multiplication): If $x,y \in \mathbb{Q}$, then $x + y, x - y, xy \in \mathbb{Q}$. Furthermore, if $y \neq 0$, then $\frac{x}{y} \in \mathbb{Q}$.
+        \item ($\mathbb{R}$ is \textit{closed} under addition, subtraction, and multiplication): If $x,y \in \mathbb{R}$, then $x + y, x - y, xy \in \mathbb{R}$. Furthermore, if $y \neq 0$, then $\frac{x}{y} \in \mathbb{R}$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    Given the first two axioms, we can actually prove the third axiom. This is a good exercise that we defer to the reader.
+\end{remark}
+
+Now that we have definitions for the numbers that we would like to reason about, we now provide definitions that can further ``describe'' them.
+
+\begin{definition}[Divisibility]
+    Let $n, m \in \mathbb{Z}$ . We say that $n$ is \textit{divisible} by $m$, or $m$ divides $n$, if there exists $k \in \mathbb{Z}$ such that $n = km$. We write $m \mid n$ to denote that $n$ is divisible by $m$, where $\mid$ is the \textit{divides} operator. Conversely, if $n$ is not divisible by $m$, we write $m \nmid n$.
+\end{definition}
+
+In the special case where $m = 2$, we have the following definitions.
+
+\begin{definition}[Even]
+    An integer $n$ is \textit{even} if $2 \mid n$. Equivalently, there exists $k \in \mathbb{Z}$ such that $n = 2k$.
+\end{definition}
+
+\begin{definition}[Odd]
+    An integer $n$ is \textit{odd} if $2 \nmid n$. Equivalently, there exists $k \in \mathbb{Z}$ such that $n = 2k + 1$.
+\end{definition}
+
+Now we are finally ready to prove our first (meaningful) mathematical theorems.
+
+\begin{lemma} \label{lem:1}
+    Let $x, y$ be integers. If $x$ and $y$ are odd, then $xy$ is odd.
+\end{lemma}
+
+\begin{proof}
+    We prove this directly. Let $x, y \in \mathbb{Z}$ be arbitrary, and assume that $x, y$ are odd. By definition of odd, there exists integers $k, l$ such that $x = 2k + 1$ and $y = 2l + 1$. Then, \begin{align*}
+        xy = (2k + 1)(2l + 1) &= 4kl + 2k + 2l + 1 \\
+        &= 2(2kl + k + l) + 1.
+    \end{align*} Since $k$ and $l$ are integers and integers are closed under addition and multiplication, $2kl + k + l$ is an integer. Thus, by definition of odd, $xy = 2(2kl + k + l) + 1$ is odd, thus proving the claim.
+\end{proof}
+
+\begin{corollary} \label{lem:2}
+    Let $x$ be an integer. If $x^2$ is even, then $x$ is even.
+\end{corollary}
+
+\begin{proof}
+    It suffices to prove the contrapositive. That is, if $x$ is odd, then $x^2$ is odd. This follows immediately by applying \ref{lem:1} with $x = y$.
+\end{proof}
+
+Before we introduce the next theorem, we first introduce some more definitions.
+
+\begin{definition}[Divisor]
+    Let $n$ be an integer and define $D_n := \{d \in \mathbb{Z} \mid (d \mid n)\}$. We call $d \in D_n$ a \textit{divisor} of $n$. We call $D_n$ the set of divisors of $n$.
+\end{definition}
+
+\begin{definition}[Greatest Common Divisor]
+    Let $n, m$ be integers, and let $D_n$ and $D_m$ be the set of divisors of $n$ and $m$, respectively. We say that $d$ is a \textit{common divisor} of $n$ and $m$ if $d \in D_n$ and $d \in D_m$ (equivalently, $d\mid n$ and $d \mid m$). We say that $d$ is the \textit{greatest common divisor} of $n$ and $m$ if $\forall d', (d' \mid n \land d' \mid m) \implies d' \leq d$ (i.e. take any other common divisor, then $d$ is at least as big as that common divisor). We write gcd$(n, m) = d$ to denote that $d$ is the greatest common divisor of $n$ and $m$.
+\end{definition}
+
+\begin{definition}[Relatively Prime]
+    Let $n$ and $m$ be integers. We say that $n$ and $m$ are \textit{relatively prime} (or coprime) if gcd$(n, m) = 1$.
+\end{definition}
+
+\begin{lemma} \label{lem:3}
+    Let $n, m$ be integers. If $\gcd(n, m) = d$, then $\gcd(\frac{n}{d}, \frac{m}{d}) = 1$.
+\end{lemma}
+
+\begin{proof}
+    We prove this by contradiction. Assume by contradiction there exist $n, m \in \mathbb{Z}$, such that $\gcd(n, m) = d$, but $\gcd(\frac{n}{d}, \frac{m}{d}) \neq 1$. Note that 1 is a common divisor of $\frac{n}{d}$ and $\frac{m}{d}$, since $\frac{n}{d} = \frac{n}{d} \cdot 1$ and $\frac{m}{d} = \frac{m}{d} \cdot 1$, so by definition of greatest common divisor, we have that $1 \leq \gcd(\frac{n}{d}, \frac{m}{d})$. But since we assume $1 \neq \gcd(\frac{n}{d}, \frac{m}{d})$, it must be that $\gcd(\frac{n}{d}, \frac{m}{d}) > 1$. Let $l = \gcd(\frac{n}{d}, \frac{m}{d})  > 1$. By definition of common divisors, we have that $l \mid \frac{n}{d}$ and $l \mid \frac{m}{d}$, and by definition of divisibility, we have that there exist integers $a$ and $b$ such that $\frac{n}{d} = la$ and $\frac{m}{d} = lb$. Multiplying by $d$ on both sides, we have $n = dla$ and $m = dlb$. Since $d$ and $l$ are integers and integers are closed under multiplication, $dl$ is an integer. By definition of divisibility, $dl \mid n$ and $dl \mid m$, so by definition of common divisors, $dl$ is a common divisor of $n$ and $m$. However, since $l > 1$, multiplying by $d$ on both sides gives us $dl > d = \gcd(n, m)$, which contradicts the fact that $d$ is the greatest common divisor of $n$ and $m$. Thus, by contradiction, the lemma holds.
+\end{proof}
+
+\begin{remark}
+    Note that the theorem was a conditional statement, i.e. of the form $p \implies q$, it may not be obvious why we assumed what we assumed by contradiction. However, if we apply a few equivalence identities, we get \begin{align*}
+        \lnot (p \implies q) \equiv \lnot (\lnot p \lor q) \equiv \lnot(\lnot p) \land \lnot q \equiv p \land \lnot q.
+    \end{align*} This is why we assumed the hypothesis \textbf{and} the negation of the conclusion in the proof. You may also notice that we claimed \textit{existence} instead of \textit{arbitrary} $n, m$. This was due to the fact that I decided to assume the negation of the quantified statement before instantiation. Either order works, as long as every step taken is logically and mathematically sound.
+\end{remark}
+
+\begin{lemma} \label{lem:4}
+    Let $n, m$ be integers, with $m \neq 0$. There exist relatively prime integers $k, l$ such that $\frac{n}{m} = \frac{k}{l}$.
+\end{lemma}
+
+\begin{proof}
+    We prove this constructively. Let $n, m \in \mathbb{Z}$ be arbitrary, and let $\gcd(n, m) = d$. By definition of common divisor, $d \mid n$ and $d \mid m$, so by definition of divisibility, there exist integers $k, l$ such that $n = dk$ and $m = dl$. We claim that $\frac{n}{m} = \frac{k}{l}$. Indeed, \begin{align*}
+        \frac{n}{m} = \frac{dk}{dl} = \frac{k}{l}.
+    \end{align*} It remains to show that $\gcd(k, l) = 1$. Note that $k = \frac{n}{d}$ and $l = \frac{m}{d}$, so by equality, $\gcd(\frac{n}{d}, \frac{m}{d}) = \gcd(k, l)$. By \ref{lem:3}, since $\gcd(n, m) = d$, $\gcd(\frac{n}{d}, \frac{m}{d}) = 1$. Thus, $\gcd(k, l) = 1$, proving the claim.
+\end{proof}
+
+\begin{remark}
+    This is actually a nested quantifier, so it's necessary to universally instantiate first, and then prove the inside existence statement.
+\end{remark}
+
+\begin{remark}
+    The theorem is exactly the method of \textit{reducing fractions to lowest terms} discussed in elementary/middle school.
+\end{remark}
+
+\begin{theorem} \label{thrm:1}
+    $\sqrt 2$ is irrational. (Note: Assume without proof that $\sqrt{2} \in \mathbb{R}$.)
+\end{theorem}
+
+\begin{proof}
+    We prove this by contradiction, thus, assume $\sqrt 2$ is not irrational. Since $\sqrt{2} \in \mathbb{R}$, it must be that $\sqrt{2} \in \mathbb{Q}$ since $\sqrt{2} \notin \mathbb{Q}$ would imply that $\sqrt2$ is irrational by definition of irrational numbers.
+
+    Since $\sqrt 2$ is rational, by definition of rational numbers, there exist $a, b \in \mathbb{Z}$ with $b \neq 0$ such that $\sqrt 2 = \frac{a}{b}$. By \ref{lem:4}, it is legal to assume that $\gcd(a, b) = 1$. Then, \begin{align*}
+        \sqrt2 = \frac{a}{b} \implies 2 = \frac{a^2}{b^2} \implies 2b^2 = a^2.
+    \end{align*} Since $a \in \mathbb{Z}$, $a^2 \in \mathbb{Z}$ by closure of integers under multiplication. Thus, by definition of even, $2 \mid a^2$. From \ref{lem:2}, we have that $2 \mid a$. Thus, by definition of even, there exists some integer $k$ such that $a = 2k$. Then, \begin{align*}
+        2b^2 = a^2 \implies 2b^2 = (2k)^2 \implies 2b^2 = 4k^2 \implies b^2 = 2k^2.
+    \end{align*} Since $k \in \mathbb{Z}$, $k^2 \in \mathbb{Z}$ by closure of integers under multiplication. Thus, by definition of even, $2 \mid b^2$. By \ref{lem:2}, $2 \mid b$. By definition of common divisors, $2$ is a common divisor of $a$ and $b$. But we initially assumed that $\gcd(a,b) = 1$, so $2$ being a common divisor is a contradiction. 
+
+    Thus, it must be that $\sqrt 2$ is irrational.
+\end{proof}
+
+We wrap up this lecture by presenting an elegant proof for the following theorem.
+
+\begin{theorem}
+    There exist irrational numbers $x, y$ such that $x^y$ is rational.
+\end{theorem}
+
+\begin{proof}
+    We prove this nonconstructively and by cases. Take $x = y = \sqrt2$. By \ref{thrm:1}, $x = y = \sqrt2$ is irrational. We now have two cases.
+
+    Case 1: $x^y = \sqrt2 ^{\sqrt2}$ is rational. Then we are done.
+
+    Case 2: $x^y = \sqrt2 ^{\sqrt 2}$ is irrational. Then, take $z = \sqrt2 ^ {\sqrt2}$ which is irrational. Then, \begin{align*}
+        z^x = \left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}} = (\sqrt 2)^2 = 2 = \frac{2}{1},
+    \end{align*} which is clearly rational.
+
+    \noindent In either case, we have shown the existence of two irrational numbers $x, y$ such that $x^y$ is rational, thus proving the claim.
+\end{proof}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will continue our discussion of Number Theory with modular congruence and the Division algorithm, and a primer on absolute value.
+  \item We will begin our discussion of Set Theory.
+\end{itemize}
+
+\end{document}

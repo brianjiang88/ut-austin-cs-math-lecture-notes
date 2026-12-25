@@ -1,0 +1,155 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsthm, amsmath, amssymb}
+\usepackage{tikz}
+\usepackage{caption, subcaption}
+\usetikzlibrary{positioning}
+\usetikzlibrary{calc}
+\usepackage{geometry}[margin=1in]
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+\title{LP Vertex Optimality Proof}
+
+\begin{document}
+
+\maketitle
+
+\section{Convex Sets}
+
+\begin{definition}[Convex Set]
+    Let $X \subseteq \R^d$. We say that $X$ is \textbf{convex} if for all $\x, \y \in X$, for all $\lambda \in [0, 1]$, \begin{align*}
+        (1 - \lambda)\x + \lambda \y \in X.
+    \end{align*} 
+\end{definition}
+
+\noindent An example: the unit ball in $\R^2$.
+
+% preamble: \usepackage{tikz}
+%           \usetikzlibrary{calc,positioning}
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+  \def\lam{0.45}
+  \coordinate (X) at (-0.7,0.15);
+  \coordinate (Y) at (0.45,0.72);
+  \coordinate (Z) at ($(X)!\lam!(Y)$);
+
+  \fill[blue!6] (0,0) circle (1);
+  \draw[->] (-1.35,0) -- (1.45,0) node[right] {$x_1$};
+  \draw[->] (0,-1.35) -- (0,1.45) node[above] {$x_2$};
+  \draw[thick] (0,0) circle (1);
+  \foreach \t/\lab in {-1/{$-1$},1/{$1$}}{
+    \draw (\t,0.03) -- (\t,-0.03) node[below,xshift={\t*5pt}] {\lab};
+    \draw (0.03,\t) -- (-0.03,\t) node[left,yshift={\t*5pt}] {\lab};
+  }
+  \draw[very thick] (X) -- (Y);
+  \fill (X) circle (1pt) node[left=3pt] {$\x$};
+  \fill (Y) circle (1pt) node[above=3pt] {$\y$};
+  \fill (Z) circle (1pt);
+  \node[below right=0pt and 2pt] at (Z) {$(1-\lambda)\x+\lambda \y$};
+\end{tikzpicture}
+\end{center}
+
+\section{Applying Convexity to LPs}
+
+\noindent Crucially, for linear programs, the feasible region is a convex set:
+
+\begin{proposition}[Feasible Region is Convex]
+    Let $A \in \R^{m\times n}$, $\mathbf b \in \R^m$. Let $X \subseteq \R^n$ be the set of all points $\x \in X$ that satisfy $A\x \leq \mathbf b$ (i.e. $X$ is the feasible region). Then, $X$ is convex.
+\end{proposition}
+
+\begin{proof}
+    Take $\x, \y \in X$, thus by definition of $X$, we have \begin{align}
+        & A\x \leq \mathbf b, \\
+        & A\y \leq \mathbf b.
+    \end{align} Taking $\lambda \in [0, 1]$ to be arbitrary, multiply (1) by $1 - \lambda$ and (2) by $\lambda$ and adding them together gives \begin{align*}
+        & (1 - \lambda) A \x + \lambda A \y \leq (1 - \lambda) \mathbf b + \lambda \mathbf b = \mathbf b\\
+        \implies& A \left( (1 - \lambda)\x + \lambda \y \right) \leq \mathbf b,
+    \end{align*} so $(1 - \lambda)\x + \lambda \y \in X$, proving the claim.
+\end{proof}
+
+\begin{lemma}[Finite Number of Intersections]
+    Let $A \in \R^{m\times n}$ and $\mathbf b \in \R^m$. The number of intersection points formed by the $m$ constraints in $\R^n$ is upper bounded by \begin{align*}
+        \binom{m}{n} = \frac{m!}{n!(m - n)!} \in \N.
+    \end{align*}
+\end{lemma}
+
+\noindent Note: because of implicit constraints such as non-negativity, it is usually the case that $m \geq n$. \\
+
+\noindent Intuition in two dimensions. How might we form an intersection point? Take two lines, and see where they intersect. There are $m$ constraints, thus $m$ lines to choose from, giving the $\binom{m}{2}$ upper bound. Why is this an upper bound? Because any two arbitrary lines may not give a unique intersection point (e.g. three lines intersecting at the same point), or may not give an intersection point at all (e.g. parallel lines)!
+
+\begin{proof} For $n$ dimensions, a system of $n$ equations, represented by $A' \in \R^{n \times n}$ and $\mathbf b' \in \R^n$ has a unique solution (i.e. intersection point) if and only if $A'$ is full rank (equivalently, every column of $A$ is linearly independent). Since we have $m$ constraints given by $A \in \R^{m \times n}$ and $\mathbf b \in \R^m$, we can combinatorially construct $\binom{m}{n}$ systems of $n$ equations by doing the following: \\
+
+\noindent Loop over all $\binom{m}{n}$ subsets $S \subseteq \{1, 2, \dots, m\}$ such that $|S| = n$. Define $A_S$ as the $n\times n$ submatrix of $A$ consisting of rows $\mathbf a_s$ for all $s \in S$, and $\mathbf b_S \in \R^n$ the corresponding subvector of $\mathbf b$ containing the elements $b_s$ for all $s \in S$. Then, the system $A_S \x = \mathbf b_S$ gives the intersection point $\x^* = A^{-1}_S \mathbf b_S$ iff $A_S$ is full rank. Otherwise, the system does not give any intersection points, and redundancies, such as $A_S$ and $A_{S'}$ giving the same intersection point only further decrease the number of points, thus giving us the $\binom{m}{n}$ upper bound.
+\end{proof}
+
+\begin{proposition}[Finite Number of Vertices of the Feasible Region]
+     Let $A \in \R^{m\times n}$, $\mathbf b \in \R^m$, $\mathbf c \in \R^n$. Let $X \subseteq \R^n$ be the set of all points $\x \in X$ that satisfy $A\x \leq \mathbf b$ (i.e. $X$ is the feasible region). The number of vertices of the feasible region is finite. By extension, letting $V$ be the vertex set of $X$, there exists a vertex $\mathbf v^* \in V$ satisfying \begin{align*}
+         \mathbf v^* = \argmin_{\mathbf v \in V} \mathbf{c}^\top \mathbf v.
+     \end{align*}
+\end{proposition}
+
+\begin{proof}
+    The set of vertices of the feasible region is a subset of the set of intersection points, so the claim immediately holds from Lemma 2.2.
+\end{proof}
+
+\begin{lemma}[Convex Combinations of Vertices (only for bounded feasible region)]
+    Let $A \in \R^{m\times n}$, $\mathbf b \in \R^m$, $\mathbf c \in \R^n$. Let $X \subseteq \R^n$ be the set of all points $\x \in X$ that satisfy $A\x \leq \mathbf b$ (i.e. $X$ is the feasible region). Assume $X$ is bounded. Let $V \subset X$ be the vertices of $X$, and let $|V| = k \in \N$ (by Proposition 2.3). Then, for all $\x \in X$, there exists constants $\lambda_1, \lambda_2, \dots, \lambda_k \geq 0$ satisfying $\lambda_1 + \lambda_2 + \dots + \lambda_k = 1$, and \begin{align*}
+        \x = \sum_{i = 1}^k \lambda_i \mathbf v_i,
+    \end{align*} where $\mathbf v_i \in V$. In other words, every point $\x \in X$ is a convex combination of vertices. 
+\end{lemma}
+
+\begin{proof}
+    Let $r(\x)$ be the tight, linearly independent constraints on $\x \in X$. A constraint $\mathbf a^\top \x \leq b$ is tight if it holds with equality: $\mathbf a^\top \x = b$. Observe that there are at most $n$ linearly independent constraints by construction. Let $m(\x) = n - r(\x)$. For all $\x$, we have $0 \leq m(\x) \leq n$. We proceed by induction on $m(\x)$. \\
+
+    \noindent Base case: $m(\x) = 0$. Then, $r(\x) = n$, so there are $n$ tight, linearly independent constraints. From the proof of Lemma 2.2, it follows $\x$ must be a vertex, so there exists $i \in \{1, 2, \dots, k\}$ such that $\x = \mathbf v_i$. Then, $\lambda_j = 0$ for all $j \neq i$ and $\lambda_i = 1$ satisfies the claim. \\
+
+    \noindent Inductive step: assume that every point $\x$ such that $0 \leq m(\x) \leq j$ can be expressed as a convex combination of vertices. Let $\x'$ be any point such that $m(\x') = j + 1 \geq 1$. Since $r(\x') < n$, there exists a direction vector $\mathbf d \neq \mathbf 0$ such that $\mathbf a_i^\top \mathbf d = 0$ for all tight constraints $i$. Then, traveling along the line $\x' + t\mathbf{d}$ for $t \in \R$, the tight constraints stay tight, and by boundedness of $X$, there exist $t_1, t_2$ satisfying $t_1 < 0 < t_2$ and \begin{align*}
+        \{t: \x' + t \mathbf d \in X\} = [t_1, t_2].
+    \end{align*} Let $\x_1 = \x + t_1\mathbf d$, and $\x_2 = \x + t_2 \mathbf d$. Crucially, at both $t_1, t_2$, the points $\x_1$ and $\x_2$ are tight at some new constraint (otherwise, $t_2$ could be increased and $t_1$ could be decreased). Thus, $r(\x_1) > r(\x')$ and $r(\x_2) > r(\x')$, or equivalently, $m(\x_1) < m(\x')$, and $m(\x_2) < m(\x')$. By the inductive hypothesis, $\x_1$ and $\x_2$ can be expressed as convex combinations of vertices. \\
+
+    \noindent Thus, let $\x_1 = \alpha_1 \mathbf v_1 + \dots + \alpha_k \mathbf v_k$, and $\x_2 = \beta_1 \mathbf v_1 + \dots + \beta_k \mathbf v_k$, where $\alpha_1 + \dots + \alpha_k = \beta_1 + \dots + \beta_k = 1$. Observe that $\x'$ is a convex combination of $\x_1$ and $\x_2$: \begin{align*}
+        \x &= \left( \frac{t_2}{t_2 - t_1}\right)\x_1 + \left( -\frac{t_1}{t_2 - t_1}\right) \x_2 \\
+        &= \left[ \left( \frac{t_2}{t_2 - t_1}\right)\alpha_1 - \left(\frac{t_1}{t_2 - t_1} \right) \beta_1 \right] \mathbf v_1 + \dots + \left[ \left( \frac{t_2}{t_2 - t_1}\right)\alpha_k - \left(\frac{t_1}{t_2 - t_1} \right) \beta_k \right] \mathbf v_k,
+    \end{align*} which is a convex combination of the vertices $\mathbf v_1, \dots, \mathbf v_k$.
+\end{proof}
+
+\noindent Note: The proof for unbounded feasible regions requires something called the Minkowski-Weyl theorem, which I am frankly too lazy to understand and break down in a digestible way.
+
+\begin{theorem}[Optimality at Vertex]
+    Let $A \in \R^{m\times n}$, $\mathbf b \in \R^m$, $\mathbf c \in \R^n$. Let $X \subseteq \R^n$ be the set of all points $\x \in X$ that satisfy $A\x \leq \mathbf b$ (i.e. $X$ is the feasible region). Assume $X$ is bounded. Let $V \subset X$ be the vertices of $X$, and let $|V| = k \in \N$ (by Proposition 2.3), and let vertex $\mathbf v^* \in V$ satisfy \begin{align*}
+         \mathbf v^* = \argmin_{\mathbf v \in V} \mathbf{c}^\top \mathbf v.
+     \end{align*} Then, $\mathbf v^*$ is the optimal point for the LP objective. That is, \begin{align*}
+         \mathbf v^* = \argmin_{\x \in X} \mathbf c^\top \x.
+     \end{align*}
+\end{theorem}
+
+\begin{proof}
+    Let $\x \in X$ be arbitrary. We need to show that $\mathbf c^\top \mathbf{v}^* \leq \mathbf c^\top \x$. By Lemma 2.4, $\x$ can be written as a convex combination of vertices: \begin{align*}
+        \x = \lambda_1 \mathbf{v}_1 + \dots + \lambda_k \mathbf v_k,
+    \end{align*} where $\lambda_1 + \dots + \lambda_k = 1$. Then, \begin{align}
+        \mathbf c^\top \x &= \mathbf c^\top (\lambda_1 \mathbf{v}_1 + \dots + \lambda_k \mathbf v_k)  \\
+        &= \lambda_1 \mathbf c^\top \mathbf v_1 + \dots + \lambda_k \mathbf c^\top \mathbf v_k \\
+        &\geq \lambda_1 \mathbf c^\top \mathbf v^* + \dots + \lambda_k \mathbf c^\top \mathbf v_k = (\lambda_1 +\dots +  \lambda_k) \mathbf c^\top \mathbf v^* = \mathbf c^\top\mathbf v^*. 
+    \end{align} (3) substitutes the convex combination for $\x$, (4) applies the distributive property, and the inequality in (5) follows from the optimality of $\mathbf v^*$ on the vertex set.
+\end{proof}
+\end{document}

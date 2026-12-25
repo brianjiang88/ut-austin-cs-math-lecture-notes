@@ -1,0 +1,145 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{listings}
+\usepackage{CJKutf8}
+\usepackage[backend=biber, style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    showstringspaces=false
+}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \CourseName}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Poomslay Fall 2026 Final: Computer Science Section - Answers and Grading Scheme}
+\renewcommand{\Author}{Brian Jiang}
+
+\makelecturetitle
+UH-OH SPOILER ALERT. PROCEED TO NEXT PAGE AT YOUR PERIL.
+ \newpage
+
+\begin{question}[Kiki, do you love me?]
+    Correct answers: A and D. (0)
+    
+    Grading: \begin{itemize}
+        \item 1 for both correct answers.
+        \item 0.5 for one correct and one incorrect.
+        \item 0 for two incorrect.
+        \item 0 for choosing any number of answers not equal to two.
+    \end{itemize}
+\end{question}
+
+\begin{question}[Troubleshooting 101] 
+    Correct answers: C and D. (0)
+
+    Grading: \begin{itemize}
+        \item 1 for both correct answers.
+        \item 0.5 for one correct and one incorrect.
+        \item 0 for two incorrect.
+        \item 0 for choosing any number of answers not equal to two.
+    \end{itemize}
+\end{question}
+
+\begin{question}[DSA, Moons, and Polynomials]
+    Correct answer: E. (1)
+\end{question}
+
+\begin{question}[Operating Systems: Threads and Race Conditions]
+    Correct answer: A. (0)
+\end{question}
+
+\begin{question}[Complexity Theory]
+    Correct answers in order: NO, $s_i$, $s_i$, $T/2$, $T/2$, YES, NO. (1)
+
+    Grading: 0.3 points for trying. +0.1 point for each correct answer.
+\end{question}
+
+\begin{question}[Kiki is secretly Lucas; a Kiki sequel] 
+    Two parts, each 1 point. (1)
+
+    \textbf{Part (A)}. Correct answer: D.
+
+    \textbf{Part (B)}. Correct answer: B.
+\end{question}
+
+\begin{question}[AI]
+Correct answer: A. (0)
+
+\end{question}
+
+Bonus point grading:
+As expressed above, the correct vector is $c^* = [0, 0, 1, 0, 1, 1, 0]$. For $c \in \{0, 1\}^7$, the grade of $c$ is calculated by  $\max\{0, 1 - 0.3\sum_{i=1}^7 \mathbf{1}(c_i \neq c_i^*)\}$.
+
+\begin{question}[Miscellaneous]
+\begin{CJK*}{UTF8}{gbsn}
+    Correct answer: Li Yunrui. Permitted alternatives: Yunrui Li, Li Yun Rui, Yun Rui Li, 李昀锐, Xiaolin, Xiao Lin, 小林.
+\end{CJK*}
+\end{question}
+\end{document}

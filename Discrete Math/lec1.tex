@@ -1,0 +1,332 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 1: Propositions and Intro to First-Order Logic}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Introduction to Discrete Math}
+Discrete Mathematics is usually the first proof-based course an undergraduate student takes. It differs from the application-based problem solving covered in Calculus. Instead of applying theorems and results to solve problems, we start from a base set of axioms and use those axioms to rigorously prove these results.
+
+\section{Disclaimer}
+Some of the terminology in the earlier lectures is thrown around without rigorous definitions. I will make remarks as to when I use language that will be defined in a later lecture.
+
+\section{Propositions}
+
+\begin{definition}[Proposition, Truth Value, and Equivalence]
+    A \textit{proposition} $p$ is a declarative statement that has a \textit{truth value} of true ($T$), or false ($F$). A proposition cannot have no truth value, and it cannot simulataneously have both truth values of $T$ and $F$. We note that the truth values $T$ and $F$ are also propositions.
+    \begin{enumerate}
+        \item When $p$ has a truth value of $T$, we often say $p$ is true, ``it is the case $p$'', or simply $p$. We also write $p \equiv T$, where $\equiv$ is the \textit{equivalence} operator.
+        \item When $p$ has a truth value of $F$, we often say $p$ is false, or ``it is not the case $p$.'' We also write $p \equiv F$.
+    \end{enumerate} 
+
+    In general, the $equivalence$ operator $\equiv$ is a binary operator, and when we write $p \equiv q$, we say that the propositions $p$ and $q$ are logically equivalent.
+
+    When we want to declare a proposition $p$, we use the \textit{assignment operator} $:=$, and write \begin{align*}p:=  \text{``statement.''}\end{align*}
+\end{definition}
+
+\begin{remark}
+    We will define operators rigorously in a later lecture when we have more tools to do so.
+\end{remark}
+
+\begin{example}
+    Determine whether or not the following are valid declarations of propositions. If they are, determine their truth value. \begin{enumerate}
+        \item $p_1 :=$ ``Brian Jiang is the author of this lecture.''
+        \item $p_2:=$ ``2 + 2 = 5.''
+        \item $p_3 :=$ ``The best ice cream flavor is chocolate.''
+        \item $p_4 :=$ ``$p_3$ is a proposition.''
+        \item $p_5 := T$.
+        \item $p_6 := F$.
+    \end{enumerate}
+\end{example}
+
+\begin{solution} The following are solutions to the above example.
+    \begin{enumerate}
+        \item $p_1$ is a proposition, with a truth value of $T$.
+        \item $p_2$ is a proposition, with a truth value of $F$.
+        \item $p_3$ is not a proposition, since it does not have a truth value (i.e. it is neither true or false).
+        \item $p_4$ is a proposition, with a truth value of $F$.
+        \item $p_5$ is a proposition, with a truth value of $T$.
+        \item $p_6$ is a proposition, with a truth value of $F$.
+    \end{enumerate}
+\end{solution}
+
+\begin{remark}
+    We will also note that the truth value of a proposition need not be known for a proposition to be valid. For example, ``tomorrow will be sunny,'' is a proposition, but its truth value is not known. We will explore this in a later portion in this lecture.
+\end{remark}
+
+\section{Logical Operators}
+
+Many times, we may want to connect propositions together to form more expressive statements. This motivates the following definitions of the following five logical operators (sometimes also called logical connectives).
+
+\begin{definition}[Negation]
+    Let $p$ be a proposition. We denote \textit{the negation} of $p$ as the proposition $\lnot p$, where $\lnot$ is the unary \textit{negation} operator on propositions. We read $\lnot p$ as ``the negation of $p$'', ``not $p$'', or ``it is not the case that $p$.'' \begin{enumerate}
+        \item When $p$ has a truth value of $T$, $\lnot p$ has a truth value of $F$, and vice versa.
+        \item When $p$ has a truth value of $F$, $\lnot p$ has a truth value of $T$, and vice versa.
+    \end{enumerate}
+
+    Alternatively, we may refer to $\lnot p$ as the \textit{logical not} of $p$.
+\end{definition}
+
+\begin{definition}[Conjunction]
+    Let $p$ and $q$ be propositions. We define the \textit{conjunction} of $p$ and $q$ as $p \land q$, where $\land$ is the binary \textit{conjunction} operator on propositions.  We primarily read $p \land q$ as ``$p$ and $q$.'' \begin{enumerate}
+        \item When both $p$ and $q$ have truth values of $T$, $p \land q$ has a truth value of $T$, and vice versa.
+        \item When at least one of $p$ and $q$ have truth values of $F$, $p \land q$ has a truth value of $F$, and vice versa.
+    \end{enumerate} Alternatively, we may refer to $p \land q$ as the the \textit{logical and} of $p$ and $q$.
+\end{definition}
+
+\begin{definition}[Disjunction]
+    Let $p$ and $q$ be propositions. We define the \textit{disjunction} of $p$ and $q$ as $p \lor q$, where $\lor$ is the binary \textit{disjunction} operator on propositions.  We primarily read $p \lor q$ as ``$p$ or $q$.'' \begin{enumerate}
+        \item When at least one of $p$ and $q$ have truth values of $T$, $p \lor q$ has a truth value of $T$, and vice versa.
+        \item When both $p$ and $q$ have truth values of $F$, $p \lor q$ has a truth value of $F$, and vice versa.
+    \end{enumerate} Alternatively, we may refer to $p \lor q$ as the \textit{logical or} of $p$ and $q$.
+\end{definition}
+
+\begin{definition}[Implication]
+    Let $p$ and $q$ be propositions. We define \textit{implication} as $p \implies q$, where $\implies$ is the binary \textit{implies} operator on propositions. We defer the reading of $p \implies q$ to the next lecture, but for now we will read $p \implies q$ as ``$p$ \textit{implies} $q$'' or ``if $p$, then $q$.'' We may also refer to $p \implies q$ as a \textit{conditional statement.} We sometimes also call $p$ the \textit{antecedent} or \textit{hypothesis}, and $q$ the \textit{consequent} or {conclusion}. \begin{enumerate}
+        \item When $p$ is false, $p \implies q$ is true.
+        \item When $p$ is true and $q$ is true, $p \implies q$ is true.
+        \item When $p$ is true and $q$ is false, $p \implies q$ is false.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}[Biconditional]
+    Let $p$ and $q$ be propositions. We define \textit{biconditional} as $p \iff q$, where $\iff$ is the binary \textit{biconditional} operator on propositions. We defer the reading of $p \iff q$ to the next lecture, but for now we will read $p \iff q$ as ``$p$ if and only if $q$,'' and we often abbreviate this in writing to $p$ iff $q$. 
+    \begin{enumerate}
+        \item When $p$ and $q$ have the same truth value, i.e. $p \equiv q$, $p \iff q$ has a truth value of $T$.
+        \item When $p$ and $q$ have different truth values, i.e. $p \not\equiv q$, $p \iff q$ has a truth value of $F$.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}[Compound and Atomic Proposition, Propositional Expression]
+    Let $p$ be a proposition. We say $p$ is a \textit{compound proposition} if there exists propositions $q_1, q_2, \dots, q_n$ such that $p$ can be written in the form of $q_1, q_2, \dots, q_n$ connected by logical operators. This form is also called a \textit{propositional expression}, or \textit{propositional formula}. Otherwise, we say $p$ is an \textit{atomic proposition}, or $p$ is \textit{atomic}.
+\end{definition}
+
+\begin{remark}
+    The meaning of ``exists'' will be defined in a later lecture, but for now go with your intuition \smiley{}.
+\end{remark}
+
+\begin{example}
+    Let $p:=$ ``Today is sunny,'' $q :=$ ``Lucky Lab is giving out free drinks,'' and $r :=$ ``Discrete Math is essential for Operating Systems.'' Give propositional expressions for the following statements. \begin{enumerate}
+        \item Today is sunny and Lucky Lab is giving out free drinks.
+        \item Today is not sunny, and Lucky Lab is not giving out free drinks or Discrete Math is essential for Operating Systems.
+        \item If today is sunny, then Discrete Math is not essential for Operating Systems.
+        \item Today is not sunny iff Lucky Lab is giving out free drinks.
+        \item If Discrete Math is not essential for Operating Systems, then Lucky Lab is not giving out free drinks or Discrete Math is essential for Operating Systems.
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    Below are the solutions for the above example.
+    \begin{enumerate}
+        \item $p \land q$.
+        \item $\lnot p \land (\lnot q \lor r)$.
+        \item $p \implies \lnot r$.
+        \item $\lnot p \iff q$.
+        \item $\lnot r \implies (\lnot q \lor r)$.
+    \end{enumerate}
+\end{solution}
+
+\begin{remark}
+    You may notice that many of the above statements don't seem to make any meaningful sense in English. However, they are declarative, and that's all that matters for propositions.
+\end{remark}
+
+\begin{remark}
+    You may also notice the parentheses around certain connectives. While there is a order of operations for logical operators (just like how there is PEMDAS for arithmetic operations), it is often easier to add parentheses to make explicit the order in which we analyze these expressions. While it is good practice to include parentheses to specify the order of operations, we provide the logical precedence chart when parentheses are lacking.
+\end{remark}
+
+\begin{definition}[Logical Precedence]
+    Consider a compound proposition consisting of $\lnot$, $\land$, $\lor$, $\implies$, and $\iff$ operators. We have the following logical predence (from most important - first processed, to least important - last processed):
+    \begin{enumerate}
+        \item $\lnot$,
+        \item $\land$,
+        \item $\lor$,
+        \item $\implies$ and $\iff$.
+    \end{enumerate}
+\end{definition}
+
+\noindent As you can see, in the above definitions, it is quite tedious to explain case by case what the truth values of the compound propositions are given the truth values of $p$ and $q$. You may also realize that when we are talking about propositions in the abstract, the truth values of these propositions are not known. This motivates the following, concise way to express these definitions.
+
+\begin{definition}[Truth Value Assignment]
+    Let $q_1, q_2, \dots, q_n$ be an array of propositions with unknown truth values. A truth value assignment to this array of propositions is an $n$-length array of $T$s and $F$s that we will call $A$. We say that $q_i$ is assigned the truth value $A_i$.
+\end{definition}
+
+\begin{remark}
+    We can observe that for $n$ propositions, we will have $2^n$ possible truth assignments, since each proposition can be assigned one of two values, $T$ and $F$.
+\end{remark}
+
+\begin{definition}[Truth Table]
+    Let $p$ be a compound proposition that consists of propositions $q_1, q_2, \dots, q_n$. We can use a \textit{truth table} consisting of $2^n$ rows to \textit{define} $p$, where each row corresponds to a truth assignment of $q_1, q_2, \dots, q_n$, and the column corresponding to some proposition is the truth value it is assigned in each possible assignment.
+\end{definition}
+
+\begin{remark}
+    This definition is quite hard to parse, so we will give the definitions of the logical operators to show concretely what this means.
+\end{remark}
+
+\begin{definition}[Truth Table Definition for  Logical Operators]
+    Let $p, q$ be propositions. Then, we construct the following truth table to define $\lnot p$, $\lnot q$, $p \land q$, $p \lor q$, $p \implies q$, and $p \iff q$.
+    
+    \begin{center}    
+        \begin{tabular}{c|c|c|c|c|c|c|c}
+             $p$ & $q$ & $\lnot p$ & $\lnot q$ & $p \land q$ & $p \lor q$ & $p \implies q$ & $p \iff q$  \\
+             \hline
+             $T$ & $T$ & $F$ & $F$ & $T$ & $T$ & $T$ & $T$ \\
+             $T$ & $F$ & $F$ & $T$ & $F$ & $T$ & $F$ & $F$ \\ 
+             $F$ & $T$ & $T$ & $F$ & $F$ & $T$ & $T$ & $F$ \\ 
+             $F$ & $F$ & $T$ & $T$ & $F$ & $F$ & $T$ & $T$
+        \end{tabular}
+    \end{center}
+\end{definition}
+
+\noindent The appeal of the truth table is its conciseness and it also gives rise to our first proof technique.
+
+\section{Truth Table Proofs}
+We first define a few terms to further characterize propositions.
+\begin{definition}[Tautology, Contradiction, Contingency]
+    Let $p$ be a compound proposition consisting of propositions $q_1, q_2, \dots, q_n$. Then, we have the following definitions: \begin{enumerate}
+        \item If every truth assignment to $q_1, \dots, q_n$ results in $p \equiv T$, we say that $p$ is a \textit{tautology}.
+        \item If every truth assignment to $q_1, \dots, q_n$ results in $p \equiv F$, we say that $p$ is a \textit{contradiction}.
+        \item Otherwise, (i.e. some truth assignments give $p \equiv T$ and others give $p \equiv F$), we say that $p$ is a \textit{contingency}. We also say that $p$ is \textit{satisfiable}.
+    \end{enumerate} In particular, we can use truth tables to prove that a proposition $p$ is either a tautology, contradiction, or contingency. If we construct a truth table containing every truth value assignment to $q_1, \dots, q_n$, we can analyze the column corresponding to proposition $p$. \begin{enumerate}
+        \item If every entry in the column corresponding to $p$ is $T$, then $p$ is a tautology.
+        \item If every entry in the column corresponding to $p$ is $F$, then $p$ is a contradiction.
+        \item Otherwise, $p$ is a contingency.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    You may notice that we are starting to shift into implication-like statements for definitions. To be precise, definitions are actually biconditionals, but in the mathematical community, it is often convention keep them as one-directional implications. When we specify that some statement is a \textit{definition}, it is understood that it is actually a biconditional statement.
+\end{remark}
+
+\begin{remark}
+    The notion of ``every'' (often said as ``for all'') will be defined in a later lecture.
+\end{remark}
+
+\begin{remark}
+    Tautologies are also satisfiable. In algorithms, you will see that the problem of ``satisfiability'' (i.e. given a compound proposition $p$, determine if $p$ is satisfiable) is classified as computationally ``hard'' (more precisely, NP-complete).
+\end{remark}
+
+\noindent It naturally follows to ask, how do I construct the truth table so that I can figure out the truth assignments for $p$? This is where the use of parentheses helps. Following the order of parentheses in the expression form of $p$, we will eventually construct $p$ entirely, and the truth assignments will come naturally.
+
+\begin{example}
+    Prove that $((p \lor q) \land \lnot q) \implies p$ is a tautology.
+\end{example}
+
+\begin{solution}
+    \begin{proof}
+        We prove the claim via truth table. \begin{center}
+            \begin{tabular}{c|c|c|c|c|c}
+                $p$ & $q$ & $p \lor q$ & $\lnot q$ & $(p \lor q) 
+                \land \lnot q$ & $((p \lor q) \land \lnot q) \implies p$  \\
+                \hline
+                $T$ & $T$ & $T$ & $F$ & $F$ & $T$ \\
+                $T$ & $F$ & $T$ & $T$ & $T$ & $T$ \\
+                $F$ & $T$ & $T$ & $F$ & $F$ & $T$ \\
+                $F$ & $F$ & $F$ & $T$ & $F$ & $T$
+            \end{tabular}
+        \end{center} Since the column corresponding to the expression  $((p \lor q) \land \lnot q) \implies p$ contains all $T$s, we have that $((p \lor q) \land \lnot q) \implies p$ is a tautology.
+    \end{proof}
+\end{solution}
+
+\begin{remark}
+    You will notice that as we go left to right in the table, the next column of truth values was computed by the information in the columns to the left. This happens precisely because we follow the order of parenthesis (innermost first). Moreover, each column is computed purely off of applying definitions of logical operators.
+\end{remark}
+
+\begin{remark}
+    Sometimes, a problem may not directly tell you that a particular expression is a tautology, contingency, or contradiction, but rather ask you to determine which of the three it is. In this case, the strategy is to still construct this truth table. 
+\end{remark}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will dive deeper into logical operators, and present the ways in which we say $p \implies q$ and $p \iff q$.
+  \item We will introduce the base axioms of first-order logic (excluded middle and contradiction), which build almost all of the logic that we use in Discrete Math.
+  \item We will discuss logical equivalence, and discuss how to prove that two propositions are equivalent.
+\end{itemize}
+
+\end{document}

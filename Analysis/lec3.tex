@@ -1,0 +1,520 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Analysis}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Basic Topology (Baby Rudin pg. 30-43)}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Metric Spaces}
+
+Summary of notes: lots of geometric intuition, formalized using the analysis tools from previous notes.
+
+\begin{definition}[Metric Space]
+    Let $\mathcal{X}$ be a set. We say that $\mathcal{X}$ is a \textit{metric space} if there exists a function $\delta: \mathcal{X} \times \mathcal{X} \rightarrow \R$, called a \textit{metric}, such that the following conditions hold: \begin{enumerate}
+        \item Non-negativity: For all $\x, \y \in \mathcal{X}$, $\delta(\x, \y) \geq 0$, and $\delta(\x, \y) = 0 \iff \x = \y$.
+        \item Symmetry: For all $\x, \y \in \mathcal{X}$, $\delta(\x, \y) = \delta(\y, \x)$.
+        \item Triangle Inequality: For all $\x, \y, \mathbf{z} \in \mathcal{X}$, $\delta(\x, \mathbf{z}) \leq \delta(\x, \y) + \delta(\y, \mathbf{z})$.
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    The Euclidean distance on $\R^n$ between two vectors $\x$ and $\y$, defined $\delta(\x, \y) = \| \x - \y \|$, is a metric. A quick check verifies all three conditions hold.
+\end{example}
+
+\begin{definition}[Intervals]
+    Let $a, b \in \R$. We define the following subsets of $\R$, called \textit{intervals}, as such: \begin{enumerate}
+        \item Open Interval: $(a, b) := \{x \in \R \mid a < x < b\}$.
+        \item Closed Interval: $[a, b] := \{x \in \R \mid a \leq x \leq b \}$.
+        \item Half-open Intervals: $(a, b] := \{x \in \R \mid a < x \leq b \}$, $[a, b) := \{ x \in \R \mid a \leq x < b \}$.
+    \end{enumerate} We also may use this notation when talking about the extended real number system, since it gives us a convenient way to denote unbounded sets. For example, $[0, \infty) := \{x \in \R \mid x \geq 0\}$.
+\end{definition}
+
+We may also want to generalize from intervals to $\R^n$.
+
+\begin{definition}[$n$-cell]
+    Let $n \in \N$, and let $\mathbf{a}, \mathbf{b} \in \R^n$ such that $\mathbf{a}_i \leq \mathbf{b}_i$ for all $i \in \{1, 2, \dots, n\}$. Then, the set of all vectors $\x \in \R^n$ such that $\mathbf{a}_i \leq \x_i \leq \mathbf{b}_i$ for all $i \in \{1,2, \dots, n\}$, is called a $n$-cell. Note that a closed interval is a $1$-cell, and a rectangle is a $2$-cell.
+\end{definition}
+
+The following is another basic set that is worth knowing.
+
+\begin{definition}[Balls in $\R^n$]
+    Let $n \in \N$, and let $\x \in \R^n$, and let $r > 0$. Recall that $\| \cdot \|$ denotes the Euclidean norm. \begin{enumerate}
+        \item The \textit{open ball} with center $\x$ and radius $r$, is defined: \begin{align*}
+            \{\y \in \R^n \mid \| \x - \y \| < r\}.
+        \end{align*}
+        \item The \textit{closed ball} with center $\x$ and radius $r$, is defined: \begin{align*}
+            \{\y \in \R^n \mid \| \x - \y \| \leq r\}.
+        \end{align*} Sometimes, we may use the notation $\mathbb{B}_n(\x, r)$ to denote either an open or closed ball, depending on context, and the subscript $n$ is also optional if $n$ is implicitly known.
+    \end{enumerate}
+\end{definition}
+
+We now present the first property that we may use when characterizing a set. 
+
+\begin{definition}[Convex Set]
+    Let $\mathcal{X}$ be a set. We say that $\mathcal{X}$ is \textit{convex} if for all points $\x, \y \in \mathcal{X}$, the point $\lambda \x + (1 - \lambda) \y \in \mathcal{X}$ for all $\lambda \in (0,1)$.
+\end{definition}
+
+\begin{remark}
+    Intuitively, this is saying that if you choose any two points in your set, and you draw a straight line connecting the points, you never leave the set.
+\end{remark}
+
+\begin{example}
+    $n$-cells and balls are convex.
+\end{example}
+
+The generalization of a ball to all metrics is a neighborhood.
+
+\begin{definition}[Neighborhood]
+    Let $\mathcal{X}$ be a metric space, and let $\delta$ be a metric. The \textit{neighborhood} of $\x \in \mathcal{X}$ with radius $r > 0$, is defined: \begin{align*}
+        N_r(\x) := \{\y \in \mathcal{X} \mid \delta(\x, \y) < r\}
+    \end{align*}
+\end{definition}
+
+Now that we have the notion of a neighborhood, we can classify points in different ways. Moreover, we now have more ways to classify sets. For the following definitions, we operate under some metric space $\mathcal{X}$, and we consider an arbitrary subset $E \subset \mathcal{X}$.
+
+\begin{definition}[Cluster Point]
+    We say that a point $\x \in \mathcal{X}$ is a \textit{cluster point} (or limit point), of $E$ if for all $r > 0$, there exists $\y \in N_r(\x)$ such that $\y \in E$ and $\x \neq \y$.
+\end{definition}
+
+\begin{remark}
+    The reason we also call these limit points is that in the future, these points are where it makes sense to take limits.
+\end{remark}
+
+\begin{definition}[Isolated Point]
+    $\x \in E$ is an \textit{isolated point} if it is not a cluster point.
+\end{definition}
+
+\begin{definition}[Closed Set]
+    $E$ is \textit{closed} if every cluster point of $E$ is also an element of $E$.
+\end{definition}
+
+\begin{definition}[Interior Point]
+    $\x \in E$ is an \textit{interior point} of $E$ if there exists $r > 0$ such that $N_r(\x) \subset E$.
+\end{definition}
+
+\begin{definition}[Open Set]
+    $E$ is \textit{open} if all points in $E$ are interior points of $E$.
+\end{definition}
+
+\begin{definition}[Complement]
+    The \textit{complement} of $E$ is $E^c := \mathcal{X} \setminus E$.
+\end{definition}
+
+\begin{definition}[Perfect Set]
+    $E$ is \textit{perfect} if it is closed, and every point of $E$ is a cluster point of $E$.
+\end{definition}
+
+\begin{definition}[Bounded Set]
+    $E$ is \textit{bounded} if there exists $M > 0$ and a point $\y \in E$ such that for all $\x \in E$, $\delta(\x, \y) < M$.
+\end{definition}
+
+\begin{definition}[Dense Set]
+    We say that $E$ is \textit{dense} in $\mathcal{X}$ if there every point of $\mathcal X$ is a cluster point of $E$ or a point of $E$.
+\end{definition}
+
+With these definitions, we can immediately prove some results.
+
+\begin{lemma}
+    Every neighborhood is an open set.
+\end{lemma}
+
+\begin{proof}
+    Let $\x \in \mathcal{X}$ be an arbitrary point, let $r > 0$ be arbitrary, and consider the neighborhood $N_r(\x)$. We need to show that every point in this set is an interior point. Thus, take $\y \in N_r(\x)$ to be arbitrary. By definition, $\delta(\x, \y) < r$, so there exists $\epsilon > 0$ such that $\delta(\x, \y) + \epsilon = r \implies \delta(\x, \y) = r - \epsilon$. Now, consider the $\epsilon$-neighborhood of $\y$, $N_\epsilon(\y)$. Then, for any point $\mathbf{z} \in N_\epsilon(\y)$, we have that $\delta(\y, \mathbf{z}) < \epsilon$. It follows that \begin{align*}
+        \delta(\x, \mathbf{z}) \leq \delta(\x, \y) + \delta(\y, \mathbf{z}) < r - \epsilon + \epsilon = r,
+    \end{align*} so $\mathbf{z} \in N_r(\x)$, thus $N_\epsilon(\y) \subset N_r(\x)$, which means that $\y$ is an interior point of $N_r(\x)$, proving the claim.
+\end{proof}
+
+\begin{lemma}
+    Let $\x$ be a cluster point of $E \subset \mathcal{X}$. Then, every neighborhood of $\x$ contains infinitely many points in $E$.
+\end{lemma}
+
+\begin{proof}
+    We prove this by contradiction. Suppose there exists a neighborhood of $\x$ consisting of finitely many points in $E$ with some radius $r$, thus $N_r(\x) = \{p_1, p_2, \dots, p_n\}$ for some natural number $n$. First note that $n \geq 2$, since if $n = 1$ (neighborhood is a singleton), the only element in $N_r(\x)$ would be $\x$ itself, thus contradiction the fact that $\x$ is a cluster point. Therefore, we can take the element $p \in N_r(\x)$ such that $p := \min_{p \in N_r(\x), p \neq \x} \delta(\x, p)$. Clearly, $\delta(\x, p) > 0$, but if we then take the neighborhood around $\x$ with radius $\delta(\x, p)$, we arrive back in the singleton case, which again violates that $\x$ is a cluster point. Thus, every neighborhood of $\x$ must be infinite.
+\end{proof}
+
+\begin{corollary}
+    A finite point set contains no cluster points.
+\end{corollary}
+
+\begin{theorem}
+    A set $E \subset \mathcal{X}$ is open if and only if its complement, $E^c$, is closed.
+\end{theorem}
+
+\begin{proof}
+    $(\impliedby)$ Assume $E^c$ is closed. Then, for any $\x \in E$, we have that $\x \notin E^c$, so $\x$ cannot be a cluster point of $E^c$. Thus, there exists a neighborhood of $\x$ with radius $r > 0$ such that $N_r(\x) \cap E^c$ is empty, so all of $N_r(\x)$ must lie in $E$, meaning $N_r(\x) \subset E$. Thus, $\x$ is an interior point of $E$, so $E$ is open.
+
+    $(\implies)$ Assume $E$ is open. Then, let $\x$ be a cluster point of $E^c$. Then, every neighborhood of $\x$ contains a point in $E^c$, so $\x$ is not an interior point of $E$. Then, since $E$ is open, it follows that $\x \notin E \implies \x \in E^c$, so by definition, $E^c$ is closed.
+\end{proof}
+
+\begin{corollary}
+    A set $E \subset \mathcal X$ is closed if and only if its complement, $E^c$, is open.
+\end{corollary}
+
+\begin{theorem}
+    The following are true. \begin{enumerate}
+        \item For any collection $\{G_\alpha\}$ of open sets, $\bigcup_{\alpha} G_\alpha$ is open.
+        \item For any collection $\{F_\alpha\}$ of closed sets, $\bigcap_\alpha F_\alpha$ is closed.
+        \item For any finite collection $\{G_1, \dots, G_n\}$ of open sets, $\bigcap_{i=1}^n G_i$ is open. 
+        \item For any finite collection $\{F_1, \dots, F_n\}$ of closed sets, $\bigcup_{i=1}^n F_i$ is closed.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    For part 1, for any point $\x \in G = \bigcup_{\alpha} G_\alpha$, there exists $\alpha^*$ such that $G_{\alpha^*}$ such that $\x \in G_{\alpha^*}$. Since $G_{\alpha^*}$ is open, $\x$ is an interior point of $G_{\alpha^*}$, so it must also be an interior point of $G \supset G_{\alpha^*}$, so $G$ must be open.
+
+    For part 2, by De Morgan's laws for sets, $(\bigcap_\alpha F_\alpha)^c = \bigcup_\alpha F_\alpha^c$. By Theorem 1.21, Since $F_\alpha$ is closed, $F_\alpha^c$ is open for all $\alpha$, so $\bigcup_\alpha F_\alpha^c$ is open by part 1. Again applying Theorem 1.21, $\bigcap_\alpha F_\alpha$ is closed.
+
+    For part 3, take $\x \in H = \bigcap_{i=1}^n G_i$ since $G_i$ is open for all $1 \leq i \leq n$, there exist neighborhoods with radii $r_i$ such that $N_{r_i}(\x) \subset G_i$. Then, take $r := \min \{r_1, \dots, r_n\}$. It follows that $N_r(\x) \subseteq N_{r_i}(\x) \subset G_i$ for all $i$, so every point of $H$ is an interior point, so $H$ is open.
+
+    For part 4, the proof follows similar to part 2, but using the results from part 3 instead of part 1.
+\end{proof}
+
+\begin{remark}
+    In parts 3 and 4, the finite assumption is necessary. For example, consider $G_n := (-\frac 1n, \frac 1n) \subset \R$, and consider $G = \bigcap_{i=1}^\infty G_i$. Then, $G = \{0\}$, and it's clear that $0$ is not an interior point since no neighborhood of $0$ is a subset of $G$.
+\end{remark}
+
+Sometimes when we're dealing with an open set, we want to consider the ``corresponding'' closed set. We formally define this as follows:
+
+\begin{definition}[Closure of a Set]
+    Let $\mathcal{X}$ be a metric space and $E \subset \mathcal X$. The \textit{closure} of $E$ is the set $\overline E = E \cup E'$, where $E' := \{\x \in \mathcal{X} \mid \x \text{ is a cluster point of } E\}$.
+\end{definition}
+
+\begin{proposition}
+    Let $\mathcal X$ be a metric space, $E \subset \mathcal X$, and $\overline E$ is the closure of $E$. Then, \begin{enumerate}
+        \item $\overline E$ is closed.
+        \item $E = \overline E$ if and only if $E$ is closed.
+        \item If $F \subset \mathcal X$ is a closed set such that $E \subset F$, $\overline E \subset F$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (1): Consider an arbitrary point $\x \in \overline E^c$. Then, by definition of $\overline E$ and De Morgan's, $\x$ is not a point of $E$ and $\x$ is not a cluster point of $E$. Thus by definition of cluster points, there exists $r > 0$ such that $N_r(\x)$ is disjoint from $E$. It remains to show that there exists a neighborhood around $\x$ that is disjoint from $\overline E$. Assume by contradiction this isn't the case. Then, there exists $\y \in E'$ such that $\y \in N_r(\x)$, since we showed earlier $\y \notin E$, so $\y$ is a cluster point of $E$. Now, observe that for $r' = r - \delta(\x, \y) > 0$, we have that $N_{r'}(\y) \subset N_r(\x)$. But since $\y$ is a cluster point of $E$, then $N_{r'}(\y)$ must contain some point in $E$, which contradicts that $N_r(\x)$ is disjoint from $E$, thus it must be that $N_r(\x)$ is disjoint from $\overline E$. Thus, $\x$ is an interior point of $\overline E^c$, so $\overline E^c$ is open, which means $\overline E$ is closed.
+
+    (2) If $E = \overline E$, it follows immediately from part (1) that $E$ is closed. If $E$ is closed, then all of $E$'s cluster points are in $E$, so $E' \subset E \implies E \cup E' = E$, so $\overline E = E$.
+
+    (3) Let $E \subset F$ where $F$ is closed. It suffices to show that both $E \subset F$ and $E' \subset F$. The first is done by assumption, thus consider an arbitrary point $\x \in E'$. By definition of cluster points, every neighborhood of $E'$ contains a point $\y \in E$. But since $E \subset F$, $\y \in F$. Thus, $\x$ is a cluster point of $F$. Finally, since $F$ is closed, it contains all of its cluster points, so $\x \in F$, proving the claim.
+\end{proof}
+
+\begin{remark}
+    Essentially this proposition says that $\overline E$ is the smallest closed superset of $E$.
+\end{remark}
+
+\begin{theorem}
+    Let $E \subset \R$ be non-empty and bounded above. Then, $\sup E \in \overline E$.
+\end{theorem}
+
+\begin{proof}
+    If $\sup E \in E$ there is nothing to prove, since $E \subset \overline E$. Thus, assume $\sup E \notin E$. Then, for every $r > 0$, there exists $x \in E$ such that $\sup E - r < x < \sup E$, otherwise $\sup E - r$ would be an upper bound of $E$. 
+\end{proof}
+
+\begin{corollary}
+    Let $E \subset \R$ be non-empty, bounded above, and closed. Then, $\sup E \in E$.
+\end{corollary}
+
+\begin{definition}[Open Subset]
+    Let $E \subset \mathcal{Y} \subset \mathcal X$, where $\mathcal X$ is a metric space. We say that $E$ is an \textit{open subset} of $\mathcal X$ if for all $\x \in E$, there exists a neighborhood with radius $r > 0$, $N_r(\x)$ such that if $\y \in N_r(\x) \cap \mathcal X$, then $\y \in E$. 
+\end{definition}
+
+Note that $\mathcal Y \subset \mathcal X$ implies that $\mathcal Y$ is also a metric space (since we can simply apply the same metric and all the conditions hold). Thus, we may want to consider if $E$ is an ``open subset'' of $\mathcal Y$.
+
+\begin{definition}[Relative Openness]
+    Let $E \subset \mathcal{Y} \subset \mathcal X$, where $\mathcal X$ is a metric space. We say that $E$ is \textit{open relative to} $\mathcal Y$ if for all $\x \in E$, there exists a neighborhood with radius $r > 0$, $N_r(\x)$, such that if $\y \in N_r(\x) \cap \mathcal{Y}$, then $\y \in E$ (equivalently, $N_r(\x) \cap \mathcal Y \subset E$.
+\end{definition}
+
+\begin{theorem}[Characterization of Relative Openness]
+    Let $\mathcal Y \subset \mathcal X$, and let $E \subset \mathcal Y$. Then, $E$ is open relative to $\mathcal Y$ if and only if there exists an open subset $G$ of $\mathcal{X}$ such that $E = \mathcal Y \cap G$. 
+\end{theorem}
+
+\begin{proof}
+    ($\implies$) Since $E$ is open relative to $\mathcal Y$, for any point $\x \in E$, there exists a neighborhood $N_{r_\x}(\x)$ such that for all $\y \in \mathcal{Y} \cap N_{r_\x}(\x)$, $\y \in E$. Now, consider the set $G$, defined \begin{align*}
+        G = \bigcup_{\x \in E} N_{r_\x}(\x).
+    \end{align*} Since neighborhoods are open and unions of open sets are open, $G$ is open. Now, we show the set equality. Take any $\x \in E$. Clearly, $\x \in N_{r_\x}(\x)$, so $\x \in G$, and since $E \subset \mathcal Y$, $\x \in \mathcal Y$, so $E \subset Y \cap N_{r_\x}(\x)$. Conversely, for any point $\x \in \mathcal Y \cap G$, by definition of $G$ there exists $\y \in E$ such that $\x \in N_{r_\y}(\y)$, and $\x \in E$ follows by relative openness. Thus, $E = \mathcal Y \cap G$.
+
+    ($\impliedby$) Suppose there exists an open subset $G \subset \mathcal X$ such that $E = \mathcal Y \cap G$. Then, for every point $\x \in E$, there exists a neighborhood $N_r(\x) \subset G$ since $G$ is open. Thus, $N_r(\x) \cap \mathcal Y \subset E$, satisfying the definition of relative openness.
+\end{proof} 
+
+\section{Compact Sets}
+
+\begin{definition}[Open Cover]
+    Let $\mathcal X$ be a metric space and let $E \subset \mathcal{X}$. An \textit{open cover} of $E$ is a collection of open subsets of $\mathcal X$, $\{G_\alpha\}$, such that $E \subset \bigcup_{\alpha} G_\alpha$.
+\end{definition}
+
+\begin{definition}[Compactness]
+    Let $E \subset \mathcal X$. We say that $E$ is \textit{compact} if any open cover of $E$ contains a finite subcover. That is, there exists a finite set of indices $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$ such that \begin{align*}
+        & E \subset G_{\alpha_1} \cup \dots \cup G_{\alpha_n}.
+    \end{align*} We also say that $E$ is \textit{compact relative to} $\mathcal{X}$.
+\end{definition}
+
+The next theorem illustrates an important result of compactness, which is that compact sets ``behave better'' than simply guaranteeing open/closed sets. Recall the theorem on relative openness, and notice that $E$ being open relative to $\mathcal Y$ does not imply $E$ is open relative to $\mathcal X$. We illustrate this in the following example.
+
+\begin{example}
+    Consider $a, b \in \R$ with $a < b$, and consider the segment $(a, b)$. Then, $(a, b) \subset \R \subset \R^2$. Then, $(a, b)$ is open relative to $\R$, but not open relative to $\R^2$. 
+\end{example}
+
+The first result is obvious, and to visualize the second result, any ``circle'' you draw around a point on $(a, b)$ with positive radius will immediately leave $(a, b)$. 
+
+\begin{theorem}
+    Let $E \subset \mathcal Y \subset \mathcal X$. Then, $E$ is compact relative to $\mathcal Y$ if and only if $E$ is compact relative to $\mathcal X$.
+\end{theorem}
+
+\begin{proof}
+    ($\impliedby$) Let $E$ be compact relative to $\mathcal X$, and let $\{V_\alpha\}$ be a collection of open subsets of $\mathcal Y$ such that $E \subset \bigcup_{\alpha} V_\alpha$ (i.e. $\{V_\alpha\}$ is an arbitrary $\mathcal Y$-open cover of $E$). We need to show that this open cover has a finite subcover. By relative openness, each $V_\alpha$ has a corresponding $G_\alpha$ such that $V_\alpha = \mathcal Y \cap G_\alpha$. In particular, $V_\alpha \subset G_\alpha$, so $E \subset \bigcup_{\alpha} V_\alpha \subset \bigcup_{\alpha} G_\alpha$. Since $E$ is compact relative to $\mathcal X$, there exist finite indices $\{\alpha_1, \dots, \alpha_n\}$ such that \begin{align*}
+        &E \subset G_{\alpha_1} \cup \dots \cup G_{\alpha_n}.
+    \end{align*} Finally, since $E \subset \mathcal Y$, we have \begin{align*}
+        & E \subset \mathcal Y \cap (G_{\alpha_1} \cup \dots \cup G_{\alpha_n}) = (\mathcal Y \cap G_{\alpha_1}) \cup \dots \cup (\mathcal Y \cap G_{\alpha_n}) = \bigcup_{i=1}^n V_{\alpha_i}
+    \end{align*} and thus $E$ is compact relative to $\mathcal Y$.
+
+    ($\implies$) Let $E$ be compact relative to $\mathcal Y$, and let $\{G_\alpha\}$ be an collection of open subsets of $\mathcal X$ such that $E \subset \bigcup_\alpha G_\alpha$. Let $V_\alpha = \mathcal Y \cap G_\alpha$ for each $\alpha$, and by relative openness, $V_\alpha$ is open relative to $\mathcal Y$. Then, since $E \subset \mathcal Y$, we have \begin{align*}
+        E \subset \mathcal Y \cap (\bigcup_{\alpha} G_\alpha) = \bigcup_{\alpha} V_\alpha,
+    \end{align*} so $\{V_\alpha\}$ is an $\mathcal Y$-open cover of $E$, and since $E$ is compact relative to $\mathcal Y$, there exist finite indices $\{\alpha_1, \dots, \alpha_n\}$ such that \begin{align*}
+        E \subset \bigcup_{i=1}^n V_{\alpha_i}.
+    \end{align*} Since $V_\alpha \subset G_\alpha$ for all $\alpha$, we have that \begin{align*}
+        E \subset \bigcup_{i=1}^n G_{\alpha_i},
+    \end{align*} thus, $E$ is compact relative to $\mathcal X$.
+\end{proof}
+
+This theorem states that compactness is an intrinsic property, and we need not worry how $E$ is ``embedded'' in any metric space as long as we know that $E$ is compact. Thus, we can think of compact sets are metric spaces.
+
+\begin{theorem}
+    Compact subsets of metric spaces are closed.
+\end{theorem}
+
+\begin{proof}
+    Let $\mathcal X$ be a metric space, and let $E \subset \mathcal X$ be compact. It is sufficient to show that $E^c$ is open relative to $\mathcal X$. Thus, take arbitrary $\x \in \mathcal X$, but $\x \notin E$. We need to show that there exists a neighborhood around $\x$ that is disjoint from $E$. For any $\y \in E$, define neighborhoods $V_\y$ and $W_\y$ around $\x$ and $\y$, respectively, both with radius less than $\frac 12 \delta(\x, \y)$, thus any $V_\y$ and $W_\y$ will be disjoint. Since $E$ is compact, there exist finite points $\y_1, \dots, \y_n$ such that \begin{align*}
+        E \subset W_{\y_1} \cup \dots \cup W_{\y_n} = W.
+    \end{align*} Then, since each corresponding $V_{\y_i}$ is disjoint from $W_{\y_i}$, then, the set \begin{align*}
+        V = V_{\y_1} \cap \dots \cap V_{y_n}
+    \end{align*} is a neighborhood around $\x$ with radius $\frac 12 \min_{i \in \{1, 2, \dots, n\}} \delta(\x, \y_i)$, and is completely disjoint from $W \supset E$, thus $V$ is completely disjoint from $E$. Thus, $E^c$ is open, so $E$ is closed.
+\end{proof}
+
+\begin{theorem}
+    Closed subsets of compact sets are compact.
+\end{theorem}
+
+\begin{proof}
+    Let $F \subset E \subset \mathcal X$, where $E$ is compact relative to $\mathcal X$ and $F$ is closed, and let $\{V_\alpha\}$ be an open cover of $F$. Then, consider $\left( \bigcup_{\alpha} V_\alpha \right) \cup F^c$. Observe that this is an open cover of all of $\mathcal X$, so it is certainly an open cover of $E$. Since $E$ is compact, this open cover contains a finite subcover, which may or may not contain $F^c$. But if it does contain $F^c$, $F^c$ does not actually cover any of $F$, thus, removing it from the subcover still gives a valid subcover. Thus, there exists a finite subcollection of $\{V_\alpha\}$ that covers $F$.
+\end{proof}
+
+\begin{corollary}
+    If $F$ is closed and $E$ is compact, then $F\cap E$ is compact.
+\end{corollary}
+
+\begin{proof}
+     By Theorem 2.5, $E$ being compact implies that $E$ is closed, and intersections of closed sets are closed, so $F \cap E$ is closed. Finally, since $F \cap E \subset E$, by Theorem 2.6, $F \cap E$ is compact.
+\end{proof}
+
+\begin{theorem}
+    Let $\{K_\alpha\}$ be a collection of compact subsets of a metric space $\mathcal X$ such that the intersection of any finite subcollection of $\{K_\alpha\}$ is nonempty. Then, $\bigcap_{\alpha} K_\alpha$ is nonempty.
+\end{theorem}
+
+\begin{proof}
+    Assume by contradiction that $\bigcap_\alpha K_\alpha$ is empty. Thus, there exists some set $K_{\alpha^*}$ such that no point of $K_{\alpha^*}$ is in every other set in $\{K_\alpha\}$. Let $G_\alpha = K_\alpha^c$ for all $\alpha$. Then, every point in $K_{\alpha^*}$ is in some $G_\alpha$, so $\{G_\alpha\}$ forms an open cover of $K_{\alpha^*}$. Since $K_{\alpha^*}$ is compact, there exist finite indices $\alpha_1, \dots, \alpha_n$ such that \begin{align*}
+        K_{\alpha^*} \subset G_{\alpha_1} \cup \dots \cup G_{\alpha_n}.
+    \end{align*} But this implies $K_{\alpha^*}$ is disjoint from $K_{\alpha_1} \cap \dots \cap K_{\alpha_n}$, so $K_{\alpha^*} \cap K_{\alpha_1} \cap \dots \cap K_{\alpha_n}$ is empty, which contradicts that any finite subcollection of $\{K_\alpha\}$ is non-empty.
+\end{proof}
+
+\begin{corollary}
+    If $\{K_n\}$ is a sequence of non-empty compact sets such that $K_{n} \supset K_{n+1}$ for all $n \in \N$, then $\bigcap_{n=1}^\infty K_n$ is non-empty.
+\end{corollary}
+
+\begin{theorem}
+    If $E$ is an infinite subset of a compact set $K$, then $E$ has a cluster point in $K$.
+\end{theorem}
+
+\begin{proof}
+    Assume no point of $K$ is a cluster point of $E$. Thus, for all $\x \in K$, there exists a neighborhood $V_\x$ such that $(V_\x \setminus \{\x\}) \cap E$ is empty. Thus, $V_\x$ can contain at most one point in $E$ (this point is $\x$ itself if $\x \in E$). Now the collection of neighborhoods $\{V_\x\}$ for all $\x$ in $K$ is certainly an open cover of $K$ (since neighborhoods are open sets), and by compactness of $K$, this open cover contains a finite subcover of $K$, and since $K \supset E$, this is also a finite subcover of $E$. But since each of these neighborhoods only contains at most one point of $E$, the subcover can only contain finitely many points of $E$, but $E$ is infinite, which is a contradiction.
+\end{proof}
+
+\begin{theorem}
+    Let $\{I_n\}$ be a collection of closed and bounded intervals in $\R$ such that $I_n \supset I_{n+1}$ for all $n \in \N$. Then, $\bigcap_{n=1}^\infty I_n$ is non-empty.
+\end{theorem}
+
+\begin{proof}
+    Let $I_n = [a_n, b_n]$, and let $E = \{a_n \mid n \in \N\}$. Clearly, $E$ is nonempty and bounded above by $b_1$, so there exists $\sup E$, which we will call $x$. Now, for arbitrary $m, n \in \N$, \begin{align*}
+        a_{n} \leq a_{n+m} \leq b_{n+m} \leq b_m.
+    \end{align*} Since $m$ and $n$ were arbitrary, any $m \in \N$ has that $b_m$ is an upper bound of $E$, thus $x \leq b_m$ by definition of supremum. Also by definition of upper bound, for the same $m \in \N$, $a_m \leq x$, so $a_m \leq x \leq b_m$ for all $m \in \N$, so $x \in \bigcap_{m=1}^\infty I_m$.
+\end{proof}
+
+\begin{theorem}
+    Let $\{I_n\}$ be a collection of $k$-cells in $\R^k$ such that $I_n \supset I_{n+1}$ for all $n \in \N$. Then, $\bigcap_{n=1}^\infty I_n$ is non-empty.
+\end{theorem}
+
+\begin{proof}
+    Observe that $k \in \N$. Let $I_n$ be the set of all points $\x = (\x_1, \dots, \x_k)$ such that $a_{n,j} \leq \x_j \leq b_{n,j}$ for all $j \in \{1, 2, \dots, k\}$, and $n \in \N$, and let $I_{n,j} = [a_{n,j}, b_{n,j}]$. Then, the sequence $\{I_{n,j}\}_n$ for all $j \in \{1, 2, \dots, k\}$ satisfies the conditions for Theorem 2.11, thus, there exist $\x_j^* \in \bigcap_{n=1}^\infty I_{n,j}$ for each $j$. It follows that $\x^* = (\x^*_1, \dots, \x^*_k) \in \bigcap_{n=1}^\infty I_n$.
+\end{proof}
+
+\begin{theorem}
+    Every $k$-cell is compact.
+\end{theorem}
+
+\begin{proof}
+    Let $I$ be a $k$-cell, which consists of points $\x = (\x_1, \dots, \x_k)$ such that $a_j \leq \x_j \leq b_j$ for all $j \in \{1,2, \dots, k\}$. Let $\delta$ be the ``hypotenuse'' of $I$: \begin{align*}
+        \delta = \left( \sum_{i=1}^k (b_j - a_j)^2\right)^{1/2}.
+    \end{align*} Thus, if $\x, \y \in I$, then $\| \x - \y\| \leq \delta$. Assume by contradiction $I$ is not compact. Thus, there exists an open cover $\{G_\alpha\}$ of $I$ that does not contain a finite subcover. Then, for each $j$, consider $c_j = \frac{a_j + b_j}{2}$. The intervals $[a_j, c_j]$ and $[b_j, c_j]$ determine $2^k$ $k$-cells $Q_i$, whose union is $I$. Since $I$ doesn't contain a finite subcover, there must be at least one $Q_i$, call it $I_1$, that isn't covered by any finite collection of $\{G_\alpha\}$. We continue this subdivision process. Then, we observe the following: \begin{enumerate}
+        \item $I \supset I_1 \supset I_2 \supset \dots$.
+        \item For all $n \in \N$, $I_n$ is not covered by any subcollection of $\{G_\alpha\}$.
+        \item If $\x, \y \in I_n$, then $\| \x - \y \| \leq 2^{-n} \delta$.
+    \end{enumerate} From (1) and Theorem 2.12, there exists $\x^* \in I_n$ for all $n \in \N$. Since $\{G_\alpha\}$ is an open cover of $I \supset I_n$, there exists $\alpha$ such that $\x^* \in G_\alpha$. Since $G_\alpha$ is open, $\x^*$ is an interior point, thus there exists a neighborhood $N_r(\x^*) \subset G_\alpha$ with $r > 0$. Then, for $n \in \N$ such that $2^{-n} \delta < r$, we have by (3) that $I_n \subset N_r(\x^*) \subset G_\alpha$, which contradicts (2).
+\end{proof}
+
+\begin{theorem}[Heine-Borel Theorem]
+    Let $E \subset \R^k$. Then, the following three statements are equivalent: \begin{enumerate}
+        \item $E$ is closed and bounded.
+        \item $E$ is compact.
+        \item Every infinite subset of $E$ contains a cluster point in $E$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    $(1) \implies (2)$. Let $E$ be closed and bounded. Then, every cluster point of $E$ is in $E$ and there exists $M > 0$ and $\y \in E$ such that for all $\x \in E$, $\|\x - \y\| < M$. Letting $\y \pm M = (\y_1 \pm M, \dots, \y_k \pm M)$, we have that the $k$-cell with points $\x = (\x_1, \dots, \x_k)$ such that $\y_j - M \leq \x_j \leq \y_j + M$ is a superset of $E$ (this is verified by a simple application of the triangle inequality). The implication follows by Theorem 2.13 and Theorem 2.6.
+
+    $(2) \implies (3)$. This follows immediately by Theorem 2.10.
+
+    $(3) \implies (1)$. Assume by contradiction that $E$ is not closed or $E$ is not bounded. If $E$ is not bounded, then for all $n \in \N$, there exists some point $|\x_n| > n$ in $E$. Let $S \subset E$ be this set of points. Observe that $S$ is infinite, but discrete, so it contains no cluster points, a contradiction. Now, if $E$ is not closed, then there is a point $\x_0 \in \R^k$ that is a cluster point of $E$ but not in $E$. Thus, there exist points $\x_n$ such that $|\x_n - \x_0| < \frac 1n$. Let $S$ be the set of these points. Thus, $S$ is infinite, $\x_0$ is a cluster point of $S$, and $S$ has no other cluster point in $\R^k$. In particular, $S$ contains no cluster points in $E$, a contradiction. 
+\end{proof}
+
+\begin{theorem}[Weierstrauss]
+    Every bounded infinite subset $E$ of $\R^k$ has a cluster point in $\R^k$.
+\end{theorem}
+
+\begin{proof}
+    Since $E$ is bounded, there exists a $k$-cell $I$ such that $E \subset I$. By Theorem 2.13, $I$ is compact, and by Theorem 2.10, $E$ has a cluster point in $I \subset \R^k$.
+\end{proof}
+
+
+\section{Perfect Sets}
+
+Recall the definition of a perfect set. 
+
+\begin{definition}
+    Let $E \subset \mathcal X$ where $\mathcal X$ is a metric space. $E$ is \textit{perfect} if it is closed, and every point of $E$ is a cluster point of $E$.
+\end{definition}
+
+\begin{theorem}
+    Let $P \subset \R^k$ be a non-empty perfect set. Then, $P$ is uncountable.
+\end{theorem}
+
+\begin{proof}
+    By the contrapositive of Corollary 1.20, $P$ is infinite, since $P$ is non-empty, and any point $\x \in P$ is a cluster point of $P$. We proceed by contradiction: Assume $P$ is countable, and let $\x_1, \x_2, \dots$ denote the points of $P$. Then, we construct neighborhoods inductively.
+
+    Let $V_1$ be any neighborhood of $\x_1$ with some radius $r > 0$. Then, the closure of $V_1$, $\overline {V_1}$, is the set of points $\y \in \R^k$ such that $\| \y - \x_1 \| \leq r$. Observe that since $\x_1$ is a cluster point, $V_1 \cap P$ is nonempty.
+
+    Then, inductively assume that $V_n$ (note: not necessarily a neighborhood around $\x_n$!) has been constructed such that $V_{n} \cap P$ is nonempty. Since every point in $P$ is a cluster point in $P$, we can construct $V_{n+1}$ such that (i) $\overline{V_{n+1}} \subset V_n$ (this is possible since neighborhoods are open, so any point in $V_n$ is an interior point, and thus you can construct a neighborhood around it that stays in $V_n$), (ii) $\x_n \notin V_{n+1}$, and (iii) $V_{n+1} \cap P$ is non-empty. By Lemma 1.19, $V_{n} \cap P$ has infinitely many points, so by the inductive hypothesis, we can always find a new point to in $V_n$ to serve as the center of $V_{n+1}$.
+
+    For ease of notation, let $K_n = \overline{V_n} \cap P$. Observe that $\overline{V_n}$ is closed and bounded, so by Heine-Borel, $\overline{V_n}$ is compact. Then, for all $n \in \N$, $\x_n \notin V_{n+1}$, thus no point of $P$ lies in $\bigcap_{n=1}^\infty V_n$. But $K_n \subset P$, so this is only possible in $\bigcap_{n=1}^\infty K_n$ is empty. However, from (iii), every $K_n$ is nonempty, and since $K_n \supset K_{n+1}$, this contradicts Corollary 2.9, which says that $\bigcap_{n=1}^\infty K_n$ is nonempty.
+\end{proof}
+
+\begin{corollary}
+    Any interval $[a,b] \subset \R$ is uncountable, and in particular, $\R$ is uncountable.
+\end{corollary}
+
+\begin{example}[Cantor Set]
+    The Cantor Set is an example of a perfect set in $\R$ with no segments. We construct this as follows. \begin{enumerate}
+        \item Let $E_0 = [0,1]$. Remove the ``middle third'' segment, $(\frac 13, \frac 23)$, and let $E_1$ be the remaining set: $[0, \frac 13] \cup [\frac 23, 1]$,
+        \item In each of these intervals, again remove the middle third, so we obtain $E_2 = [0, \frac 19] \cup [\frac29, \frac 13] \cup [\frac23, \frac79] \cup [\frac89, 1]$.
+        \item Continue in this way to obtain a sequence of sets $\{E_n\}$ such that (a) $E_1 \supset E_2 \supset E_3 \supset \dots$, and $E_n$ is the union of $2^n$ intervals, each of length $3^{-n}$.
+    \end{enumerate} Then, the set $P = \bigcap_{n=1}^\infty E_i$ is called the Cantor Set. Since for all $n \in \N$, $E_n$ is closed, the Cantor Set is closed, and clearly the Cantor set is bounded (below by 0, above by 1), so the Cantor set is compact. By Corollary 2.9, it's clear that the Cantor set is non-empty.
+    
+    We first claim that $P$ contains no segment. By construction, any segment of the form \begin{align}
+        \left( \frac{3k+1}{3^m}, \frac{3k+2}{3^m} \right)
+    \end{align} is disjoint from $P$, when $k, m \in \N$. Now, consider any segment $(\alpha, \beta)$, and assume that $(\alpha, \beta) \subset P$. But by the Archimedean property of $\R$, there exists $k, m \in \N$ such that a segment of form (1) is contained in $(\alpha, \beta)$, which contradicts our construction of $P$.
+
+    We now claim that $P$ is perfect. We've already showed that $P$ is closed and non-empty, so it remains to show that every point in $P$ is a cluster point. Take any point $x \in P$, and any $\epsilon$-neighborhood of $x$: $(x- \epsilon, x + \epsilon)$. Then, for some sufficiently large $n$, choose some interval $I_n$ which is an interval of $E_n$, such that $x \in I_n$, $I_n \subset (x - \epsilon, x + \epsilon)$, and let $x_n$ be an endpoint of $I_n$. By construction of $P$, $x_n \in P$ (endpoints of intervals never get cut). Thus, $x$ is a cluster point, so $P$ is perfect.
+\end{example}
+
+\section{Connected Sets}
+
+
+\end{document}

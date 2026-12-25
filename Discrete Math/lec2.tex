@@ -1,0 +1,345 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 2: Implications and Biconditionals, Logical Equivalence}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Implications and Biconditionals}
+Recall from the last lecture that we deferred the discussion of the many phrases that can be used to communicate $p \implies q$ and $p \iff q$, where $p$ and $q$ are propositions. We give the following list of sentences, all of which mean $p \implies q$.
+
+\begin{definition}[Implication Terminology]
+    Let $p$ and $q$ be propositions. Then, all of the following statements are equivalent to $p \implies q$. \begin{enumerate}
+        \item If $p$, then $q$.
+        \item $p$ implies $q$.
+        \item $q$ if $p$.
+        \item $p$ only if $q$.
+        \item If $p$, $q$.
+        \item $p$ is sufficient for $q$.
+        \item $p$ is a sufficient condition for $q$.
+        \item $q$ is necessary for $p$.
+        \item $q$ is a necessary condition for $p$.
+        \item $q$ whenever/when $p$.
+        \item $q$ follows from $p$.
+        \item $q$ provided that $p$.
+    \end{enumerate}
+\end{definition}
+
+Some of these definitions feel quite intuitive, but others are a bit more elusive. For example, $p$ only if $q$ seems counterintuitive. One good way to think about this statement is to think in terms of negations. Say that $q$ was false. Then, for $p \implies q$ to be true, it must be that $p$ is false (recall this from our definition of implication). This can take a while to get used to, but it's good practice to build this intuition by playing around with some examples.
+
+\begin{example}
+    Explain why the statement ``If the Earth is flat, then I eat through my elbow.'' is a true proposition.
+\end{example}
+
+\begin{solution}
+    We first recognize this is an implication: let $p :=$ ``The Earth is flat,'' and $q :=$ ``I eat through my elbow.'' Then, the statement is equivalent to $p \implies q$. Clearly, both $p$ and $q$ are false (please don't come for me if you're a flat-earther!) and by the definition of implication, $p \implies q$ is true.
+\end{solution}
+
+\begin{remark}
+    The above example is a good example of how seemingly nonsensical statements can still behave well with respect to first-order logic.
+\end{remark}
+
+\noindent Another intuition ``trap'' about implications is due to the very common ``if $p$, then $q$'' terminology. Often in English, we use if and then to communicate cause and effect. From a first-order logic point of view, both $p$ and $q$ are simply propositions with truth values, and $p \implies q$ is a proposition with a truth value. $p$ does not ``cause'' $q$ to change truth value.
+
+\begin{example}
+    Explain why ``If it is raining, then it is cloudy.'' is a false proposition.
+\end{example}
+
+\begin{solution}
+    We consider the case of when it is raining, but it is not cloudy. This absolutely could be the case (we get rainbows)! Thus, the implication is false.
+\end{solution}
+
+\begin{remark}
+    The takeaway here is that under the wrong interpretation, implications are an easy trap for faulty logic. From a pure first-order logic perspective, the implication is flat-out false. In other contexts, such as philosophy and debate (which often use implications to form an argument), these statements may be described as ``fallacious'' or ``logical fallacies.'' In the next few lectures, we will dip into some philosophy and explore how to prove that a logical argument is valid and sound.
+\end{remark}
+
+\begin{example}
+    Let $p:=$ ``I am a robot,'', $q :=$ ``Austin is located in Massachusetts,'' and $r:=$ ``It is raining today.'' Translate the following English statements into implications. \begin{enumerate}
+        \item If I am a robot, then Austin is not located in Massachusetts.
+        \item It raining today is a necessary condition for me being a robot.
+        \item It will rain today only if I am not a robot.
+        \item A sufficient condition for Austin not being located in Massachusetts is that it is raining today.
+        \item When it is raining today and I am not a robot, Austin is not located in Massachusetts.
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    Below are the solutions for the above example.
+    \begin{enumerate}
+        \item $p \implies \lnot q$.
+        \item $p \implies r$.
+        \item $r \implies \lnot p$.
+        \item $r \implies \lnot q$.
+        \item $(r \land \lnot p) \implies \lnot q$.
+    \end{enumerate}
+\end{solution}
+
+We now proceed to discuss biconditionals. We give the following list of sentences, all of which mean $p \iff q$.
+\begin{definition}[Biconditional Terminology]
+    Let $p$ and $q$ be propositions. Then, the following sentences are equivalent to $p \iff q$.
+    \begin{enumerate}
+        \item $p$ if and only if $q$ (often abbreviated $p$ iff $q$.)
+        \item $q$ if and only if $p$.
+        \item $p$ and $q$ imply each other.
+        \item $p$ is a necessary and sufficient condition for $q$.
+        \item $q$ is a necessary and sufficient condition for $p$.
+        \item If $p$, then $q$, and if $q$, then $p$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    You may observe that a lot of the terminology for biconditionals involves both $p \implies q$ and $q \implies p$. Indeed, we have that $p \iff q \equiv (p \implies q) \land (q \implies p)$.
+\end{remark}
+
+We continue our discussion of implications and biconditionals by providing the following definition.
+\begin{definition}[Converse, Inverse, Contrapositive]
+    Let $p$ and $q$ be propositions and let $p \implies q$ be an implication. Then, we have: \begin{enumerate}
+        \item $q \implies p$ is the \textit{converse} of the implication.
+        \item $\lnot p \implies \lnot q$ is the \textit{inverse} of the implication.
+        \item $\lnot q \implies \lnot p$ is the \textit{contrapositive} of the implication.
+    \end{enumerate}
+\end{definition}
+
+This is a natural place for us to also start discussing how to prove logical equivalence. We first provide a method for proving two propositions are equivalent via truth table.
+\begin{definition}[Truth Table Method for Equivalence Proof]
+    Let $p$ and $q$ be propositions. Then, $p \equiv q$ if the truth table columns for $p$ and $q$ are identical.
+\end{definition}
+
+\begin{remark}
+    Remember that really the conditional statement in this definition is actually a biconditional! It's just convention to state it as a single conditional.
+\end{remark}
+
+\begin{example}
+    Using truth tables, determine which, if any, of the converse, inverse, and contrapositive of an implication are equivalent to the implication.
+\end{example}
+
+\begin{proof}
+    Let $p$ and $q$ be propositions, and let $p \implies q$ be an implication. Then, we have the following truth table. \begin{center}
+        \begin{tabular}{c|c|c|c|c|c|c|c}
+            $p$ & $q$ & $\lnot p$ & $\lnot q$ & $p \implies q$ & $q \implies p$ & $\lnot p \implies \lnot q$ & $\lnot q \implies \lnot p$ \\
+            $T$ & $T$ & $F$ & $F$ & $T$ & $T$ & $T$ & $T$ \\
+            $T$ & $F$ & $F$ & $T$ & $F$ & $T$ & $T$ & $F$ \\
+            $F$ & $T$ & $T$ & $F$ & $T$ & $F$ & $F$ & $T$ \\
+            $F$ & $F$ & $T$ & $T$ & $T$ & $T$ & $T$ & $T$ \\
+        \end{tabular} 
+    \end{center} By observing the table, we see that $p \implies q$ and $\lnot q \implies \lnot p$ (the contrapositive) have the same columns, thus, $p \implies q \equiv \lnot q \implies \lnot p$. Note that since the converse and inverse do not have the same columns as the implication, the converse and inverse are not equivalent to the implication. Notice however that the converse and inverse of the implication are equivalent to each other (i.e. they are each others contrapositives).
+\end{proof}
+
+\begin{remark}
+    We will see in the future that just because an implication holds true does not mean the converse will hold true. In the case where the implication and converse are both true, we have that the biconditional is true. You can verify this (for the explicit expression, see Remark 3) using the truth table method we just discussed.
+\end{remark}
+
+\section{Axioms of First-Order Logic}
+We have discussed propositions and logical operators in great detail at this point. If you revisit the definition of propositions (the very first definition presented in this course), you will see that I specify that a proposition cannot have no truth value, and it cannot be both true and false. These are exactly the axioms for building the infrastructure for logical arguments. But first, what's an axiom?
+
+\begin{definition}[Axiom]
+    An \textit{axiom} is a propositional statement that we accept is true without proof.
+\end{definition}
+
+\begin{remark}
+    Without axioms, we wouldn't be able to build anything - the constant need to prove something would have no terminal point. Difference branches of mathematics give rise to their own axioms (e.g. probability, analysis, set theory). One can also build their own mathematical system by defining axioms as they please! However, we generally try to make these axioms as ``noncontroversial'' as possible. Otherwise, we would be able to argue crazy things. 
+\end{remark}
+
+\begin{definition}[Excluded Middle and Contradiction]
+    Let $p$ be a proposition in first-order logic. We define two axioms as follows: \begin{enumerate}
+        \item \textit{Excluded Middle}: $p \lor \lnot p \equiv T$.
+        \item \textit{Contradiction}: $p \land \lnot p \equiv F$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    Comparing this formal definition of excluded middle and contradiction with the original wording, we can see that contradiction tells us that $p$ cannot simultaneously be true and false, and excluded middle tells us that $p$ must be either true or false (it can not be neither).
+\end{remark}
+
+\section{Equivalence Identities}
+Sometimes, we would like a methodical way to show that a proposition is true. Recall that for a compound proposition with $n$ propositions, we have $2^n$ possible truth assignments. This scales incredibly fast! At just five propositions, if we wanted to use the truth table technique, we would have to write a table with $2^5 = 32$ rows, which I don't have the patience for and you shouldn't either. Luckily, we have a set of basic equivalence identities that can be used to prove the equivalence of two propositions.
+
+We first observe that the equivalence operator is a two-way street: if $p \equiv q$, then $q \equiv p$. We can also ``chain'' them together: if $p \equiv q$ and $q \equiv r$, then $p \equiv r$. We also have that propositions are equivalent to themselves $p \equiv p$. These observations give rise to proofs that chain applications of equivalence identities.
+
+\begin{remark}
+    In the context of this lecture, when we say ``equivalence'', we mean logical equivalence, i.e. $\equiv$. The observations we made exactly mirror the definition of equivalence relations, which we will discuss in the future. One thing to make very clear is that the ``equivalence'' in equivalence relation is not the same as the logical equivalence we are discussing here: while $\equiv$ is an equivalence relation, there can be many other equivalence relations.
+\end{remark}
+
+\begin{definition}[Equivalence Identities]
+    Let $p, q, r$ be propositions. We have the following equivalence identities. \begin{enumerate}
+        \item \textit{Identity Laws}: $p \land T \equiv p$, and $p \lor F \equiv p$.
+        \item \textit{Domination Laws}: $p \lor T \equiv T$, and $p \land F \equiv F$.
+        \item \textit{Idempotent Laws}: $p \land p \equiv p \lor p \equiv p$.
+        \item \textit{Double Negation Laws}: $\lnot (\lnot p) \equiv p$.
+        \item \textit{Commutativity of Conjunction and Disjunction}: $p \lor q \equiv q \lor p$, and $p \land q \equiv q \land p$.
+        \item \textit{Associativity of Conjunction and Disjunction}: $p \lor (q \lor r) \equiv (p \lor q) \lor r$, and $p \land (q \land r) \equiv (p \land q) \land r$.
+        \item \textit{Distributive Laws}: $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$, and $p \lor(q \land r) \equiv (p \lor q) \land (p \lor r)$.
+        \item \textit{De Morgan's Laws}: $\lnot (p \land q) \equiv \lnot p \lor \lnot q$, and $\lnot(p \lor q) \equiv \lnot p \land \lnot q$.
+        \item \textit{Implication Simplification}: $p \implies q \equiv \lnot p \lor q$.
+        \item \textit{Contrapositive}: $p \implies q \equiv \lnot q \implies \lnot p$.
+        \item \textit{Biconditional}: $(p \implies q) \land (q \implies p) \equiv (p \iff q)$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    There are a lot of these, and you do not need to memorize them. However, to feel comfortable with this, a good preliminary exercise is to use the truth table method to prove each equivalence! Note that we're already done the truth table for 10. Contrapositive.
+\end{remark}
+
+\begin{example}
+    Let $p$ and $q$ be propositions. Prove that $\lnot(\lnot p \land q) \land (p \lor q) \equiv p$ using an equivalence-style proof.
+\end{example}
+
+\begin{solution}
+    \begin{proof}
+        We proceed from the LHS of the equivalence claim and use equivalence identities to obtain the RHS. \begin{align*}
+            & \lnot(\lnot p \land q)\land (p \lor q) \\
+            \equiv& <\text{De Morgan's Laws}> \\
+            & (\lnot (\lnot p) \lor \lnot q) \land (p \lor q) \\
+            \equiv& <\text{Double Negation}> \\
+            & (p \lor \lnot q) \land (p \lor q) \\
+            \equiv& <\text{Distributive Laws}> \\
+            & p \lor (\lnot q \land q) \\
+            \equiv& <\text{Commutative Laws}> \\
+            & p \lor (q \land \lnot q) \\
+            \equiv& <\text{Contradiction Axiom}> \\
+            & p \lor F \\
+            \equiv& <\text{Identity Laws}> \\
+            & p
+        \end{align*}. Therefore, the two statements are logically equivalent.
+    \end{proof}
+\end{solution}
+
+\begin{remark}
+    Some steps, such as the application of commutativity, are simple enough to skip without losing the logical tightness of the proof. This first example was an explicit display of steps being used.
+\end{remark}
+
+We can also use equivalence-style proofs to prove that propositions are tautologies, contingencies, or contradictions.
+
+\begin{definition}[Tautologies, Contradictions, and Contingencies]
+    Let $p$ be a proposition.\begin{enumerate}
+        \item $p$ is a \textit{tautology} if $p \equiv T$.
+        \item $p$ is a \textit{contradiction} if $p \equiv F$.
+        \item Otherwise, $p$ is a \textit{contingency}.
+    \end{enumerate} 
+\end{definition}
+
+\begin{example}
+    Prove that $(p \land (p \implies q)) \implies q$ is a tautology by an equivalence-style proof. 
+\end{example}
+
+\begin{solution}
+    \begin{proof}
+        It suffices to show that $(p \land (p \implies q)) \implies q \equiv T$ by equivalence-style proof. We proceed from the LHS. \begin{align*}
+            & (p \land (p \implies q)) \implies q \\
+            \equiv& <\text{Implication Simplification}> \\
+            & (p \land (\lnot p \lor q)) \implies q \\
+            \equiv& <\text{Implication Simplification}> \\
+            & \lnot(p \land (\lnot p \lor q)) \lor q \\
+            \equiv& <\text{De Morgan's Laws}> \\
+            & (\lnot p \lor \lnot(\lnot p \lor q)) \lor q \\
+            \equiv& <\text{Associativity Laws}> \\
+            & \lnot p \lor (\lnot(\lnot p \lor q) \lor q) \\
+            \equiv& <\text{Commutativity Laws}> \\
+            & \lnot p \lor (q \lor \lnot(\lnot p \lor q)) \\
+            \equiv& <\text{Associativity Laws}> \\
+            & (\lnot p \lor q) \lor \lnot(\lnot p \lor q) \\
+            \equiv& <\text{Excluded Middle Axiom}> \\
+            & T.
+        \end{align*} Thus, $(p \land (p \implies q)) \implies q$ is a tautology.
+    \end{proof}
+\end{solution}
+
+\begin{remark}
+    We make a few observations about the strategy of this proof. As a rule of thumb, it is usually a good idea to convert any implications and biconditionals into disjunctions and conjunctions by implication simplification. That way, you unlock access to all the other equivalence identities. The last step might feel super rushed; however, remember that compound propositions are still propositions, and the argument in both cases is $\lnot p \lor q$, so we can apply the excluded middle axiom directly.
+\end{remark}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will transition from logical equivalence to analyzing logical arguments (specifically determining if they are valid and sound).
+  \item We will learn the basic building blocks of logical arguments, called rules of inference.
+  \item We will prove the validity of logical arguments using rules of inference.
+  \item We will introduce predicates and quantifiers, a more powerful declarative statement than propositions.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,361 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Analysis}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Complex Field, Euclidean Spaces, Countability (Baby Rudin pg. 12-30)}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+Summary of notes: treating the complex numbers as a field, a quick aside on norms which integrates into Baby Rudin's Euclidean Space section (definitions from Dr. Kevin Tian's Convex Analysis notes), and a countability refresher.
+
+\section{Complex Field}
+
+\begin{definition}[Complex Number]
+    A \textit{complex number} is an ordered pair of real numbers $(a, b)$, also customarily denoted as $a + ib$.
+\end{definition}
+
+\begin{definition}[Addition and Multiplication on Complex Numbers] 
+    Let $x = (a, b), y = (c, d)$ be complex numbers. Then, we define addition and multiplication as follows: \begin{enumerate}
+        \item $x + y = (a + c, b + d)$.
+        \item $xy = (ac - bd, ad + bc)$.
+    \end{enumerate}
+\end{definition}
+
+It turns out that under these definitions, the set of complex numbers, $\C$, is a field.
+\begin{theorem}[$\C$ is a Field]
+    Letting $(0, 0)$ fulfill the role of 0 and $(1, 0)$ fulfill the role of 1, $\C$ is a field.
+\end{theorem}
+
+After establishing that $\C$ is a field, the propositions about fields proved in the previous note also apply to complex numbers.
+
+\begin{definition}[$i$]
+    $i := (0, 1) \in \C$.
+\end{definition}
+
+\begin{corollary}
+    Let $x = (a, b) \in \C$. Then, $x = a + ib$.
+\end{corollary}
+
+\begin{proof}
+    $a + ib = (a, 0)(1, 0) + (0, 1)(b, 0) = (a, 0) + (0, b) = (a, b)$. 
+\end{proof}
+
+\begin{corollary}
+    $i^2 = -1$.
+\end{corollary}
+
+\begin{proof}
+    $i^2 = i \cdot i = (0, 1)(0, 1) = (-1, 0)$.
+\end{proof}
+
+\begin{definition}[Real, Imaginary Parts, Conjugates]
+    Let $z = a + ib \in \C$. We say that $a$ is the \textit{real part} of $z$ and $b$ is the \textit{imaginary part} of $z$, denoted $a := \text{Re}(z)$ and $b := \text{Im}(z)$. The \textit{complex conjugate} of $z$, denoted $\bar z$, is $\bar z := a - bi$.
+\end{definition}
+
+\begin{proposition}
+    If $z, w \in \C$, then \begin{enumerate}
+        \item $\overline{z + w} = \bar z + \bar w$.
+        \item $\overline{zw} = \bar z \cdot \bar w$.
+        \item $z + \bar z = 2 \text{Re}(z)$, $z - \bar z = 2 \text{Im}(z)i$
+        \item $z \bar z \in \R$ and non-negative, with equality to 0 occuring only when $z = 0$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{definition}[Absolute Value]
+    We denote the absolute value of $z \in \C$, as $|z| := (z \bar z)^{1/2}$. Recall that $n$th roots of reals are unique, so it follows that every $z \in \C$ has a unique absolute value. 
+\end{definition}
+
+\begin{proposition}
+    The follow statements are true. \begin{enumerate}
+        \item $|z| \geq 0$, with $|z| = 0 \iff z = 0$.
+        \item $|z| = |\bar z|$
+        \item $|zw| = |z||w|$
+        \item $|\text{Re} (z) | \leq |z|$
+        \item $|z + w|\leq |z| + |w|$. (Triangle Inequality)
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Parts 1, 2, and 4 are trivial. For part 3, let $z = a + ib$ and $w = c + id$. Then, \begin{align*}
+        |zw|^2 = |ac - bd + i(bc + ad)|^2 &= (ac - bd)^2 + (bc + ad)^2 \\
+        &= a^2c^2 + b^2d^2 + b^2c^2 + a^2d^2 \\
+        &= (a^2 + b^2)(c^2 + d^2) = |a + ib|^2|c + id|^2 = |z|^2|w|^2.
+    \end{align*} Thus, $|zw|^2 = |z|^2|w|^2 \implies |zw| = |z||w|$ by uniqueness of $n$th roots.
+
+    For part 5, observe that $\overline{z \bar w} = \bar z w$, so by Proposition 1.8, Part 3 and Proposition 1.10, Part 2-4, we have $\bar z w + z \bar w = 2 \text{Re}(\bar z w) \leq 2|z||w|$. Thus, \begin{align*}
+        |z + w|^2 = (z + w)(\bar z + \bar w) &= z \bar z + \bar z w + z \bar w + w \bar w \\
+        &= |z|^2 + |w|^2 + 2 \text{Re}(\bar z w) \\
+        &\leq |z|^2 + |w|^2 + 2|z||w| = (|z| + |w|)^2,
+    \end{align*} and the conclusion follows immediately from uniqueness of $n$th roots.
+\end{proof}
+
+\begin{theorem}[Schwarz Inequality]
+    Let $a_1, a_2, \dots, a_n$ and $b_1, b_2, \dots, b_n$ be complex numbers. Then, \begin{align*}
+        \left| \sum_{i=1}^n a_i \bar b_i \right|^2 \leq   \sum_{i=1}^n |a_i|^2 \sum_{i=1}^n |b_i|^2.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    Let $A = \sum_{i=1}^n |a_i|^2$, $B = \sum_{i=1}^n |b_i|^2$, and $C = \sum_{i=1}^n a_i \bar b_i$. Thus, we need to show that $|C|^2 \leq AB$. If $B = 0$, it follows that $b_1, b_2, \dots, b_n = 0$, so the conclusion holds with equality. Now, assume that $B > 0$. Then, we have \begin{align*}
+        \sum_{i=1}^n |Ba_i - Cb_i|^2 &= \sum_{i=1}^n (Ba_i - Cb_i)\overline{(Ba_i - Cb_i)} = \sum_{i=1}^n (Ba_i - Cb_i)(B \bar a_i - \overline{C b_i}) \\
+        &= \sum_{i=1}^n (B^2 |a_i|^2 - BC\bar a_i b_i - B\bar C a_i \bar b_i + |C|^2|b_i|^2) \\
+        &= B^2 \sum_{i=1}^n|a_i|^2 - BC\sum_{i=1}^n \bar a_i b_i - B\bar C \sum_{i=1}^n a_i \bar b_i + |C|^2 \sum_{i=1}^n |b_i|^2 \\
+        &= B^2 A - BC \bar C - B\bar C C + B|C|^2 = B^2A - B|C|^2 = B(AB - |C|^2) \geq 0,
+    \end{align*} and since $B > 0$, it must be that $AB - |C|^2 \geq 0$, which implies the claim.
+\end{proof}
+
+\section{Euclidean Space}
+
+\begin{definition}
+    Let $n \in \N$. We denote $\R^n$ to be the set of ordered $n$-tuples \begin{align*}
+        \mathbf{x} = (\mathbf{x}_1, \x_2, \dots, \x_n),
+    \end{align*} where $\x_1, \x_2, \dots, \x_n \in \R$, and are called the \textit{coordinates} of $\mathbf{x}$. The elements of $\R^n$ are called \textit{points} or \textit{vectors}, the latter being used customarily when $n > 1$. For notation, when we name some vector $\x$, we will denote its $i$th coordinate as $\x_i$.
+\end{definition}
+
+\begin{definition}[Vector Addition and Scalar Multiplication]
+    Let $\mathbf{x} = (\x_1, \x_2, \dots, \x_n), \mathbf{y} = (\y_1, \y_2, \dots, \y_n)\in \R^n$ be vectors for some $n \in \N$, and let $\alpha \in \R$. Then, we define the following two operations on vectors: \begin{enumerate}
+        \item Vector addition: $\mathbf{x} + \mathbf{y} = (\x_1 + \y_1, \dots, \x_n + \y_n)$.
+        \item Scalar mutliplication: $\alpha \mathbf{x} = (\alpha \x_1, \dots, \alpha \x_n)$.
+    \end{enumerate}
+\end{definition}
+
+Using these definitions for addition and scalar multiplication, and letting $\mathbf{0} = (0, 0, \dots, 0) \in \R^n$ be the additive identity and $\alpha = 1$ be the multiplicative identity, we satisfy commutativity ($\mathbf{x} + \mathbf{y} = \mathbf{y} + \mathbf{x}$), ($\mathbf{\alpha x} = \mathbf{x} \alpha$), associativity, and distributivity ($\alpha(\mathbf{x} + \mathbf{y}) = \alpha \mathbf{x} + \alpha \mathbf{y})$. Thus, we say that $\R^n$ is a \textit{vector space} over the real field. 
+
+\begin{definition}[Inner Product]
+    Let $n \in \N$ and let $\mathbf{x}, \mathbf{y} \in \R^n$ be vectors. We denote the \textit{inner product} of $\x$ and $\y$ as $\langle \x, \y \rangle$, and define it as such: \begin{align*}
+        \langle \x, \y \rangle := \sum_{i=1}^n \x_i \y_i.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[$\ell_p$-norm of a Vector]
+    Let $n \in \N$ and $\x \in \R^n$ be a vector. The $\ell_p$-norm of $\x$, denoted $\| \x \|_p$, is defined as such: \begin{align*}
+        \| \x \|_p = \left( \sum_{i=1}^n |\x_i|^p \right)^{1/p}.
+    \end{align*} In the special case where $p = 2$, we denote $\| \x\|_2 = \| \x\|$. We may interchangeably call this the $\ell_2$-norm of $\x$ or the \textit{Euclidean norm}. We note that for the Euclidean norm, we have the equivalent definition: \begin{align*}
+        \| \x \| = \langle \x, \x \rangle^{1/2}.
+    \end{align*}
+\end{definition}
+
+\begin{remark}
+    We note that the class of $\ell_p$-norms is not the only ``norm'' that we might define on $\R^n$. A more formal definition for a norm is provided below
+\end{remark}
+
+\begin{definition}[Seminorm (on Vector Spaces)]
+    Let $\mathcal{X}$ be a vector space. We say that the function $\| \cdot \|: \mathcal{X} \rightarrow \R$ is a \textit{seminorm} if the following conditions hold: \begin{enumerate}
+        \item (Triangle Inequality) For all $\x, \y \in \mathcal{X}$, $\| \x + \y \| \leq \|\x\| + \|\y\|$.
+        \item (Absolute Homogeneity) Let $\alpha \in \R$ and $\x \in \mathcal{X}$. Then, $\| \alpha \x \| = |\alpha| \| \x \|$, where $|\alpha|$ is the real absolute value of $\alpha$.
+    \end{enumerate}
+\end{definition}
+
+\begin{corollary}[Non-negativity of Seminorms]
+    Let $\| \cdot \|$ be a seminorm on $\mathcal X$. Then, $\| \mathbf{0} \| = 0$, and $\| \x \| \geq 0$ for all $\x \in \mathcal{X}$.
+\end{corollary}
+
+\begin{proof}
+    The first claim follows immediately from absolute homogeneity, since $0 \mathbf{0} = \mathbf{0}$, so $\| 0 \mathbf{0} \| = |0| \|\mathbf{0}\| = 0$. For the second claim let $\x \in \mathcal{X}$ be arbitrary, observe that by absolute homogeneity, $\|-\x \| = \| \x \|$, and then by the triangle inequality, we have that $\| - \x + \x \| \leq \| - \x \| + \| \x \| \implies 0 \leq 2\| \x\| \implies 0 \leq \| \x \|$.
+\end{proof}
+
+\begin{definition}[Norm]
+    Let $\mathcal{X}$ be a vector space. We say that the function $\| \cdot \|: \mathcal{X} \rightarrow \R$ is a \textit{norm} if it is a seminorm, and $\|\x \| = 0 \iff \x = 0$.
+\end{definition}
+
+\begin{remark}
+    The main difference is that in the seminorm world, multiple elements of $\mathcal{X}$ can have seminorm 0, while in the norm world, only $\mathbf{0}$ can have this property. When trying to prove that something is a valid norm, for the last if and only if condition, only proving the forward direction is necessary, since the reverse direction follows from Corollary 2.6 and having already established the seminorm condition.
+\end{remark}
+
+\begin{theorem}[Cauchy-Schwarz Inequality]
+    Let $n \in \N$ and let $\x, \y \in \R^n$ be vectors. Then, \begin{align*}
+        |\langle \x, \y \rangle| \leq  \| \x \| \|\y\|.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    This follows immediately from the Schwarz Inequality, where each $a_i$ corresponds to $\x_i = \x_i + 0i$, and $b_i$ corresponds to $\y_i = \y_i + 0i$.
+\end{proof}
+
+\begin{theorem}
+     Let $n \in \N$. The Euclidean norm is a valid norm over $\R^n$.
+\end{theorem}
+
+\begin{proof}
+     We first show the triangle inequality: let $ \x, \y \in \R^n$. Then, we have \begin{align*}
+         \| \x + \y \|^2 = \langle \x + \y, \x + \y \rangle &= \| \x \|^2 + \| \y \|^2 + 2\langle \x, \y \rangle \\
+         &\leq \| \x\|^2 + \|\y\|^2 + 2 \|\x\| \|\y\| \\
+         &= (\| \x \| + \| \y \|)^2,
+     \end{align*} and the claim follows from uniqueness of square roots. For absolute homogeneity, we have that for $\alpha \in \R$ and $\x \in \R^n$, 
+     \begin{align*}
+         \| \alpha \x\| = \left(\alpha^2 \sum_{i=1}^n \x_i^2 \right)^{1/2} = |\alpha| \|\x\|.
+     \end{align*} Finally, we have to show that $\|\x \| = 0 \iff \x = \mathbf{0}$. This is trivial, since by definition of the Euclidean norm, the only way $\| \x \| = 0$ is if every $\x_i = 0 \implies \x = \mathbf{0}$.
+\end{proof}
+
+\begin{corollary}
+    Let $n \in \N$, and let $\x, \y, \mathbf{z} \in \R^n$. Then, \begin{align*}
+        \| \x - \mathbf{z} \| \leq \|\x - \mathbf{y} \| + \| \y - \mathbf{z} \|.
+    \end{align*}
+\end{corollary}
+
+\begin{proof}
+    This is a direction application of the Triangle Inequality, since $\|\x - \mathbf{z} \| = \| \x - \y + \y - \mathbf{z} \|$.
+\end{proof}
+
+\section{Countability Refresher}
+
+\begin{definition}[Finite Set]
+    A set $A$ is said to be finite if it is empty, or if there exists $n \in \N$ such that $|A| = n$. Equivalently, this means there exists a bijection $f: A \rightarrow \{1, 2, \dots, n\}$.
+\end{definition}
+
+\begin{definition}[Infinite Set]
+    A set $A$ is said to be infinite if it is not finite.
+\end{definition}
+
+\begin{definition}[Countable Set]
+    A set $A$ is said to be \textit{countable} if $A$ is finite or there exists a bijection $f: A \rightarrow \N$ (in the latter case, we say that $A$ is countably infinite).
+\end{definition}
+
+\begin{definition}[Uncountable Set]
+    A set $A$ is said to be \textit{uncountable} if it is not countable.
+\end{definition}
+
+\begin{remark}
+    A very illuminating insight is that every countable set is ``enumerable,'' so it follows that if you can construct a method of labeling the elements of a set to be a part of a sequence, then the set is countable.
+\end{remark}
+
+\begin{theorem}[Subsets of Countable Sets are Countable]
+    Let $A$ be a countable set, and let $E \subset A$ be infinite. Then, $E$ is countable.
+\end{theorem}
+
+The big idea for this proof is that you can ``enumerate'' the subset elements starting from 1, and you'll get a bijection from it to the natural numbers.
+
+\begin{proof}
+    Label the elements of $A$ as a sequence $\{x_n\}$, where $n \in \N$, which is possible since $A$ is countably infinite. Then, construct the following sequence $\{n_k\}$, where $n_1$ is the smallest natural number such that $x_{n_1} \in E$, $n_2$ is the next smallest natural number, and so on. Then, the function $f(x_{n_k}) = k$ is a bijection mapping $E$ to $\N$.
+\end{proof}
+
+\begin{theorem}[Unions of a Countable Set of Countable Sets are Countable]
+    Let $A_1, A_2, \dots$ be a countably infinite set of countably infinite sets. Then, \begin{align*}
+        \bigcup_{i=1}^\infty A_i
+    \end{align*} is countable.
+\end{theorem}
+
+\begin{proof}
+    Since $A_i$ is countably infinite for all $i \in \N$, we can label the elements of $A_i$ as a sequence $\{A_{ij}\}_{j=1}^\infty$. Then, construct the sequence where the first element is $A_{11}, A_{12}, A_{21}, \\ A_{13}, A_{22}, A_{31}, \dots$. We can see there is a structural way of constructing this sequence. Now, there might be duplicates, but in this case, the previous theorem gives us a way to create a subsequence of this sequence, thus giving us that the set is countable.
+\end{proof}
+
+\begin{theorem}
+    Let $A$ be countably infinite. Then, $A^n$ (the set of all $n$-tuples with elements in $A$), is countable for all $n \in \N$.
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n = 1$. This is trivial, since $A^1 = A$ which is countable by assumption.
+
+    Inductive case: Assume that $A^k$ is countable. Then, each element of $A^{k+1}$ is of the form $(\mathbf{b}, a)$, where $\mathbf{b} \in A^{k}$. Thus, for all $\mathbf{b} \in A^k$, there is a natural bijection between the set with elements $(\mathbf{b}, a)$ and $A$. Thus, $A^{k+1}$ is the union of a countable set (since it is the same cardinality of $A^k$) of countable sets (each with cardinality $A$), so $A^{k+1}$ is countable. Thus, by induction, the claim holds.
+\end{proof}
+
+\begin{corollary}
+    The set of rational numbers is countable.
+\end{corollary}
+
+\begin{theorem}
+    Let $A$ be the set of all infinite bitstrings. Then, $A$ is uncountable.
+\end{theorem}
+
+\begin{proof}
+    Assume by contradiction $A$ is countable. Then, there should be a bijection mapping $\N$ to $A$, call it $f$. Then, we construct a new bitstring: for all $n \in \N$, take the $n$th element of $f(n)$ and flip the bit (1 becomes 0, 0 becomes 1) and make this the $n$th element of the new bitstring. Then, we have constructed a bitstring that was not accounted for by $f$, thus contradicting that $f$ is a bijection.
+\end{proof}
+
+\begin{remark}
+    This proof is Cantor's diagonalization proof.
+\end{remark}
+
+\end{document}

@@ -1,0 +1,351 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Analysis}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Ordered Sets, The Real Field, Extended Reals (Baby Rudin pg. 1-12)}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+Summary of notes: ordered sets, which allow for the notion of upper and lower bounds, then field axioms and properties, and a notation convention for the extended real system.
+
+\section{Ordered Sets}
+We begin by defining a type of relation on sets.
+
+\begin{definition}[Order Relation]
+    Let $S$ be a set. An \textit{order} on $S$ is a relation, notated $<$, which has the following properties. \begin{enumerate}
+        \item \textit{Trichotomy}. For any two elements $x, y \in S$, exactly one of the following is true: $x < y$, $x = y$, or $y < x$.
+        \item \textit{Transitivity}. Let $x, y, z \in S$. If $x < y$ and $y < z$, then $x < z$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    It is often convenient to write $x > y$ in place of $y < x$, and we write $x \leq y$ to denote $x < y$ or $x = y$. We say ``$x$ is less than $y$'' when reading $x < y$, and ``$x$ is greater than $y$'' when reading $x > y$. 
+\end{remark}
+
+\begin{definition}[Ordered Set]
+    A set $S$ is an \textit{ordered set} if there exists an order defined on it.
+\end{definition}
+
+\begin{example}
+    The set of rational numbers, $\Q$ is an ordered set, since we can define the relation $<$ as follows: $x < y$ if $y - x$ is a positive rational number.
+\end{example}
+
+\begin{remark}
+    The main idea behind an ordered set is that if you pick any two elements, one is definitively ``bigger'' than the other.
+\end{remark}
+
+Another thing to note is that subsets of ordered sets and also ordered sets under the same relation $<$. This motivates the idea of ``bounding'' sets.
+
+\begin{definition}[Bounds]
+    Let $S$ be an ordered set, and let $E \subseteq S$. We say that $E$: \begin{enumerate}
+        \item Has an \textit{upper bound} $\beta$, if for all $x \in S$, $x \leq \beta$.
+        \item Has a \textit{lower bound} $\alpha$, if for all $x \in S$, $\alpha \leq x$.
+    \end{enumerate} If there exists an upper bound on $E$, we say that $E$ is \textit{bounded above}. If there exists a lower bound on $E$, we say that $E$ is \textit{bounded below}. If $E$ is both bounded above and bounded below, we say $E$ is \textit{bounded}.
+\end{definition}
+
+But merely the existence of an upper bound can be too weak in some situations, so it makes sense to define a ``tight'' bound.
+
+\begin{definition}[Supremum]
+    Let $S$ be an ordered set, and let $E \subseteq S$ be bounded above. We say that $\beta^*$ is the \textit{supremum} of $E$, denoted $\beta^* := \sup E$, if the following hold: \begin{enumerate}
+        \item $\beta^*$ is an upper bound of $E$.
+        \item If $\gamma \in S$ such that $\gamma < \beta^*$, then $\gamma$ is not an upper bound of $E$.
+    \end{enumerate} In other words, $\beta^*$ is the least upper bound of $E$.
+\end{definition}
+
+\begin{definition}[Infimum]
+    Let $S$ be an ordered set, and let $E \subseteq S$ be bounded below. We say that $\alpha^*$ is the \textit{infimum} of $E$, denoted $\alpha^* := \inf E$ if the following hold: \begin{enumerate}
+        \item $\alpha^*$ is a lower bound of $E$.
+        \item If $\gamma \in S$ such that $\gamma > \alpha^*$, then $\gamma$ is not a lower bound of $E$.
+    \end{enumerate} In other words, $\alpha^*$ is the greatest lower bound of $E$.
+\end{definition}
+
+\begin{remark}
+    For the second condition for supremum, an equivalent characterization is its contrapositive: If $\gamma$ is an upper bound of $E$, then $\gamma \geq \beta^*$. 
+\end{remark}
+
+\begin{remark}
+    We note that $\sup E$ and $\inf E$ need not be in $E$. For example, $\sup \{\frac{1}{n} \mid n \in \N\} = 0$, but $0 \notin E$. Furthermore, $\sup E$ and $\inf E$ need not exist. For example, let $E = \N \subseteq \Z$. $\sup E$ does not exist.
+\end{remark}
+
+\begin{definition}[Least Upper Bound Property]
+    Let $S$ be an ordered set. We say that $S$ has the \textit{least upper bound property} (LUBP), if for all $E \subseteq S$ such that $E \neq \emptyset$ and $E$ is bounded above, then $\sup E \in S$.
+\end{definition}
+
+\begin{example}
+    The set $-\N := \{-1, -2, \dots\}$ does have the least upper bound property. (This follows from interpreting the Well-Ordering Axiom of $\N$)
+\end{example}
+
+\begin{theorem}
+    The set of rationals, $\Q$, does not have the least upper bound property.
+\end{theorem}
+
+\begin{proof}
+    It suffices to show the existence of $E \subseteq \Q$ such that $\sup E \notin \Q$. Let $E = \{x \in \Q \mid x > 0, x^2 < 2\}$. It is known that $\sqrt 2$ is irrational. We will show that $\sup E = \sqrt 2$. For ease of notation, let $s = \sup E$. We show that $s^2 = 2$. Assume by contradiction that $x^2 < 2$. Now, let $h = \min(\frac{1}{2}, \frac{2 - s^2}{2s + 1}) < 1$. Since $s > 0$, $2 - s^2 > 0$, and $2s + 1 > 0$, we have that $h > 0$, so $s + h > s > 0$. Also, since $h < 1$, we have $h^2 < h$. Thus, \begin{align*}
+        (s + h)^2 = s^2 + 2sh + h^2 < s^2 + 2sh + h &= s^2 + (2s + 1)h \\
+        &\leq s^2 + (2s + 1)\frac{2 - s^2}{2s + 1} \\
+        & = s^2 + 2 - s^2 = 2,
+    \end{align*} so we have that $s + h \in E$ by definition of $E$, but this violates that $s = \sup E$, since $s + h > s$, thus $s^2 \geq 2$. In a similar fashion, we can show that $s^2 \leq 2$, implying $s^2 = 2$. Thus, $s = \sup E = \sqrt 2$.
+\end{proof}
+
+In addition to the least upper bound property for ordered sets, we also have the greatest lower bound property for ordered sets. These properties are equivalent (i.e. having one of them means you have the other).
+
+\begin{definition}[Greatest Lower Bound Property]
+    Let $S$ be an ordered set. We say that $S$ has the \textit{greatest lower bound property} (GLBP), if for all $E \subseteq S$ such that $E \neq \emptyset$ and $E$ is bounded below, then $\inf E \in S$.
+\end{definition}
+
+\begin{theorem}[GLBP/LUBP Equivalence]
+    Let $S$ be an ordered set with the LUBP. Then, $S$ also has the GLBP.
+\end{theorem}
+
+\begin{proof}
+    (Note: this proof only shows one direction.) Let $E \subseteq S$ be nonempty and bounded below, thus $\inf E$ exists. Now, consider the set of all lower bounds of $E$, which we will call $L$ (note that this also means that all elements in $E$ are upper bounds of $L$). Note that the elements of $L$ must also be in $S$ for it to make sense to use the relation $<$ (hence $L \subseteq S$). Since $L$ has the LUBP, $\sup L \in S$. Now, we show that $\sup L = \inf E$. Now, take any $\gamma < \sup L$. By definition of supremum, $\gamma$ is not an upper bound of $L$. Note that if $x \in E$ and $x < \sup L$, then $x$ would be an upper bound for $L$, violating that $\sup L$ is the least upper bound of $L$. Thus, it must be that $\sup L \leq x$ for all $x \in E$, which also gives by definition of $L$ that $\sup L \in L \subseteq S$. Moreover, this also implies that by definition of infimum, $\inf E = \sup L \in S$. Thus, $S$ has the GLBP.
+\end{proof}
+
+\section{Fields}
+While $\Q$ does not have the least upper bound property, it turns out that $\R$ does. In addition, we have that $\R$ is what we call an ordered field, which we define below.
+
+\begin{definition}[Field]
+    Let $F$ be a set. We say that $F$ is a \textit{field} if it contains 2 operations, \textit{addition} and \textit{multiplication}. such that the following conditions, known as \textit{field axioms}, hold: \begin{enumerate}
+        \item[(A1)] (Addition in Closed under $F$) If $x, y \in F$, then $x + y \in F$.
+        \item[(A2)] (Addition is Commutative) For all $x, y \in F$, $x + y = y + x$.
+        \item[(A3)] (Addition is Associative) For all $x, y, z \in F$, $x + (y + z) = (x + y) + z$.
+        \item[(A4)] (Unique Additive Identity) There exists a unique element, notated $0 \in F$, such that $0 + x = x$ for all $x \in F$.
+        \item[(A5)] (Unique Additive Inverse) For all $x \in F$, there exists a unique element, notated $-x \in F$, such that $x + (-x) = 0$.
+        \item[(M1)] (Multiplication is Closed under $F$) If $x, y \in F$, then $xy \in F$.
+        \item[(M2)] (Multiplication is Commutative) For all $x, y \in F$, $xy= yx$.
+        \item[(M3)] (Multiplication is Associative) For all $x, y, z \in F$, $x(yz) = (xy)z$.
+        \item[(M4)] (Unique Multiplicative Identity) There exists a unique element, notated $1 \in F$, such that $1x = x$ for all $x \in F \backslash \{0\}$.
+        \item[(M5)] (Unique Multiplicative Inverse) For all $x \in F \backslash \{0\}$, there exists a unique element, notated $x^{-1} \in F$, such that $xx^{-1} = 1$.
+        \item[(D)] (Distributivity) For all $x, y, z \in F$, we have that $x(y + z) = xy + xz$.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    From an abstract algebra perspective, we can concisely pack the definition of a field in three statements: $F$ is a field if $F$ is an abelian group under addition, $F \backslash \{0\}$ is an abelian group under multiplication, and the function $\varphi_x(y) : F \rightarrow F$, defined $\varphi_x(y) = xy$ is a group homomorphism for all $x \in F$.
+\end{remark}
+
+Just given the field axioms, we can prove some other properties about fields that end up being useful in analysis proofs. We list out the following propositions, and defer the proofs of these as exercises.
+
+\begin{proposition}
+    Let $F$ be a field. Then, the following statements are true. \begin{enumerate}
+        \item $x + y = x + z \implies y = z$.
+        \item $x + y = x \implies y = 0$.
+        \item $x + y = 0 \implies y = -x$.
+        \item $-(-x) = x$.
+        \item $x \neq 0, xy = xz \implies y = z$.
+        \item $x \neq 0, xy = x \implies y = 1$.
+        \item $x \neq 0, xy = 1 \implies y = x^{-1}$.
+        \item $x \neq 0 \implies (x^{-1})^{-1} = x$.
+        \item $0x= 0$.
+        \item $x \neq 0, y \neq 0 \implies xy \neq 0$.
+        \item $-xy = (-x)y = x(-y)$.
+        \item $(-x)(-y) = xy$.
+    \end{enumerate}
+\end{proposition}
+
+Now, we introduce the notion of an ordered field.
+
+\begin{definition}[Ordered Field]
+    A field $F$ is an \textit{ordered field} if it is also an ordered set with relation $<$, and \begin{enumerate}
+        \item If $x, y, z \in F$ and $y < z$, then $x + y < x + z$.
+        \item If $x, y \in F$ such that $x, y > 0$, then $xy > 0$.
+    \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+    Let $F$ be an ordered field. Then, the following are true: \begin{enumerate}
+        \item $x > 0 \iff -x < 0$.
+        \item If $x > 0$ and $y < z$, then $xy < xz$.
+        \item If $x < 0$ and $y < z$, then $xy > xz$.
+        \item $x^2 \geq 0$, and in particular, $1 > 0$.
+        \item If $0 < x < y$, then $0 < y^{-1} < x^{-1}$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    We give the proofs for each proposition.
+
+    1. $x > 0 \implies -x  + x > 0 - x \implies 0 > -x$. Also, $-x < 0 \implies -x + x < 0 + x \implies 0 < x$.
+
+    2. $y < z \implies z - y > 0$. Then, $x(z - y) = xz - xy > 0 \implies xz > xy$.
+
+    3. $x < 0 \implies -x > 0$, so $-x(z - y) > 0 \implies -xz + xy > 0 \implies xy > xz$.
+
+    4. If $x = 0$, then $x^2 = 0$. If $x > 0$, then $x^2 > 0$ by ordered field. If $x < 0$, we have $-x > 0 \implies x(x) = (-x)(-x) > 0$. Since $1^2 = 1$, and $1 \neq 0$, it follows that $1 > 0$.
+
+    5. Note that $y^{-1} > 0$ and $x^{-1} > 0$, since $xx^{-1} = yy^{-1} = 1 > 0$. Then, multiplying the above hypothesis inequality by $x^{-1}y^{-1} > 0$, we have $y^{-1} < x^{-1}$.
+\end{proof}
+
+\begin{theorem}[Definition and Uniqueness of $\R$]
+    There exists a unique ordered field, labeled $\R$, such that $\Q \subseteq \R$, and $\R$ has the least upper bound property.
+\end{theorem}
+
+\begin{corollary}[Archimedean Property]
+    Let $x, y \in \R$, and let $x > 0$. Then, there exists a natural number $n$ such that $nx > y$.
+\end{corollary}
+
+\begin{proof}
+    Let $X = \{nx \mid n \in \N\}$. Assume that no element of $X$ satisfies $nx > y$, thus for all $n \in \N$, we have $nx \leq y$, which means $y$ is an upper bound, so $X$ is bounded above. Thus, $\sup X$ exists and $\sup X \in \R$, since $\R$ has the LUBP. Let $\beta = \sup X$. Since $x > 0$, we have that $\beta - x < \beta$, which means that $\beta - x$ is not an upper bound of $X$, so there exists $m \in \N$ such that $\beta - x < mx \implies \beta < (m+1)x \in X$. But this would contradict that $\beta$ is an upper bound of $X$. Thus, the property holds.
+\end{proof}
+
+\begin{corollary}[$\Q$ is dense in $\R$]
+    Let $x, y \in \R$ such that $x < y$. Then, there exists $r \in \Q$ such that $x < r < y$.
+\end{corollary}
+
+\begin{proof}
+    We have that $x < y \implies y - x > 0$, so by the Archimedean property, the exists a natural number $n$ such that $n(y - x) > 1 \implies ny > 1 + nx$. Also, by the Archimedean property, we have that there exist natural numbers $m_1, m_2$ such that $m_1 > nx$, $m_2 > -nx \implies -m_2 < nx$. Since $-m_2 < nx < m_1$, we have that there exists an integer $m$ such that $m - 1 \leq nx < m \implies m \leq 1 + nx$. Then, combining inequalities, we have \begin{align*}
+        nx < m \leq 1 + nx < ny \implies x < \frac{m}{n} < y,
+    \end{align*} proving the claim.
+\end{proof}
+
+We also have that $\R$ being an ordered field allows us to prove the existence of uniqueness of $n$th roots in $\R$. 
+
+\begin{theorem}
+    Let $x \in \R$ such that $x > 0$ and let $n \in \N$. Then, there exists a unique $y \in \R$ such that $y^n = x$. We often denote $y$ as $y = \sqrt[n]{x}$, or $y = x^{\frac{1}{n}}$.
+\end{theorem}
+
+\begin{proof}
+    First, there can be at most one $y$ that fulfills this condition, since $0 < y < z$ gives $y^n < z^n$ (i.e. at some point, we will possibly ``hit'' $x$, but never come back). Now, let $E := \{t \in \R \mid t^n < x, t > 0\}$. Clearly $x$ is an upper bound of $E$. Note also that $t = \frac{x}{1 + x} \in E$, since $1 + x > 1 \implies t < x$, and since $x > 0$, we have that $0\leq t < 1$, so $t^n \leq t$, and combining we have $t^n < x$, so $E$ is non-empty. Thus, by the least upper bound property of $\R$, we have that $y := \sup E \in \R$. We will show that $y^n = x$. To show this, we introduce the following identity. For any $a, b \in \R$ and $n \in \N$, we have \begin{align*}
+        b^n - a^n = (b-a)(b^{n-1} + b^{n-2}a + \dots + a^{n-1}).
+    \end{align*} This fact can be verified using induction on $n$. Furthermore, if $0 < a < b$, then we have the following inequality \begin{align*}
+        b^n - a^n < (b - a)nb^{n-1}.
+    \end{align*} Now, assume by contradiction that $y^n \neq x$, thus $y^n < x$ or $y^n > x$. In the case where $y^n < x$, observe that for $0 < h < 1$, we have that $y < y + h$, which gives us that \begin{align*}
+        (y+h)^n - y^n < hn(y+h)^{n-1} < hn(y + 1)^{n-1}. 
+    \end{align*} Furthermore \begin{align*}
+        \frac{x - y^n}{n(y+1)^{n-1}} > 0.
+    \end{align*} Thus, taking $0 < h < \min(1,   \frac{x - y^n}{n(y+1)^{n-1}})$, we have \begin{align*}
+        (y+h)^n - y^n < hn(y+h)^{n-1} < hn(y + 1)^{n-1} < x - y^n &\implies (y + h)^n < x \\
+        &\implies y + h \in E.
+    \end{align*} But $y = \sup E$, a contradiction. When $y^n > x \implies y^n - x > 0$, we have \begin{align*}
+        y^n - x < y^n < ny^n \implies \frac{y^n - x}{ny^{n-1}} < y
+    \end{align*} Also, $\frac{y^n - x}{ny^{n-1}} > 0$. Thus, letting $0 < k = \frac{y^n - x}{ny^{n-1}} < y$,  \begin{align*}
+        y^n - (y - k)^n < kny^{n-1} = y^n  - x &\implies (y - k)^n > x.
+    \end{align*} Thus, $y - k$ is an upper bound of $E$, but $y - k < y$, contradicting that $y$ is the \textit{least} upper bound of $E$. Thus, $y^n = x$, proving the theorem.
+\end{proof}
+
+\begin{corollary}
+    Let $a, b \in \R$, and let $n \in \N$. Then, \begin{align*}
+        (ab)^{1/n} = a^{1/n}b^{1/n}.
+    \end{align*}
+\end{corollary}
+
+\begin{proof}
+    Let $\alpha, \beta$ such that $\alpha = a^{1/n}$, $\beta = b^{1/n}$. Then, $ab = \alpha^n\beta^n = (\alpha\beta)^n$, where the second equality follows from commutativity of multiplication. Then, by the existence and uniqueness of $n$th roots, it is legal to take the $n$th root on the LHS and RHS, giving us \begin{align*}
+        (ab)^{1/n} = \alpha\beta = a^{1/n}b^{1/n},
+    \end{align*} proving the claim.
+\end{proof}
+
+\section{Extended Real Numbers}
+
+In this last (mini)section, will be a quick note about the extended reals numbers. 
+
+\begin{definition}[Extended Real Numbers]
+    The \textit{extended real number system} is the ordered set $\R \cup \{-\infty, +\infty\}$, where we $-\infty$ and $+\infty$ are symbols, read ``negative infinity'' and ``positive infinity'', respectively. The relation $<$ preserves the original order in $\R$, and for all $x \in \R$, we have that \begin{align*}
+        -\infty < x < +\infty.
+    \end{align*}
+\end{definition}
+
+\begin{remark}
+    Note that while $\R$ is a field, the set of extended reals is not a field, since $-\infty$ and $+\infty$ do not obey the field axioms. However, we do have the following conventions when performing ``arithmetic'' with these infinities. 
+\end{remark}
+
+\begin{proposition}
+    We have the following conventions regarding infinities. \begin{enumerate}
+        \item If $x \in \R$, then $x + \infty = +\infty$, $x - \infty = -\infty$, and $\frac{x}{+\infty} = \frac{x}{-\infty} = 0$.
+        \item If $x > 0$, then $x(+\infty) = +\infty$, and $x(-\infty) = -\infty$.
+        \item If $x < 0$, then $x(+\infty) = -\infty$, and $x(-\infty) = +\infty$.
+        \item The following operations are generally not well-defined: $0(+\infty), 0(-\infty), \pm \frac{\infty}{\infty}, \infty - \infty$.
+        \item We often say that the elements of $\R$ are ``finite'', as a way to explicitly separate the reals from the $+\infty$ and $-\infty$.
+    \end{enumerate}
+\end{proposition}
+
+\end{document}

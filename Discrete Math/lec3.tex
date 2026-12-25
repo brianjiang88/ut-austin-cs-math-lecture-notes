@@ -1,0 +1,453 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 3: Logical Arguments, Rules of Inference, Predicates, Quantifiers}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Logical Arguments}
+
+\begin{definition}[Logical Argument, Premises, Conclusions]
+    A \textit{logical argument} is a list of propositions $p_1, p_2, \dots, p_n, q$, where $p_1, p_2, \dots, p_n$ are called \textit{premises} and $q$ is called the \textit{conclusion}, and is defined by the propositional form: \begin{align*}
+        (p_1 \land p_2 \land \dots \land p_n) \implies q.
+    \end{align*}
+    Often, we read arguments as ``$p_1$. $p_2$... $p_n$. Therefore, $q$.'' We also have the logical-argument form: \begin{center}
+        \begin{tabular}{c}
+            $p_1$ \\
+            $p_2$ \\
+            $\dots$ \\
+            $p_n$ \\
+            \hline
+            $\therefore q$.
+        \end{tabular}
+    \end{center}
+\end{definition}
+
+\begin{remark}
+    You may also use implication terminology from the previous lecture to read arguments as well. 
+\end{remark}
+
+\begin{remark}
+    You may recall that I say it's good practice to put parentheses around propositions to that it is well-formed (i.e. each operator joins exactly two propositions). Here, the parentheses around conjunctions aren't necessary due to logical precedence and associativity of conjunctions.
+\end{remark}
+
+\begin{example} \label{ex:1}
+    Provide both the propositional form and the logical-argument form for the following argument by defining atomic propositions: Today is rainy. If today is rainy, then the ground is wet. If the ground is wet, I will slip and fall. Therefore, I will slip and fall. 
+\end{example}
+
+\begin{solution}
+    Let $p:= $ ``Today is rainy,'' $q:=$ ``The ground is wet,'' and $r:=$ ``I will slip and fall.'' Then we have the propositional form: \begin{align*}
+        (p \land (p \implies q) \land (q \implies r)) \implies r.
+    \end{align*} The logical-argument form is \begin{center}
+        \begin{tabular}{l}
+             $p$ \\
+             $p \implies q$ \\
+             $q \implies r$ \\
+             \hline
+             $\therefore r$.
+        \end{tabular}
+    \end{center}
+\end{solution}
+
+Note that a logical argument need not be true. You actually encounter these often in day-to-day life. A lot of arguments made across social media and news outlets can purposefully be misleading to push a narrative or spark chaos among the masses. Of course, there is not much meaning to false arguments, which motivates the following two definitions for describing logical arguments.
+
+\begin{definition}[Validity]
+    A logical argument is said to be \textit{valid} if the premises imply the conclusion. In other words, the propositional form of the argument is a tautology. Otherwise, the argument is said to be invalid.
+\end{definition}
+
+\begin{definition}[Soundness]
+    A logical argument is said to be \textit{sound} if it is valid, and the premises are known to be true.
+\end{definition}
+
+\begin{remark}
+    Often in mathematics, we are more interested in validity than soundness. This is because there are not many (meaningful) statements that we know to be true \textit{a priori} (i.e. from first principles, without needing any reasoning). For example, in first-order logic, all we know without proof is that the proposition $p \land \lnot p$ is false and $p \lor \lnot p$ is true. Therefore from a pure logical standpoint, sound arguments are very rare.
+\end{remark}
+
+\section{Rules of Inference}
+We now give the following set of basic arguments that we know to be true, which we can use to prove the validity of arguments. These arguments are called \textit{rules of inference}.
+
+\begin{definition}[Rules of Inference]
+    Let $p$, $q$, and $r$ be propositions. Then, the following arguments, called \textit{rules of inferences}, are valid: 
+    \begin{enumerate}
+        \item \textit{Modus Ponens}: \begin{center}
+            \begin{tabular}{l}
+                $p$ \\
+                $p \implies q$ \\
+                \hline
+                $\therefore q$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Modus Tollens}:\begin{center}
+            \begin{tabular}{l}
+                $\lnot q$ \\
+                $p \implies q$ \\
+                \hline
+                $\therefore \lnot p$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Hypothetical Syllogism}: \begin{center}
+            \begin{tabular}{l}
+                $p \implies q$ \\
+                $q \implies r$ \\
+                \hline
+                $\therefore p \implies r$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Disjunctive Syllogism}: \begin{center} \begin{tabular}{l}
+                $p \lor q$ \\
+                $\lnot q$ \\
+                \hline
+                $\therefore p$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Conjunction}: \begin{center} \begin{tabular}{l}
+                $p$ \\
+                $q$ \\
+                \hline
+                $\therefore p \land q$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Simplification}: \begin{center}
+            \begin{tabular}{l}
+                $p \land q$ \\
+                \hline
+                $\therefore p$.
+            \end{tabular}
+        \end{center}
+        \item \textit{Addition}: \begin{center}
+            \begin{tabular}{l}
+                $p$ \\
+                \hline
+                $\therefore p \lor q$
+            \end{tabular}
+        \end{center}
+        \item \textit{Resolution}: \begin{center}
+            \begin{tabular}{l}
+                 $p \lor q$ \\
+                $\lnot p \lor r$ \\
+                \hline
+                $\therefore q \lor r$.
+            \end{tabular}
+            \end{center}
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    You might recall that if you write these arguments in their propositional forms, we have already proven Modus Ponens via equivalence-style proof and Disjunctive Syllogism via truth-tables from previous lectures. It is a good exercise to prove each of these rules of inference using these methods.
+\end{remark}
+
+We can use the above rules of inference to prove the validity of arguments. Given a logical argument, the strategy is to determine premises where we can apply rules of inferences to obtain intermediate conclusions, and continue to use those results until we eventually reach the conclusion of the argument. Often, we present the proofs in a three-column format by enumerating the statements we use in our proofs, and use the enumerations to justify our application of rules of inference. 
+
+\begin{example} \label{ex:2}
+    Consider the logical argument from Example \ref{ex:1}. Determine if it is valid and determine if it is sound. If the argument is valid, prove it using rules of inference.
+\end{example}
+
+\begin{solution}
+    \begin{proof} The argument is valid. We provide the following proof of this fact.
+    \begin{center}
+        \begin{tabular}{lll}
+            Number & Proposition & Justification \\
+            \hline
+            1. & $p$ & Premise \\
+            2. & $p \implies q$ & Premise \\
+            3. & $q \implies r$ & Premise \\
+            4. & $p \implies r$ & Hypothetical Syllogism (2, 3) \\
+            5. & $r$ & Modus Ponens (1, 4)
+        \end{tabular}
+    \end{center} 
+    \end{proof} However, the argument is not sound. For example, it is not necessarily raining today.
+\end{solution}
+
+\begin{remark}
+    What are these steps really saying? When we apply a step, we cite a rule of inference. We are really saying that by this rule, these premises imply this intermediate conclusion. Since these premises imply this intermediate conclusion, by applying this other rule, we further imply this conclusion. We keep on doing this until we reach the conclusion of the argument, and then we can conclude that the argument is valid.
+\end{remark}
+
+We also note that it is legal to apply equivalence identities in rules of inference style proofs. Intuitively, we are saying that some premise or intermediate conclusion is equivalent to this other form, and using this form it might be easier for us to apply other rules of inference.
+
+\begin{example}
+    Provide another proof for Example \ref{ex:2}, but use an equivalence identity.
+\end{example}
+
+\begin{solution}
+    \begin{proof} The following table proves the validity of the argument.
+        \begin{center}
+        \begin{tabular}{lll}
+            Number & Proposition & Justification \\
+            \hline
+            1. & $p$ & Premise \\
+            2. & $p \implies q$ & Premise \\
+            3. & $q \implies r$ & Premise \\
+            4. & $p \implies r$ & Hypothetical Syllogism (2, 3) \\
+            5. & $\lnot p \lor r$ & Implication Simplification (4) \\
+            6. & $r$ & Disjunctive Syllogism (1, 5)
+        \end{tabular}
+    \end{center} 
+    \end{proof}
+\end{solution}
+
+\begin{remark}
+    Note that in this case, the application of equivalence identities did not necessarily make the proof easier. However, in other examples, it might be a useful tool.
+\end{remark}
+
+\section{Predicate Calculus}
+
+To formally present the next set of definitions for our logic toolkit, we first need to introduce a mathematical structure, called a set. For now, we are only concerned with the definition of a set, but in the future, we will dive deeper into what we call Set Theory.
+
+\begin{definition}[Set]
+    A \textit{set} is a collection of unordered elements.
+\end{definition}
+
+\begin{definition}[Element Of]
+    Let $x$ be some object and let $S$ be a set. The following symbol $\in$ is the binary \textit{element of} operator, and we write $x \in S$ if $x$ \textit{is an element of} $S$. We also say $x$ is in $S$, or $x$ is a member of $S$. Conversely, we write $x \notin S$ if $x$ is not an element of $S$.
+\end{definition}
+
+\begin{example} \label{ex:3}
+    Let $S$ be a set consisting of the elements $a$, $b$, $c$, and $d$. We use curly braces $(\{ \})$ to denote the elements of a set: \begin{align*}
+        S = \{a, b, c, d\}.
+    \end{align*} Note that $a \in S$. However, $e \notin S$.
+\end{example}
+
+As we have seen already, propositions have a fixed truth value once they are defined. However, this can be quite limiting. There are often statements in math that are meaningful but don't necessarily have a truth value until further analysis.
+
+\begin{example} \label{ex:3}
+    Consider the following statement: $x > 5$. Is this a proposition?
+\end{example}
+
+\begin{solution}
+    No. This is not a proposition since it does not have a fixed truth value.
+\end{solution}
+
+This motivates the following definition.
+
+\begin{definition}[Predicate]
+    Let $S$ be a set. We say that $P$ is a \textit{predicate} with \textit{domain} $S$ if it is a declarative statement with a \textit{variable} $x \in S$, and becomes a proposition once the variable is assigned a value. In other words, for every $x \in S$, $P(x)$ is a proposition with a truth value. We may also refer to $P$ as a \textit{propositional function}. When defining a predicate, we use the assignment operator similar to how we define propositions: \begin{align*}
+        P(x) := \text{``statement involving $x$.''}
+    \end{align*}
+\end{definition}
+
+\begin{example}
+    Consider the statement from Example \ref{ex:3}. Is it a predicate? If so, what is a suitable domain for it?
+\end{example}
+
+\begin{solution}
+    Yes, the statement $x > 5$ is a predicate. We can define $P(x) :=$ ``$x > 5$.'' There are many reasonable domains for this predicate, but we will provide one such domain: consider the set $S = \{3, 4, 5, 6, 7\}$. Then, $P(3), P(4), P(5), P(6), P(7)$ are all propositions with truth values $F, F, F, T, T$ respectively.
+\end{solution}
+
+\begin{remark}
+    A predicate may also be defined on more than one variable. For example, consider the following statement $x + y < 10$. We might define the predicate $P(x, y) :=$ ``$x + y < 10$.'' Note that when we only fix one variable, the resulting statement is still a predicate! Consider the example $P(2, y)$. It is defined as $P(2, y) := $ ``$2 + y < 10$.'' Only when we fix both variables does the statement become of proposition. For example, $P(2, 5) := \text{``$2 + 5 < 10$''}$ has the truth value $T$, while $P(8, 4) := \text{``$8+ 4 < 10$''}$ has the truth value $F$.
+\end{remark}
+
+\section{Quantifiers}
+Sometimes, we want to reason about the truth values of $P(x)$ for every element in the domain that it is defined on. This motivates the following definitions of quantifiers.
+
+\begin{definition}[Universal Quantifier]
+    Let $P$ be a predicate defined on domain $S = \{x_1, x_2, \dots, x_n\}$. The following proposition, \begin{align*}
+        (\forall x \in S \mid P(x)) := P(x_1) \land P(x_2) \land \dots \land P(x_n),
+    \end{align*} is called the \textit{universal quantifier} on $P$. We read this as ``for all $x \in S, P(x)$.''
+\end{definition}
+
+\begin{definition}[Existential Quantifier]
+    Let $P$ be a predicate defined on domain $S = \{x_1, x_2, \dots, x_n\}$. The following proposition, \begin{align*}
+        (\exists x \in S \mid P(x)) := P(x_1) \lor P(x_2) \lor \dots \lor P(x_n),
+    \end{align*} is called the \textit{existential quantifier} on $P$. We read this as ``there exists $x \in S$ such that $P(x)$.''
+\end{definition}
+
+\begin{remark}
+    We clearly see that for the universal quantifier to be true, $P$ must be true for every element of $S$. For the existential quantifier to be true, at least one of the elements of $S$ must be true for $P$.
+\end{remark}
+
+\begin{remark}
+    Later in the course, the domain $S$ need not be finite (as in - there is a finite number of objects in $S$). In the future, we will discuss infinite sets, in which these quantifiers still have meaning, but the definitions presented here are not fully rigorous.
+\end{remark}
+
+\begin{example}
+    Let $S = \{2, 4, 6\}$, and consider the statement $P(x) :=$ ``$x + 3 < 8$.'' Write in English the following propositions and determine their truth values. \begin{enumerate}
+        \item $(\forall x \in S \mid P(x))$
+        \item $(\exists x \in S \mid P(x))$
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    The following is the solution to the above example.
+    \begin{enumerate}
+        \item For all $x \in S$, $x + 3 < 8$. This is false, since $6 + 3 > 8$.
+        \item There exists $x \in S$ such that $x + 3 < 8$. This is true, since $2 + 3 < 8$.
+    \end{enumerate}
+\end{solution}
+
+\begin{example}
+    Define predicates and quantifiers for the following statements, where $S$ is the implied domain (of people). \begin{enumerate}
+        \item Everyone takes CS 311.
+        \item Not everyone takes CS 314.
+        \item There exists someone who takes CS 314.
+        \item For all $s \in S$, if $s$ takes CS 311, then $s$ takes 314.
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    Define $P(x) :=$ ``$x$ takes CS 311,'' and $Q(x) :=$ ``$x$ takes CS 314.'' Then, the above statements can be defined as such: \begin{enumerate}
+        \item $(\forall x \in S \mid P(x))$.
+        \item $\lnot (\forall x \in S \mid Q(x))$.
+        \item $(\exists x \in S \mid Q(x))$.
+        \item $(\forall x \in S \mid P(x) \implies Q(x))$.
+    \end{enumerate}
+\end{solution}
+
+As you see in the previous example, one of the statements contains a negation. The following theorem allows us to convert between existential and universal quantifiers when there is a negation.
+
+\begin{theorem}[Negating Quantifiers]
+    Let $P$ be a predicate defined on domain $S$. Then, we have the following two equivalences: \begin{align*}
+        & \lnot (\forall x \in S \mid P(x)) \equiv (\exists x \in S \mid \lnot P(x)), \\
+        & \lnot (\exists x \in S \mid P(x)) \equiv (\forall x \in S \mid \lnot P(x)).
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    Apply De Morgan's!
+\end{proof}
+
+It is also possible to ``nest'' quantifiers when trying to interpret quantified statements. This most often occurs when dealing with multivariable predicates and/or multiple predicates.
+
+\begin{example} \label{ex:4}
+    Define predicates and quantifiers for the following statements, where $S$ is the implied domain (of people). \begin{enumerate}
+        \item Everyone loves Fred.
+        \item Everyone loves someone.
+        \item Someone loves everyone.
+        \item Exactly one person loves Fred.
+        \item Not everyone loves everyone. (Write this in terms of existential quantifiers.)
+        \item Exactly one person loves everyone.
+    \end{enumerate}
+\end{example}
+
+\begin{solution}
+    Let $P(x, y)$ := ``$x$ loves $y$.'' Then, then we can define the above statements using the following quantifiers: \begin{enumerate}
+        \item $(\forall x \in S \mid P(x, \text{Fred}))$.
+        \item $(\forall x \in S \mid (\exists y \in S \mid P(x, y)))$.
+        \item $(\exists x \in S \mid (\forall y \in S \mid P(x, y)))$.
+        \item $(\exists x \in S \mid P(x, \text{Fred}) \land (\forall y \in S \mid P(y, \text{Fred}) \implies x = y))$.
+        \item $(\exists x \in S \mid (\exists y \in S \mid \lnot P(x, y)))$.
+        \item $(\exists x \in S \mid (\forall y \in S \mid P(x, y)) \land (\forall z \in S \mid (\forall w \in S \mid P(z, w)) \implies z = x))$.
+    \end{enumerate}
+\end{solution}
+
+\begin{remark}
+    Note that $S$ isn't actually the domain of $P$. We will dive deeper into this in our Set Theory discussion, where we introduce the Cartesian product.
+\end{remark}
+
+\begin{remark}
+    Note that the order of quantifiers is important since it defines the ``scope'' of each variable. For example, you will see in examples 2 and 3 that the order of the quantifiers is switched, but the meaning of these quantifiers is indeed different.
+\end{remark}
+
+\begin{remark}
+    Some of these quantifiers seem quite hairy, notably the exactly one quantifiers. The idea is that you need to first show existence, and then show uniqueness. For uniqueness, the claim is if someone in the domain satisfied the existential quantifier, then that person must be the person we originally found.
+\end{remark}
+
+\begin{remark}
+    We often use shorthand when communicating quantifiers because this notation can become very tedious very fast. For example, (especially if the domain is implied) for \ref{ex:4} problems 1 and 2, we may instead write $\forall x P(x, \text{Fred})$ and $\forall x \exists y P(x, y)$. If the domain is not implied, we often drop the parentheses replace the vertical bar with commas, and if possible, group quantifiers together (for 1, 2, 5 of \ref{ex:4}): $\forall x \in S, P(x, \text{Fred})$ and $\forall x, \exists y \in S, P(x, y)$, and $\exists x, y \in S, \lnot P(x, y)$.
+\end{remark}
+
+Since uniqueness can take a while to write out using just universal and existential quantifier notation, we have the following notation for uniqueness.
+
+\begin{definition}[Uniqueness Quantifier]
+    Let $P$ be a predicate defined on domain $S$. The following proposition, \begin{align*}
+        \exists! x \in S, P(x) := \exists x \in S, P(x) \land \forall y \in S, P(y) \implies x = y.
+    \end{align*} is called the \textit{uniqueness quantifier} on $P$. We read this as ``there exists a unique element $x \in S$ such that $P(x)$.''
+\end{definition}
+
+
+
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We will provide rules of inference on quantifiers, thus allowing us to reason about arguments on quantifiers.
+  \item We will start discussing proof techniques, which are analogous to rules of inference proofs but in English paragraph form.
+  \item We will begin discussing basic number theory and use to construct examples of mathematical statements that we can prove.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,486 @@
+%================================================================
+%  MATH EXAM TEMPLATE
+%  Styled to match lecture note formatting conventions
+%================================================================
+
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\geometry{top=1in, bottom=1in, left=1.25in, right=1.25in}
+
+%----------------------------------------------------------------
+%  EXAM METADATA  ← edit here
+%----------------------------------------------------------------
+\newcommand{\examcourse}{Discrete Mathematics}
+\newcommand{\examtitle}{Midterm 1}
+\newcommand{\examterm}{Fall 2025}
+\newcommand{\examtime}{120 minutes}
+\newcommand{\examtotal}{100}
+\newcommand{\instructor}{Brian Jiang}
+
+%----------------------------------------------------------------
+%  HEADER / FOOTER  (matches lecture note style)
+%----------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\examtitle}
+\fancyhead[R]{\examcourse}
+\fancyfoot[C]{\thepage}
+
+%----------------------------------------------------------------
+%  THEOREM-STYLE ENVIRONMENTS  (mirrors lecture note style)
+%----------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{subproblem}{Part}[problem]
+
+% Reset subproblem counter per problem
+\newenvironment{parts}{%
+  \setcounter{subproblem}{0}%
+  \begin{subproblem}%
+}{\end{subproblem}}
+
+%  Inline point label
+\newcommand{\pts}[1]{\textup{[#1 points]}}
+\newcommand{\pt}[1]{\textup{[#1 point]}}
+
+%  Answer blank
+\newcommand{\answerline}[1][2.5in]{\underline{\hspace{#1}}}
+
+%  Coordinate grid
+\newcommand{\coordinategrid}[2][2.8in]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=#1, height=#1,
+      axis lines=center,
+      grid=both,
+      grid style={line width=0.25pt, draw=gray!30},
+      xmin=-#2, xmax=#2, ymin=-#2, ymax=#2,
+      xtick distance=1, ytick distance=1,
+      minor tick num=1,
+      xlabel={$x$}, ylabel={$y$},
+      tick label style={font=\scriptsize},
+    ]
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+}
+
+%================================================================
+\begin{document}
+%================================================================
+
+%----------------------------------------------------------------
+%  TITLE BLOCK  (mirrors lecture note header)
+%----------------------------------------------------------------
+\begin{center}
+  {\large\bfseries \examtitle: \examcourse} \\[4pt]
+  {\normalsize Author: \instructor}
+\end{center}
+
+\medskip
+\noindent\rule{\linewidth}{0.4pt}
+\medskip
+
+%----------------------------------------------------------------
+%  STUDENT INFO
+%----------------------------------------------------------------
+\noindent
+Name: \underline{\hspace{2.5in}} \hfill
+Student ID: \underline{\hspace{1in}}
+
+\medskip
+\noindent
+Section: \underline{\hspace{1.5in}} \hfill
+Date: \underline{\hspace{1.5in}} \hfill
+
+\medskip
+\noindent\rule{\linewidth}{0.4pt}
+
+%----------------------------------------------------------------
+%  INSTRUCTIONS
+%----------------------------------------------------------------
+\vspace{6pt}
+\noindent \textit{The exam consists of 10 questions: 1 multiple-choice and short-answer which is required, and 9 free-response questions, and covers the topics in Lectures 1-9. The multiple-choice and short-answer question is worth 10 total points, and each free-response question is worth 15 points. You may feel compelled to complete the entire exam, but more likely than not, you will not have enough time to finish. However, the only problems that will contribute toward your score are the multiple-choice and short-answer problem, and your highest scoring 6 free-response problems, for a potential score of 100. We will grade all attempted problems and determine the highest 6 scoring free-response for you.} \\
+
+\noindent \textit{A quick note about exam strategy: warm up by solving the first problem first. Then, scan the rest of the problems quickly and try to calibrate difficulty - find problems you feel confident in. Do these first, while your subconscious works on figuring out the solutions to the rest.} \\
+
+\noindent\textit{Work is not required for the multiple-choice and short-answer problem. You may do any scratch work on separate scratch paper and/or the back of the exam pages. For free-response problems, we expect the final answer to be a polished and detailed proof for the problem. You have \examtime.}
+\vspace{6pt}
+
+%----------------------------------------------------------------
+%  TABLE OF CONTENTS  (mirrors lecture note style)
+%----------------------------------------------------------------
+\begin{center}
+\begin{tabular}{|c|c|c|}
+  \hline
+  Problem & Points & Score \\
+  \hline
+  1$^*$ & 10 & \hspace{1in} \\
+  \hline
+  2 & 15 & \hspace{1in} \\
+  \hline
+  3 & 15 & \hspace{1in} \\
+  \hline
+  4 & 15 & \hspace{1in} \\
+  \hline
+  5 & 15 & \hspace{1in} \\
+  \hline
+  6 & 15 & \hspace{1in} \\
+  \hline
+  7 & 15 & \hspace{1in} \\
+  \hline
+  8 & 15 & \hspace{1in} \\
+  \hline
+  9 & 15 & \hspace{1in} \\
+  \hline
+  Total & \examtotal & \hspace{1in} \\
+  \hline
+\end{tabular}
+\end{center}
+
+$^*$\textit{This problem is required.}
+
+\newpage
+
+%================================================================
+%  SECTION 1 — MULTIPLE CHOICE
+%================================================================
+
+%--- Problem 1 ---
+\begin{problem}
+\pts{10} \textit{Answer the following problems.}
+
+\begin{subproblem} \pts{4}
+    Fill out the following truth table for the proposition \begin{align*}
+        ((p \implies q) \land \lnot q) \implies \lnot p.
+    \end{align*} \begin{center}
+        \begin{tabular}{c|c|c|c|c|c|c|c}
+            $p$ & $q$ & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} \\
+            \hline
+            $T$ & $T$ & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} \\
+            $T$ & $F$ & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} \\
+            $F$ & $T$ & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} \\
+            $F$ & $F$ & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm} & \hspace{1.5cm}
+        \end{tabular}
+    \end{center} From the truth table we can deduce that the above proposition is a (circle one):
+    \begin{center} tautology \hspace{1cm} contingency \hspace{1cm} contradiction \end{center}
+\end{subproblem}
+
+\begin{subproblem} \pts{1.5}
+    (True/False) Let $p_1, p_2, \cdots, p_n$ be propositions. If $p_1 \implies p_2, \text{ } p_2 \implies p_3, \text{ }  \dots, \text{ } p_n \implies p_1$, then for all $1 \leq i, j \leq n$, $p_i \iff p_j$. \\
+
+    \vspace{1cm}
+    \noindent Answer: \underline{\hspace{1in}}.
+\end{subproblem}
+
+\begin{subproblem} \pts{1.5}
+    Using the Division Algorithm, determine the unique $q, r \in \mathbb{Z}$ where $0 \leq r \leq 10$, such that \begin{align*}
+        135 = 11q + r.
+    \end{align*} \vspace{0.6cm} 
+    
+    \noindent Answer: $q= $ \underline{\hspace{0.5in}}, $r = $ \underline{\hspace{0.5in}}.
+\end{subproblem}
+
+\begin{subproblem} \pts{1.5} Determine the rule of inference that allows the following argument to be valid: \textit{If $A$ is a droid, then $A$ can't process emotion.  Anakin can process emotions. Therefore, Anakin is not a droid.}
+
+\vspace{1.0cm}
+
+\noindent Answer: \underline{\hspace{4.5in}}.
+\end{subproblem}
+\begin{subproblem} \pts{1.5} Let $P(x, y) :=$ ``$x$ loves $y$.'' WITHOUT using the uniqueness quantifier, using formal notation, write the quantifier that expresses the following statement: ``Fred loves exactly one person.''
+
+\vspace{1cm}
+
+\noindent Answer: \underline{\hspace{5.5in}}.
+    
+\end{subproblem}
+\end{problem}
+
+\newpage
+
+%--- Problem 2 ---
+\begin{problem} \pts{15} Let $f: A \rightarrow B$ and $g: B \rightarrow C$ be functions.
+
+\begin{subproblem}\pts{5}
+    Prove that if $f$ and $g$ are bijections, then $g \circ f$ is a bijection.
+\end{subproblem}
+
+\vspace{5cm}
+
+\begin{subproblem} \pts{2}
+    What does this entail about the cardinalities of $A$, $B$ and $C$? Conversely, is your answer here a sufficient condition for $f$, $g$, and $g \circ f$ to be bijections?
+
+    \vspace{1.5cm}
+\end{subproblem}
+
+\begin{subproblem} \pts{8}
+    Let $X, Y \subseteq A$. Prove that $f(X) \cup f(Y) = f(X \cup Y)$.
+\end{subproblem}
+    
+\end{problem}
+
+\newpage
+
+%--- Problem 3 ---
+\begin{problem} \pts{15} The factorial of a natural number $n$, denoted $n!$, is defined to be \begin{align*}
+    n! := \prod_{i=1}^n = 1 \cdot 2 \cdot \ldots \cdot n.
+\end{align*}
+
+\begin{subproblem} \pts{3}
+    Give a recursive definition for $n!$.
+    \vspace{1.5cm}
+\end{subproblem}
+
+\begin{subproblem} \pts{12}
+    Prove that for all $n \in \mathbb{N}$, \begin{align*}
+        n! \leq n^n.
+    \end{align*}
+\end{subproblem}
+\end{problem}
+
+\newpage
+
+%--- Problem 4 ---
+\begin{problem} \pts{15} Answer the following problems.
+
+\begin{subproblem} \pts{6}
+    Let $n \in \mathbb{N}_0$. Then, $9 \mid 10^n - 1$.
+\end{subproblem}
+
+\vspace{3in} 
+
+\begin{subproblem} \pts{9}
+    Let $n = d_k d_{k-1} \dots d_1$ be the decimal representation of the natural number $n$. Prove that $9 \mid \sum_{i=1}^k d_k$ if and only if $9 \mid n$. \\
+
+    \noindent \textit{Note: Here, the multiplicative notation for $n$ is not multiplication. Rather, the $d_i$s are digits. You should use the fact that $n = \sum_{i=0}^{k-1} 10^i d_{i+1}$ in your proof.}
+\end{subproblem}
+\end{problem}
+
+\newpage
+
+\begin{center} \textit{This page is to provide additional space for the previous problem.} \end{center}
+\newpage
+
+%--- Problem 5 ---
+\begin{problem} \pts{15} Let $\{F_n\}_{n=0}^\infty$ be the Fibonacci sequence, defined as follows: \begin{align*}
+    & F_0 = 0, \text{ } F_1 = 1, \\
+    & F_n = F_{n - 1} + F_{n-2}, \text{ } n \geq 2.
+\end{align*}
+
+\begin{subproblem} \pts{5}
+    Find a $2 \times 2$ matrix $A$ such that for all $n \geq 1$, \begin{align*}
+        A \left( \begin{array}{c} F_n \\ F_{n-1} \end{array} \right) = \left( \begin{array}{c} F_{n+1} \\ F_{n} \end{array} \right).
+    \end{align*} \textit{Hint: Set up the corresponding system of linear equations, and pattern match with the recursive definition of the sequence to figure out the coefficients.}
+\end{subproblem}
+
+\vspace{2in}
+\begin{subproblem} \pts{10}
+    Using the matrix $A$ from Part 5.1, prove that for all $n \in \mathbb{N}$, \begin{align*}
+        A^n \left( \begin{array}{c} F_1 \\ F_0\end{array} \right) = \left( \begin{array}{c} F_{n+1} \\ F_n\end{array} \right).
+    \end{align*}
+\end{subproblem}
+\end{problem}
+
+\newpage
+\begin{center}
+    \textit{This page is to provide additional space for the previous problem}.
+\end{center}
+\newpage
+
+%--- Problem 6 ---
+\begin{problem} \pts{15}
+    Consider the following recurrence: \begin{align*}
+        & a_0 = 6, \text{ } a_1 = 10, \\
+        & a_{n} = 3a_{n-1} + 10a_{n-2}.
+    \end{align*} \begin{subproblem} \pts{6}
+        Determine the closed-form of the recurrence.
+    \end{subproblem}
+
+    \vspace{2.5in}
+
+    \begin{subproblem} \pts{9}
+        Independent of your result from Part 6.1 (this means don't use it!), prove that $a_n > 5^n$ for all $n \in \mathbb{N}_0$.
+    \end{subproblem}
+\end{problem}
+
+\newpage
+\begin{center}
+    \textit{This page is to provide additional space for the previous problem}.
+\end{center}
+\newpage
+
+%--- Problem 7 ---
+\begin{problem} \pts{15}
+Consider the set of strings $\Sigma^*$ on the alphabet $\Sigma$, defined recursively as follows: \begin{enumerate}
+    \item Basis: $\epsilon \in \Sigma^*$, where $\epsilon$ is the empty string.
+    \item Recursive Step: If $\alpha \in \Sigma$ and $s \in \Sigma^*$, then $\alpha s, s\alpha \in \Sigma^*$. Here, multiplicative notation represents string concatenation.
+\end{enumerate}
+
+\noindent Also consider the string reversal function Rev$: \Sigma^* \rightarrow \Sigma^*$, defined recursively as follows: \begin{enumerate}
+    \item Basis: Rev$(\epsilon) = \epsilon$.
+    \item Recursive Step: Rev$(\alpha s) = \text{Rev}(s)\alpha$, and Rev$(s\alpha)$ = $\alpha$Rev($s$).
+\end{enumerate} \begin{subproblem} \pts{12}
+    Prove that Rev is an \textit{involution}. That is, Rev(Rev$(s)) = s$ for all $s \in \Sigma^*$.
+\end{subproblem}
+
+\vspace{4.5in}
+
+\begin{subproblem} \pts{3}
+    It is known that Rev is a bijection, so Rev$^{-1}$ exists. What does the previous part tell us about Rev($s$) and Rev$^{-1}(s)$?
+\end{subproblem}
+\end{problem}
+
+\newpage
+\begin{center}
+    \textit{This page is to provide additional space for the previous problem}.
+\end{center}
+\newpage
+
+\begin{problem} \pts{15}
+    Let $\equiv$ be the congruence relation modulo 8. Define $\equiv_2$ to be the relation such that $x \equiv_2 y$ if and only if $2x \equiv 2y$ (mod 8).
+
+    \begin{subproblem} \pts{7}
+        Prove that $\equiv_2$ is an equivalence relation.
+    \end{subproblem}
+
+    \vspace{3.5in}
+    
+    \begin{subproblem} \pts{8}
+        Determine the equivalence classes with respect to $\equiv_2$, and prove the correctness of your claim.
+    \end{subproblem}
+\end{problem}
+
+\newpage
+
+\begin{problem} \pts{15}
+    Let $S$ be the set of perfect squares.
+    \begin{subproblem} \pts{12}
+        Prove that $S$ is countable, by providing a suitable function.
+    \end{subproblem}
+
+    \vspace{6in}
+
+    \begin{subproblem} \pts{3}
+        What is the inverse function of your function from the previous part?
+    \end{subproblem}
+\end{problem}
+
+\newpage
+
+\begin{problem} \pts{15}
+    Your friend in Discrete Math is trying to solve a number riddle. This riddle is as follows: \\
+
+    \noindent
+    You have the numbers 1, 2, 3, 4, 5, and 6. You must use each number exactly once to fill in the blanks of the following equation such that the equation is true: \\
+
+    \noindent
+    $$\framebox(20,20){} \text{ } \raisebox{7.5pt}{$+$} \text{ } \framebox(20,20){} \text{ } \raisebox{7.5pt}{$+$} \text{ } \framebox(20,20){} \text{ } \raisebox{7.5pt}{$=$} \text{ } \framebox(20,20){} \text{ } \raisebox{7.5pt}{$+$} \text{ } \framebox(20,20){} \text{ } \raisebox{7.5pt}{$+$} \text{ } \framebox(20,20){}$$
+
+    \noindent
+    After attempting this riddle a few times, your friend gets frustrated and decides to write a program to automate the process. But before he can do it, you stop him and claim that \textbf{there is no solution} to the puzzle. Impressed, but skeptical, your friend asks you to prove your claim. So, prove that the number riddle  is in fact impossible to solve. \\
+
+    \noindent
+    \textit{Hints: What is the sum of the numbers you're given? Then, introduce a variable $x$ such that the LHS and RHS equals $x$. Reason about $x$.}
+\end{problem}
+
+
+%================================================================
+%  FORMULA SHEET
+%================================================================
+\newpage
+\noindent \underline{\textbf{Reference Sheets}} \\
+
+\noindent \textbf{Equivalence Identities.} Let $p, q, r$ be propositions. We have the following equivalence identities. \begin{enumerate}
+        \item \textit{Identity Laws}: $p \land T \equiv p$, and $p \lor F \equiv p$.
+        \item \textit{Domination Laws}: $p \lor T \equiv T$, and $p \land F \equiv F$.
+        \item \textit{Idempotent Laws}: $p \land p \equiv p \lor p \equiv p$.
+        \item \textit{Double Negation Laws}: $\lnot (\lnot p) \equiv p$.
+        \item \textit{Commutativity of Conjunction and Disjunction}: $p \lor q \equiv q \lor p$, and $p \land q \equiv q \land p$.
+        \item \textit{Associativity of Conjunction and Disjunction}: $p \lor (q \lor r) \equiv (p \lor q) \lor r$, and $p \land (q \land r) \equiv (p \land q) \land r$.
+        \item \textit{Distributive Laws}: $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$, and $p \lor(q \land r) \equiv (p \lor q) \land (p \lor r)$.
+        \item \textit{De Morgan's Laws}: $\lnot (p \land q) \equiv \lnot p \lor \lnot q$, and $\lnot(p \lor q) \equiv \lnot p \land \lnot q$.
+        \item \textit{Implication Simplification}: $p \implies q \equiv \lnot p \lor q$.
+        \item \textit{Contrapositive}: $p \implies q \equiv \lnot q \implies \lnot p$.
+        \item \textit{Biconditional}: $(p \implies q) \land (q \implies p) \equiv (p \iff q)$.
+    \end{enumerate}
+
+\newpage 
+\noindent \textbf{Rules of Inference.}
+\begin{enumerate}
+        \item \textit{Modus Ponens}: \begin{center}
+            \begin{tabular}{l}
+                $p$ \\
+                $p \implies q$ \\
+                \hline
+                $\therefore q$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Modus Tollens}:\begin{center}
+            \begin{tabular}{l}
+                $\lnot q$ \\
+                $p \implies q$ \\
+                \hline
+                $\therefore \lnot p$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Hypothetical Syllogism}: \begin{center}
+            \begin{tabular}{l}
+                $p \implies q$ \\
+                $q \implies r$ \\
+                \hline
+                $\therefore p \implies r$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Disjunctive Syllogism}: \begin{center} \begin{tabular}{l}
+                $p \lor q$ \\
+                $\lnot q$ \\
+                \hline
+                $\therefore p$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Conjunction}: \begin{center} \begin{tabular}{l}
+                $p$ \\
+                $q$ \\
+                \hline
+                $\therefore p \land q$.
+            \end{tabular}
+            \end{center}
+        \item \textit{Simplification}: \begin{center}
+            \begin{tabular}{l}
+                $p \land q$ \\
+                \hline
+                $\therefore p$.
+            \end{tabular}
+        \end{center}
+        \item \textit{Addition}: \begin{center}
+            \begin{tabular}{l}
+                $p$ \\
+                \hline
+                $\therefore p \lor q$
+            \end{tabular}
+        \end{center}
+        \item \textit{Resolution}: \begin{center}
+            \begin{tabular}{l}
+                 $p \lor q$ \\
+                $\lnot p \lor r$ \\
+                \hline
+                $\therefore q \lor r$.
+            \end{tabular}
+            \end{center}
+    \end{enumerate}
+
+\end{document}

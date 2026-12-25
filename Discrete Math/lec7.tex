@@ -1,0 +1,537 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 7: Recursion and Induction}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Recursion}
+In this section we explore the notion of a recursively-defined structure.
+
+\begin{definition}[Recursively Defined Structures and Sets]
+    A \textit{recursively-defined structure} is a structure defined on two statements: a \textit{basis}, and a \textit{recursive step}.
+
+    We use sets to define a \textit{family} of these structures. We call such a set $A$ a \textit{recursively-defined set}, and frame the basis and recursive step as such:
+
+    \textit{Basis}: $x \in A$. (i.e. $x$ is such a structure). Here, $x$ is called the \textit{basis element}.
+    
+    \textit{Recursive Step}: If $x \in A$, then $x' \in A$. (i.e. if $x$ is a structure, then $x'$ is a structure).
+
+    Often, $x'$ is $x$ augmented in some fashion.
+\end{definition}
+
+\begin{example}
+    Give a recursive definition for the set of natural numbers divisible by 5.
+\end{example}
+
+\begin{solution}
+    Let $S := \{x \in \mathbb{N} \mid (5 \mid x)\}$. One such recursive definition is as follows:
+
+    Basis: $5 \in S$.
+
+    Recursive Step: If $x \in S$, then $x + 5 \in S$.
+\end{solution}
+
+\begin{example}
+    Give a recursive definition for $\mathcal{P}(X)$ (recall that this is the power set of $X$), where $X$ is a set.
+\end{example}
+
+\begin{solution}
+    One such recursive definition is as follows:
+
+    Basis: $\emptyset \in \mathcal{P}(X)$.
+
+    Recursive Step: If $S \in \mathcal{P}(X)$, then $\forall x \in X$, $S \cup \{x\} \in \mathcal{P}(X)$.
+\end{solution}
+
+\begin{example}
+    Give a recursive definition for $\mathbb{N}$.
+\end{example}
+
+\begin{solution}
+    The following is a recursive definition:
+
+    Basis: $1 \in \mathbb{N}$.
+
+    Recursive Step: If $n \in \mathbb{N}$, then $n + 1 \in \mathbb{N}$.
+\end{solution}
+
+\begin{remark}
+    In analysis, we refer to $n + 1$ as the \textit{successor} of $n$, sometimes denoted as $S(n)$. This is important when it comes to rigorously defining the set of natural numbers, rather than the list definition we give in an earlier lecture.
+\end{remark}
+
+We now define a special recursively-defined structure: rooted trees.
+
+\begin{definition}[Rooted Tree]
+    A \textit{rooted tree} is an ordered pair $T = (V, E)$, where $V$ is a set of \textit{vertices} or \textit{nodes}, and $E$ is a set of \textit{edges}. There exists a special vertex $v^* \in V$ that we designate to be the root.
+
+    Edges are of the form $\{u, v\}$, where $u, v \in V$, and this means there is an edge between vertices $u$ and $v$. $u$ and $v$ are said to be \textit{adjacent}.
+
+    The following is the recursive definition for rooted trees.
+
+    Basis: The tree containing a single vertex and no edges is a rooted tree. That is, $T = (V, E)$, where $V$ is a singleton and $E = \emptyset$. The single element $v \in V$ is designated to be the root.
+
+    Recursive Step. If $T_1 = (V_1, E_1), T_2 = (V_2, E_2), \dots, T_n = (V_n, E_n)$ are rooted trees, with designated roots $v_1, v_2, \dots, v_n$ respectively, then $T = (V, E)$, where $V = \{v\} \cup \bigcup_{i=1}^nV_i$ and $E = \{\{v, v_i\} \mid i \in \{1, 2, \dots, n\}\} \cup \bigcup_{i=1}^n E_i$, is a rooted tree, with $v$ as the designated root.
+\end{definition}
+
+\begin{remark}
+    The definition for the recursive step looks hairy, but all it is doing is taking the already existing rooted trees, adding a vertex $v$, and adding edges from $v$ to each of the roots, finally designating $v$ as the root of the resulting rooted tree.
+\end{remark}
+
+\begin{remark}
+    We will go over the notation of $\bigcup_{i=1}^n$ in the Induction section of the lecture.
+\end{remark}
+
+We also provide full definitions for special rooted trees.
+
+\begin{definition}[Extended Binary Tree]
+    The following is the recursive definition for an \textit{extended binary tree}.
+
+    Basis: $T = (\emptyset, \emptyset)$ is an extended binary tree.
+
+    Recursive Step: If $T_1 = (V_1, E_1)$ and $T_2 = (V_2, E_2)$ are extended binary trees, then there is an extended binary tree denoted $T_1 \cdot T_2 = (\{v\} \cup V_1 \cup V_2, E)$, where $E = E_1 \cup E_2 \cup \Delta$, where $\{v, v_i\} \in \Delta$ if and only if $T_i$ is not the basis tree, and $v_i$ is the designated root of $T_i$.
+\end{definition}
+
+\begin{remark}
+    The necessity of $\Delta$ is that if $T_1$ or $T_2$ is the basis tree, then the vertex set is empty, so there is no vertex for $v$ to connect to via an edge.
+\end{remark}
+
+\begin{definition}[Full Binary Tree]
+    The following is the recursive definition for a \textit{full binary tree}.
+
+    Basis: $T = (V, E)$, where $V = \{v\}$ is a singleton and $E = \emptyset$ is a full binary tree.
+
+    Recursive Step: If $T_1 = (V_1, E_1)$ and $T_2 = (V_2, E_2)$ are full binary trees with designated roots $v_1$ and $v_2$, then there is a full binary tree denoted $T_1 \cdot T_2 = (\{v\} \cup V_1 \cup V_2, \{\{v, v_1\}, \{v, v_2\}\} \cup E_1 \cup E_2)$, with $v$ as the designated root.
+\end{definition}
+
+We now introduce recursively-defined functions.
+\begin{definition}[Recursively-Defined Function]
+    Let $f: A \rightarrow B$ be a function where $A$ is a recursively-defined set. Then, $f$ is a \textit{recursively-defined function} which is defined on two statements: a \textit{basis}, and a \textit{recursive step}, usually defined as such:
+
+    Basis: $f(a) = b$, where $a \in A$ is the basis element of $A$.
+
+    Recursive Step: $f(a') = g(f(a))$, where $a' \in A$ is the result of taking a recursive step from $a$ in the corresponding recursive step for $A$, and $g: f(B) \rightarrow B$ is a function.
+
+    We often omit the writing of the words basis and recursive step in the definition, and simply write: \begin{align*}
+        & f(a) = b, \\
+        & f(a') = g(f(a)).
+    \end{align*}
+\end{definition}
+
+\begin{example} \label{ex:1}
+    Give a recursive definition for the function $f: \mathbb{N} \rightarrow \mathbb{N}$, where $f(n) := 4n  - 3$.
+\end{example}
+
+\begin{solution}
+    The following is the recursive definition.
+
+    Basis: $f(1) = 1$.
+
+    Recursive Step: $f(n) = f(n-1) + 4$, where $n > 1$.
+\end{solution}
+
+\begin{example}
+    Give a recursive definition for the function $f: \mathbb{N} \rightarrow \mathbb{N}$, where $f(n) := 2^n + n$.
+\end{example}
+
+\begin{solution}
+    The following is a recursive definition.
+
+    Basis: $f(1) = 3$.
+
+    Recursive Step: $f(n) = f(n - 1) + 2^{n-1} + 1$, where $n > 1$.
+\end{solution}
+
+\begin{example}
+    Give a recursive definition for the function $f: \mathcal{P}(X) \rightarrow \mathbb{N}_0$, where $X$ is a set, and $f(S) := |S|$.
+\end{example}
+
+\begin{solution}
+    The following is a recursive definition.
+
+    Basis: $f(\emptyset) = 0$.
+
+    Recursive Step: We give a piecewise definition.
+    \begin{align*}
+        & f(S \cup \{x\})=
+        \begin{cases}
+            f(S), & \text{ if } S \cap \{x\} = \{x\}, \\
+            f(S) + 1, & \text{ if } S \cap \{x\} = \emptyset.
+        \end{cases}
+    \end{align*}
+\end{solution}
+
+We wrap up this section by giving some recursively-defined functions on rooted trees.
+
+\begin{definition}[Height of a Full Binary Tree]
+    Let $\mathcal{T}$ be the set of all full binary trees, and let $h: \mathcal{T} \rightarrow \mathbb{N}_0$ be the \textit{height} function for a full binary tree. Then, a recursive definition for $h$ is as follows.
+
+    Basis: $h(T) = 0$, where $T \in \mathcal{T}$ is the basis tree.
+
+    Recursive Step: $h(T_1 \cdot T_2) = \max(h(T_1), h(T_2)) + 1$, where $T_1, T_2 \in \mathcal{T}$.
+\end{definition}
+
+\begin{definition}[Number of Vertices/Nodes of Full Binary Trees]
+     Let $\mathcal{T}$ be the set of all full binary trees, and let $n: \mathcal{T} \rightarrow \mathbb{N}$ be the \textit{number of vertices/nodes} function for a full binary tree. Then, a recursive definition for $n$ is as follows.
+
+     Basis: $n(T) = 1$, where $T \in \mathcal{T}$ is the basis tree.
+
+     Recursive Step: $n(T_1 \cdot T_2) = n(T_1) + n(T_2) + 1$., where $T_1, T_2 \in \mathcal{T}$.
+\end{definition}
+
+\section{Induction}
+Induction is a proof technique which is useful when proving universal theorems over the natural numbers. Induction itself is actually a theorem, which we will prove here. To do so, we recall the Well-Ordering Axiom of the Natural Numbers.
+
+\begin{definition}[Well-Ordering Axiom of the Natural Numbers]
+    Any nonempty subset $S \subseteq \mathbb{N}$ has a smallest element. That is, $\exists s \in S$ such that $\forall s' \in S$, $s \leq s'$.
+\end{definition}
+
+\begin{theorem}[Theorem of Mathematical Induction]
+    Let $\forall n \in \mathbb{N}, P(n)$ be a universal theorem over the natural numbers. This theorem is true if the following conditions hold: \begin{enumerate}
+        \item (Base Case): $P(1)$ holds true.
+        \item (Inductive Step): For all $k \in \mathbb{N}$, if $P(k)$ is true, then $P(k + 1)$ holds true.
+    \end{enumerate}
+    We sometimes call the Inductive Step the Inductive Case, and $P(k)$ is often called the \textit{inductive hypothesis}, or the \textit{inductive assumption}.
+\end{theorem}
+
+\begin{proof}
+    We prove this by contradiction. That is, assume that the above conditions hold true, but $\forall n \in \mathbb{N}, P(n)$ is false. This means there is a nonempty subset $S \subseteq \mathbb{N}$, where for all $s \in S$, $P(s)$ is false. By the Well-Ordering Axiom, $S$ has a smallest element, call it $s^* \in S$, which by definition of subset implies $s^* \in \mathbb{N}$. Then, we have two cases: $s^* = 1$, and $s^* > 1$.
+
+    1. Let $s^* = 1$. Then, $P(s^*) \equiv P(1)$ is false, which contradicts the base case condition.
+
+    2. Let $s^* > 1$. Then, $s^* - 1 \geq 1$, so $s^* - 1 \in \mathbb{N}$. Since $s^*$ is the smallest element of $S$, $s^* - 1$ cannot be in $S$, which means that $P(s^* - 1)$ is true. By the inductive step, $P(s^* - 1 + 1) \equiv P(s^*)$ must be true. But since $s^* \in S$, by definition of $S$, $P(s^*)$ is false, a contradiction.
+
+    In both cases, we have a contradiction, so the theorem of mathematical induction holds.
+\end{proof}
+
+\begin{remark}
+    We remark that the converse is not necessarily true. This means that not all universal theorems over $\mathbb{N}$ can be proven by induction.
+\end{remark}
+
+Before we dive into induction examples, we first provide some additional notation that will be useful when presenting theorems.
+
+\begin{definition}[Summation]
+    Let $a_1, a_2, \dots, a_n$ be real numbers. We denote the \textit{summation} of these numbers with the $\sum_{i=1}^n$ symbol, where $\sum_{i=1}^n a_i = a_1 + a_2 + \dots + a_n$. When the real numbers are not well-indexed (e.g. they come from a set $A$), we may instead write the notation $\sum_{a \in A} a$).
+\end{definition}
+
+\begin{definition}[Product]
+    Let $a_1, a_2, \dots, a_n$ be real numbers. We denote the \textit{product} of these numbers with the $\prod_{i=1}^n$ symbol, where $\prod_{i=1}^n a_i = a_1a_2\dots a_n$. When the real numbers are not well-indexed (e.g. they come from a set $A$), we may instead write the notation $\prod_{a \in A} a$).
+\end{definition}
+
+\begin{definition}[Union/Intersection of Many Sets]
+    Let $A_1, A_2, \dots, A_n$ be sets. We denote the \textit{union} of these sets with the $\bigcup_{i=1}^n$ symbol and the \textit{intersection} of these sets with the $\bigcap_{i=1}^n$ symbol, where $\bigcup_{i=1}^n A_i = A_1 \cup A_2 \cup \dots \cup A_n$, and $\bigcap_{i=1}^n A_i = A_1 \cap A_2 \cap \dots \cap A_n$. When the sets are not well-indexed, (e.g. they are elements of another set $\mathcal{A}$), we may instead write the notation $\bigcup_{A \in \mathcal{A}} A$ and  $\bigcap_{A \in \mathcal{A}} A$.
+\end{definition}
+
+\begin{definition}[Conjunction/Disjunction of Many Propositions]
+    Let $p_1, p_2, \dots, p_n$ be propositions. We denote the \textit{conjunction} of these propositions with the $\bigwedge_{i=1}^n$ symbol and the \textit{disjunction} of these propositions with $\bigvee_{i=1}^n$ symbol, where $\bigwedge_{i=1}^n p_i \equiv p_1 \wedge p_2 \wedge \dots \wedge p_n$, and $\bigvee_{i=1}^n p_i \equiv p_1 \vee p_2 \vee \dots \vee p_n$. When the propositions are not well-indexed, (e.g. they come from a set $P$), we may instead write the notation $\bigwedge_{p \in P} p$ and $\bigvee_{p \in P} p$.
+\end{definition}
+
+\begin{remark}
+    Using the above definition of conjunction and disjunction, we can redefine universal and existential quantifiers - this is a nice exercise to get familiar with some of this notation.
+\end{remark}
+
+\begin{remark}
+    Another thing to note is that the arguments in these symbols can also include extra conditions. For example, you could have something like $\sum_{a \in A, a \neq 2} a$.
+\end{remark}
+
+The following lemma is a canonical first example of induction at work.
+
+\begin{lemma}
+    Let $n$ be a natural number. Then \begin{align*}
+        \sum_{i=1}^n i = \frac{n(n+1)}{2}.
+    \end{align*}
+\end{lemma}
+
+\begin{proof}
+    We prove this by induction on $n$.
+
+    Base Case: $n = 1$. We need to show that $\sum_{i=1}^1 i = \frac{1(1+1)}{2}$. Indeed, $\sum_{i=1}^1 i = 1 = \frac{1(2)}{2} = \frac{1(1+1)}{2}.$
+
+    Inductive Step: Let $k \in \mathbb{N}$ be arbitrary and assume that $\sum_{i=1}^k i = \frac{k(k+1)}{2}$. We need to show that $\sum_{i=1}^{k+1} i = \frac{(k+1)(k+2)}{2}$. Starting from the LHS, we have: \begin{align*}
+        \sum_{i=1}^{k+1} i = \sum_{i=1}^k i + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{k(k+1) + 2(k+1)}{2} = \frac{(k+1)(k+2)}{2}.
+    \end{align*} Thus, by induction, the lemma holds.
+\end{proof}
+
+\begin{remark}
+    One thing that might feel weird is that in the inductive case, we are assuming $P(k)$ for arbitrary $k \in \mathbb{N}$, which feels like circular reasoning, since we want to end up concluding exactly this. But recall that in the inductive case, our goal is actually not to prove the universal theorem, but to prove the statement $P(k) \implies P(k+1)$. Hence why this is not circular.
+\end{remark}
+
+\begin{theorem}[Precursor to Cantor's Theorem]
+    Let $n$ be a natural number. Then, $n < 2^n$.
+\end{theorem}
+
+\begin{proof}
+    We prove this by induction over $n$.
+
+    Base case: $n=1$. We need to show $1 < 2^1$. Indeed, $1 < 2 = 2^1$.
+
+    Inductive case: Let $k \in \mathbb{N}$ be arbitrary, and assume that $k < 2^k$. We need to show that $k+1 < 2^{k+1}$. From the LHS, we have \begin{align*}
+        k + 1 < 2^k + 1 \leq 2^k + 2^k = 2^{k+1}.
+    \end{align*} The second inequality comes from the fact that $2^k$ is a natural number since natural numbers are closed under multiplication. Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{theorem}[Geometric Sum]
+    Let $r \neq 1$ be a real number and $n$ be a natural number. Then, \begin{align*}
+        \sum_{i=0}^{n} r^i = \frac{1 - r^{n + 1}}{1 - r}.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n = 0$. We need to show $\sum_{i=0}^0 r^i = \frac{1 - r^{0+1}}{1 - r}$. Indeed, $\sum_{i=0}^0 r^i = r^0 = 1 = \frac{1 - r}{1 - r} = \frac{1 - r^{0+1}}{1 - r}$.
+
+    Inductive step: Let $k \in \mathbb{N}_0$ be arbitrary, and assume that $\sum_{i=0}^kr^i = \frac{1 - r^{k+1}}{1 -r}$. We need to show that $\sum_{i=0}^{k+1} r^i = \frac{1 - r^{k+2}}{1 -r}$. Starting from the LHS, we have \begin{align*}
+        \sum_{i=0}^{k+1} r^i = \sum_{i=0}^k r^i + r^{k+1} = \frac{1 - r^{k+1}}{1 - r} + r^{k+1} &= \frac{1 - r^{k+1} + (1 - r)(r^{k+1})}{1 - r} \\
+        &= \frac{1 - r^{k+1} + r^{k+1} - r^{k+2}}{1 - r} \\
+        &= \frac{1 - r^{k+2}}{1 - r}.
+    \end{align*} Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{remark}
+    Note that the Well-Ordering Axiom also holds on $\mathbb{N}_0$, hence why induction is still legal.
+\end{remark}
+
+The following theorem is quite notation intensive, and for ease of reading this part is kind of a bonus. We will include this proof again in a future lecture on combinatorics, where you will be a bit more well-equipped to understand this. The purpose of this theorem here is that induction can be used to prove very powerful results.
+
+\begin{theorem}[Generalized Inclusion-Exclusion Principle]
+    Let $A_1, A_2, \dots, A_n$ be arbitrary sets, where $n \geq 2$. Then,  \begin{align*}
+        \left| \bigcup_{i=1}^n A_i \right| = \sum_{J \in \mathcal{P}(\{1, 2, \dots, n\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right|.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n = 2$. We need to show that \begin{align*}
+        |A_1 \cup A_2| = \sum_{J \in \mathcal{P}(\{1, 2\}), J \neq \emptyset} (-1)^{|J|+1} \left| \bigcap_{j \in J} A_j \right|.
+    \end{align*} We have three cases for $J$. $J = \{1\}$, $J = \{2\}$, and $J = \{1, 2\}$. which cardinalities 1, 1, 2 respectively. Thus, \begin{align*}
+        |A_1 \cup A_2| = (-1)^2 |A_1| + (-1)^2|A_2| + (-1)^3|A_1 \cap A_2| = |A_1| + |A_2| - |A_1 \cap A_2|,
+    \end{align*} which holds by the normal inclusion-exclusion principle from the previous lecture.
+
+    Inductive step: Let $k \geq 2$ be an arbitrary natural number, and assume that \begin{align*}
+        \left| \bigcup_{i=1}^k A_i \right| = \sum_{J \in \mathcal{P}(\{1, 2, \dots, k\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right|
+    \end{align*} holds true for arbitrary sets $A_1, A_2, \dots, A_k$. We need to show that \begin{align*}
+        \left| \bigcup_{i=1}^{k+1} A_i \right| = \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right|
+    \end{align*} holds true for arbitrary sets $A_1, A_2, \dots, A_{k+1}$. We start from the LHS. By the normal inclusion-exclusion principle, and distributivity of sets, we have \begin{align*}
+        \left| \bigcup_{i=1}^{k+1} A_i \right| = \left| \left( \bigcup_{i=1}^k A_i \right) \cup A_{k+1} \right| &= \left| \bigcup_{i=1}^k A_i \right| + |A_{k+1}| - \left| \left( \bigcup_{i=1}^{k} A_i \right) \cap A_{k+1}\right| \\
+        &= \left| \bigcup_{i=1}^k A_i \right| + |A_{k+1}| - \left| \bigcup_{i=1}^{k} (A_i \cap A_{k+1})\right|
+    \end{align*} Applying the inductive hypothesis to both the first and the third term (note that the assumption holds for arbitrary sets, so all that matters is that there are $k$ sets), we have \begin{align*}
+        &\left| \bigcup_{i=1}^k A_i \right| + |A_{k+1}| - \left| \bigcup_{i=1}^{k} (A_i \cap A_{k+1})\right| \\
+        =& \left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right| \right) + |A_{k+1}| - \\ &\left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} (A_j \cap A_{k+1}) \right|\right) \\
+        =& \left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset, k+1 \notin J} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right| \right) + |A_{k+1}| + \\ &\left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset, k+1 \notin J} (-1)^{|J|} \left| \bigcap_{j \in J \cup \{k+1\}} A_j \right|\right) \\
+        =& \left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset, k+1 \notin J} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right| \right) + |A_{k+1}| + \\ &\left( \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset, k+1 \in J} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right|\right) \\
+        =& \sum_{J \in \mathcal{P}(\{1, 2, \dots, k, k+1\}), J \neq \emptyset} (-1)^{|J| + 1} \left| \bigcap_{j \in J} A_j \right|.
+    \end{align*} Thus, by induction, the proof holds.
+\end{proof}
+
+\begin{remark}
+    We note that the last couple of steps are quite rushed in this proof. The basic idea is that we want to adjust the condition in the summation to be the power set of $\{1, 2, \dots, k+1\}$, and we ``move'' the $k+1$th term around to get it into our desired position. We first conslidate $A_j \cap A_{k+1}$ into $A_j$ by making the condition in the intersection $J \cup \{k+1\}$, then realize that the cardinality of $J' := J \cup \{k+1\}$ is $|J| + 1$ since we initially had $k + 1 \notin J$, then realize that moving $k+1 \in  J$ to the summation condition is legal. Finally, the two summations have the conditions $k + 1 \in J$ and $k+1 \notin J$, giving us all of the possible $J \in \mathcal{P}(\{1, 2, \dots, k+1\})$, \textbf{except} for $J = \{k+1\}$ itself, since the old $J \cup \{k+1\}$ did not consider when $J = \emptyset$ due to the summation condition. Luckily, thats where the extra $|A_{k+1}| = (-1)^2 |A_{k+1}|$ term comes in from our initial application of the normal inclusion-exclusion principle.
+\end{remark}
+
+\begin{remark}
+    This is an incredibly hairy theorem when it comes to notation, but the idea is very elegant. To count the elements in the union of many sets, you count each individual, then correct by subtracting pairwise intersections, then correct again by adding triplewise intersections, and so on until you reach the intersection of all sets.
+\end{remark}
+
+The following theorem is not nearly as complex as the last one.
+
+\begin{theorem}[Generalized Union Bound]
+    Let $A_1, A_2, \dots, A_n$ be arbitrary sets with $n \geq 2$. Then, \begin{align*}
+        \left| \bigcup_{i=1}^n A_i \right| \leq \sum_{i=1}^n |A_i|.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n=2$. We need to show that $|A_1 \cup A_2| \leq |A_1| + |A_2|$. This is immediately true by the normal union bound.
+
+    Inductive step: Let $k \geq 2$ be arbitrary, and assume that \begin{align*}
+        \left| \bigcup_{i=1}^k A_i \right| \leq \sum_{i=1}^k |A_i|.
+    \end{align*} is true for arbitrary sets $A_1, \dots, A_k$. We need to show that \begin{align*}
+        \left| \bigcup_{i=1}^{k+1} A_i \right| \leq \sum_{i=1}^{k+1} |A_i|
+    \end{align*} is true for arbitrary sets $A_1, \dots, A_{k+1}$. Starting from the LHS, and by the normal union bound, we have \begin{align*}
+        \left| \bigcup_{i=1}^{k+1} A_i \right| = \left| \left( \bigcup_{i=1}^k A_i \right) \cup A_{k+1}\right| \leq \left| \bigcup_{i=1}^k A_i \right| + |A_{k+1}| \leq \sum_{i=1}^k |A_i| + |A_{k+1}| = \sum_{i=1}^{k+1} |A_i|,
+    \end{align*} where the last inequality comes from the inductive hypothesis. Thus, by induction, the theorem holds.
+\end{proof}
+
+We continue this section with two similar theorems, one of which was a result we have seen before but are now 
+\begin{theorem}[Cardinality of Power Sets]
+    Let $|X| = n \in \mathbb{N}_0$. Then, $|\mathcal{P}(X)| = 2^n$.
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+    
+    \noindent Base case: $n = 0$. Then $X = \emptyset$ and $|X| = 0$. Then $\mathcal{P}(X) = \{ \emptyset \}$, which contains one element. By definition of cardinality, $|\mathcal{P}(X)| = 1 = 2^0$. This concludes the base case.
+
+    \noindent Inductive case: Let $k \in \mathbb{N}_0$ be arbitrary and assume that if a set $X$ is such that $|X| = k$, then $|\mathcal{P}(X)| = 2^k$ (i.e. there are $2^k$ subsets of $X$). We need to show the result for any set of size $k + 1$. Let $X$ be some set such that $|X| = k + 1$. Now, consider $\mathcal{P}(X)$, which by definition of power set is the set of subsets of $X$. Since $k + 1 \geq 1$, it follows that $X$ is non-empty, so let $x \in X$ be arbitrary. We can represent $X = (X \backslash \{x\}) \cup \{x\}$. Now, consider any $S \subset X = (X \backslash \{x\}) \cup \{x\}$.
+    
+    \noindent First, consider the case where $x \notin S$. Thus, $\forall s \in S$, $s \neq x$, thus, $s \notin \{x\}$. Then, it must be that $\forall s \in S$, $s \in X \backslash \{x\}$. Thus, $S \subset  X \backslash \{x\}$. Note that $X \backslash \{x\}$ contains $k$ elements, so by the IH, there are $2^k$ such subsets $S$ of $X \backslash \{x\}$.
+
+    \noindent Now, consider any of these $S$, which is a subset of $X \backslash \{x\}$. Consider the set $S \cup \{x\}$. Since $S \subset X \backslash \{x\}$, $x \notin S$, so $S \neq S \cup \{x\}$ (i.e. they're different sets). We also know by definition of subset that $S \subset X \iff \forall s\in S, s \in X$. We also know $x \in X$, so we have $\forall s \in S \cup \{x\}, s \in X$. Thus, $S \cup \{x\} \subset X$. From earlier, we concluded there are $2^k$ such $S$, so there must also be $2^k$ such $S \cup \{x\}$. Since we've covered the cases of $x \in S$ and $x \notin S$, we've found all such subsets of $X$. Thus, the number of subsets of $X$ is $2^k + 2^k = 2^{k + 1}$. Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{theorem}[Truth Assignments]
+    Let $P = (p_1, p_2, \dots, p_n)$ be an $n$-tuple of propositions. There exist $2^n$ $n$-tuple truth assignments of $P$.
+\end{theorem}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n=1$. We need to show there are 2 truth assignments for $p_1$. Indeed, $p_1 \equiv T$ and $p_2 \equiv F$ are the two truth assumptions.
+
+    Inductive step: Let $k \in \mathbb{N}$ be arbitrary, and assume there exist $2^k$ truth assignments for an arbitrary $k$-tuple of propositions $(p_1, p_2, \dots, p_k)$. We need to show that there are $2^{k+1}$ truth assignments for an arbitrary $k+1$-tuple of propositions $p_1, p_2, \dots, p_k, p_{k+1})$. We have two cases: $p_{k+1} \equiv T$ and $p_{k+1} \equiv F$. In either case, the propositions $p_1, p_2, \dots, p_k$ have $2^k$ truth assignments by the inductive hypothesis. Both cases also generally mutually exclusive truth assignments, since $p_{k+1}$ is different, so the total number of truth assignments is $2^k + 2^k = 2^{k+1}$. Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{remark}
+    This implies that an algorithm that brute checks if a propositional formula with $n$ propositions is satisfiable needs to check $2^n$ different truth assignments. What's remarkable is that there is no known algorithm that does better than this brute force algorithm. Thus, this satisfiability problem, often abbreviated SAT, is considered a \textit{hard} computational problem (i.e. it is NP-complete). In fact, it is the \textit{ultimate} NP-complete problem, in that to show that other problems are NP-complete, we often show that SAT can be \textit{reduced} to the other problem.
+\end{remark}
+
+We wrap up the lecture by tying in the two sections together.
+
+\begin{lemma}
+    Let $f: \mathbb{N} \rightarrow \mathbb{N}$ be recursively-defined as follows. \begin{align*}
+        f(1) = 1,
+        f(n) = f(n-1) + 4, n > 1.
+    \end{align*} Then, $f(n) = 4n - 3$. Note: this is the same function as in Exercise \ref{ex:1}.
+\end{lemma}
+
+\begin{proof}
+    We induct on $n$.
+
+    Base case: $n=1$. We need to show that $f(1) = 4(1) -3$. Indeed, $f(1) = 1 = 4 - 3 = 4(1) - 3$.
+
+    Inductive case: Let $k \in \mathbb{N}$ be arbitrary, and assume $f(k) = 4k - 3$. We need to show that $f(k+1) = 4(k+1) - 3$. Starting from the LHS, we have \begin{align*}
+        f(k+1) = f(k) + 4 = 4k -3 + 4 = 4(k+1) - 3.
+    \end{align*} Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{lemma}
+    Consider the function $f: \mathbb{N} \rightarrow \mathbb{N}_0$ that maps $n$ to the $n$th Fibonacci number, defined recursively as follows. \begin{align*}
+        & f(1) = 0, f(2) = 1, \\
+        & f(n) = f(n - 1) + f(n - 2), n > 2.
+    \end{align*} Then, \begin{align*}
+        & \text{(1) } \sum_{i=1}^k f(i) = f(n+2) - 1. \\
+        & \text{(2) } \sum_{i=1}^k f(i)^2 = f(n)f(n+1).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of (1)]
+    We induct on $n$.
+
+    Base case: $n=1$. We need to show that $\sum_{i=1}^1 f(i) = f(3) - 1$. Indeed, $\sum_{i=1}^1 f(i) = f(1) = f(1) + 1 - 1 = f(1) + f(2) - 1 = f(3) - 1$.
+
+    Inductive case: Let $k \in \mathbb{N}$ be arbitrary and assume that $\sum_{i=1}^k f(i) = f(k+2) - 1$. We need to show that $\sum_{i=1}^{k+1} f(i) = f(k+3) - 1$. Starting from the LHS, we have \begin{align*}
+        \sum_{i=1}^{k+1} f(i) = \sum_{i=1}^k f(i) + f(k+1) &= f(k+2) - 1 + f(k + 1) \\
+        &= f(k+ 2) + f(k + 1) - 1 = f(k + 3) - 1
+.    \end{align*} Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+    We induct on $n$.
+
+    Base case: $n=1$. We need to show that $\sum_{i=1}^1 f(i)^2 = f(1)f(2)$. Indeed, $\sum_{i=1}^1 f(i)^2 = f(1)^2 = 0 = 0 \cdot 1 = f(1)f(2)$.
+
+    Inductive case: Let $k \in \mathbb{N}$ be arbitrary and assume that $\sum_{i=1}^k f(i)^2 = f(k)f(k+1)$. We need to show that $\sum_{i=1}^{k+1} f(i)^2 = f(k+1)f(k+2)$. Starting from the LHS, we have \begin{align*}
+        \sum_{i=1}^{k+1} f(i)^2 = \sum_{i=1}^k f(i)^2 + f(k+1)^2 &= f(k)f(k+1) + f(k+1)^2 \\
+        &= f(k+1)(f(k) + f(k+1)) = f(k+1)f(k+2).
+    \end{align*} Thus, by induction, the theorem holds.
+\end{proof}
+
+To sum up this section, induction is very powerful and it can be used to prove a lot of really fun theorems.
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We continue our discussion of induction by discussing Strong Induction and Structural Induction (which will allow us to induct on structures, such as rooted trees and other recursively-defined sets).
+  \item We will discuss recurrence relations (both linear and divide-and-conquer), and the characteristic polynomial technique.
+\end{itemize}
+
+\end{document}

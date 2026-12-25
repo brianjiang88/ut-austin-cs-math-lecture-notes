@@ -1,0 +1,799 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{arrows.meta}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% Symbol Shorthands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\text{lcm}}
+\newcommand{\ord}{\text{ord}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 14: Graph Theory I}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Intro to Graphs}
+
+We begin this section by introducing a new discrete structure: graphs. Keep in mind that while these definitions for graphs are terminology-heavy, they will prove useful when we start to discuss properties of graphs and graph algorithms, so it is worth carefully reading this section.
+
+\begin{definition}[Graph]
+    A \textit{graph} $G$ is an ordered pair of sets $V$ and $E$, notated $G = (V, E)$, where $V$ is known as the non-empty set of \textit{vertices} and $E$ is the set of \textit{edges}, where each edge $e \in E$ is associated with either one or two vertices in $V$. Such vertices are called the \textit{endpoints} of edge $e$. We also say that an edge \textit{connects} its endpoints.
+\end{definition}
+
+\begin{remark}
+    Note that I specifically say that $V$ must be non-empty, while I do not say this for $E$, which means that it is possible for $E$ to be empty.
+\end{remark}
+
+Often when discussing graph theory, there are two main forms of graphs.
+
+\begin{definition}[Undirected Graph]
+    An \textit{undirected graph} $G = (V, E)$ is a graph where all edges have no ``direction,'' and an edge $e \in E$ has the set form $e = \{u, v\}$, where $u, v \in V$ are $e$'s endpoints. We say that $u$ and $v$ are \textit{adjacent} to each other, or that $u$ and $v$ are \textit{neighbors}. We say that the edge $e = \{u, v\}$ is \textit{incident} with vertices $u$ and $v$.
+\end{definition}
+
+The following diagram is a visual representation of an undirected graph.
+
+\begin{center}
+    \resizebox{0.4\textwidth}{!} {
+    \begin{tikzpicture}[
+      every node/.style={
+        circle,
+        draw=black,
+        thick,
+        minimum size=1cm,
+        font=\large\bfseries
+      },
+      every edge/.style={
+        draw=black,
+        thick
+      }
+    ]
+     
+    \node (A) at (0,0)    {A};
+    \node (B) at (3,1.5)  {B};
+    \node (C) at (-2,-2)  {C};
+    \node (D) at (3,-1.5) {D};
+    \node (E) at (6,0.5)  {E};
+    \node (F) at (6,-2.5) {F};
+    \node (G) at (8.5,-1) {G};
+     
+    \draw (A) -- (B);
+    \draw (A) -- (C);
+    \draw (A) -- (D);
+    \draw (B) -- (D);
+    \draw (B) -- (E);
+    \draw (C) -- (D);
+    \draw (D) -- (E);
+    \draw (D) -- (F);
+    \draw (E) -- (G);
+    \draw (F) -- (G);
+     
+    \end{tikzpicture} }
+    
+    Figure 1: example of an undirected graph.
+\end{center}
+
+\begin{exercise}
+    Write out the sets $V$ and $E$ for the graph in Figure 1.
+\end{exercise}
+
+\begin{solution}
+    These are the sets $V, E$ for the graph in Figure 1.
+    \begin{itemize}
+        \item $V = \{A, B, C, D, E, F, G\}$.
+        \item $E = \{\{A, B\}, \{A, C\}, \{A, D\}, \{B, D\}, \{B, E\}, \{C, D\}, \{D, E\}, \{D, F\}, \{E, G\}, \{F, G\}\}$.
+    \end{itemize} 
+\end{solution}
+
+\begin{definition}[Directed Graph]
+    A \text{directed graph} $G = (V, E)$ is a graph where each edge has a ``direction,'' and an edge $e \in E$ has the ordered pair form $e = (u, v)$, or sometimes the arrow form $e = u \rightarrow v$, where $u \in V$ is called $e$'s initial point, and $v \in V$ is called $e$'s terminal point. We say that $u$ is \textit{adjacent to} $v$, and $v$ is \textit{adjacent from u}, and we say that edge $e = (u, v)$ is \textit{incident} with vertices $u$ and $v$.
+\end{definition}
+
+The following diagram is a visual representation of a directed graph.
+\begin{center}
+ \resizebox{0.35\textwidth}{!} {
+    \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  ->,
+  >=Stealth,
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+\node (1) at (0, 2)    {1};
+\node (2) at (3, 4)    {2};
+\node (3) at (6, 3)    {3};
+\node (4) at (1, -1)   {4};
+\node (5) at (4, 1)    {5};
+\node (6) at (7, 0)    {6};
+\node (7) at (2.5, 2.5){7};
+ 
+\draw (1) -- (2);
+\draw (2) -- (3);
+\draw (4) -- (1);
+\draw (5) -- (2);
+\draw (3) -- (6);
+\draw (6) -- (5);
+\draw (4) -- (5);
+\draw (7) -- (3);
+\draw (1) -- (5);
+\draw (6) -- (2);
+\draw[bend left=20] (3) to (1);
+ 
+\end{tikzpicture} }
+
+Figure 2: example of a directed graph.
+\end{center}
+
+\begin{exercise}
+    Give the sets $V$ and $E$ for the graph in Figure 2.
+\end{exercise}
+
+\begin{solution}
+    These are the sets $V, E$ for the graph in Figure 2.
+    \begin{itemize}
+        \item $V = \{1, 2, 3, 4, 5, 6, 7\}$.
+        \item $E = \{(1, 2), (1, 5), (2, 3), (3, 1), (3, 6), (4, 1), (4, 5), (5, 2), (6, 2), (6, 5), (7, 3)\}$.
+    \end{itemize}
+\end{solution}
+
+Sometimes, edges only have one endpoint, and sometimes two nodes may have multiple incident edges.
+
+\begin{definition}[Self-Loop]
+    Let $G = (V, E)$ is a graph (either undirected or directed). An edge $e \in E$ is called a \textit{self-loop}, or colloquially a loop, if it contains only one endpoint. To make this explicit, sometimes we write out $e = \{v, v\}$ in the undirected case, and $e = (v, v)$ in the directed case.
+\end{definition}
+
+\begin{definition}[Multiedges]
+    Let $G = (V, E)$ be a graph. We say that $u$ and $v$ have a \textit{multiedge} if there exist multiple edges incident with $u$ and $v$.
+\end{definition}
+
+When graphs have these properties, then we can further characterize them.
+
+\begin{definition}[Simple Graph]
+    A graph $G = (V, E)$ is called a \textit{simple graph} if it does not allow multiedges and self-loops.
+\end{definition}
+
+\begin{definition}[Multigraph]
+    A graph $G = (V, E)$ is called a \textit{multigraph} if it allows multiedges, but not self-loops.
+\end{definition}
+
+\begin{definition}[Pseudograph]
+    A graph $G = (V, E)$ is called a \textit{pseudograph} if it allows both multiedges and self-loops.
+\end{definition}
+
+\begin{remark}
+    In both the multigraph and pseudograph cases, $E$ being a set is no longer sufficient due to the possibility to multiedges. Thus, $E$ becomes a multiset for these situations.
+\end{remark}
+
+For our purposes, we will primarily focus on simple undirected and simple directed graphs, but it is useful to know that multigraphs and pseudographs also exist. For the remainder of this lecture, when we say ``graph,'' we really mean a simple undirected graph, and when we say ``directed graph,'' we really mean a simple directed graph.
+
+\begin{definition}[Neighborhood of a Vertex]
+    Let $G = (V, E)$ be a graph, and let $v \in V$ be a vertex. The \textit{neighborhood} of $v$, denoted $N(v)$, is a subset of $V$ containing the vertices adjacent to $v$.
+\end{definition}
+
+\begin{definition}[Degree]
+    Let $G = (V, E)$ be a graph, and let $v \in V$ be a vertex. The \textit{degree} of $v$, notated $\deg(v)$, is the number of incident edges with $v$. Note that in the simple undirected graph case, $\deg(v) = |N(v)|$. In the case of a self-loop, i.e. an edge starts and ends at some vertex $v$, that edge contributes 2 to the degree of $v$.
+\end{definition}
+
+\begin{definition}[Neighborhood of $S \subseteq V$]
+    Let $G = (V, E)$ be a graph, and let $S \subseteq V$ be a subset of vertices. The \textit{neighborhood} of $S$, denoted $N(S)$, is the union of the neighborhoods of each vertex in $S$. Formally, \begin{align*}
+        N(S) = \bigcup_{s \in S} N(s).
+    \end{align*}
+\end{definition}
+
+\begin{remark}
+    Recall from the functions lecture that the image of a set is the set of images. So really, these definitions are something you already know, if you think about neighborhood as a function! A nice exercise would be to determine the domain and co-domain of the neighborhood function.
+\end{remark}
+
+\begin{remark}
+    Another note about the neighborhood of a set is that the elements of $S$ itself can also be in $N(S)$. This occurs when there are vertices $u, v \in S$ that are adjacent: $v \in N(u)$ and $u \in N(v)$, so these will end up being in $N(S)$. 
+\end{remark}
+
+For directed graphs, we have the following terms that are an analog of the degree of a vertex in the undirected graph case.
+\begin{definition}[Out-degree]
+    Let $G = (V, E)$ be a directed graph, and let $v \in V$ be a vertex. The \textit{out-degree} of $v$, denoted $\deg^+(v)$, is the number of edges with the initial point $v$.
+\end{definition}
+
+\begin{definition}[In-degree]
+    Let $G = (V, E)$ be a directed graph, and let $v \in V$ be a vertex. The \textit{in-degree} of $v$, denoted $\deg^-(v)$, is the number of edges with the terminal point $v$.
+\end{definition}
+
+The following definition will be the last definition for this section of the lecture.
+
+\begin{definition}[Induced Subgraph]
+    Let $G = (V, E)$ be a graph. We say that $H = (S, E')$ is an \textit{induced subgraph} of $G$, denoted $H \subseteq G$, if $S \subseteq V$, and for all $e \in E$, we have that $e \in E'$ if and only if $e$'s endpoints are in $S$. We say that the resulting graph is the induced subgraph of $G$ by $S$.
+\end{definition}
+
+\begin{remark}
+    Often in graph proofs, we may find it useful to analyze what happens when we remove a vertex $v$ and its incident edges. Another way to say this is the ``subgraph induced by removing vertex $v$.'' We also sometimes use the notation $G - v$ to denote exactly this.
+\end{remark}
+
+\begin{exercise}
+    Determine the following. \begin{enumerate}
+        \item Figure 1, $\deg (B)$.
+        \item Figure 1, $N(C)$.
+        \item Figure 1, let $S = \{A, C, F\}$. Determine $N(S)$.
+        \item Figure 2, $\deg^+(3)$.
+        \item Figure 2, $\deg^-(5)$.
+        \item Figure 1, Let $H = (S, E') \subseteq G$, where $S = \{A, B, D\}$. Determine $E' \subseteq E$.
+    \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+    The following are solutions to the above exercise. \begin{enumerate}
+        \item $\deg(B) = 3$.
+        \item $N(C) = \{A, D\}$
+        \item $N(S) = \{A, B, C, D, G\}$
+        \item $\deg^+(3) = 2$.
+        \item $\deg^-(5) = 3$.
+        \item $E' = \{\{A, B\}, \{A, D\}, \{B, D\}\}$.
+    \end{enumerate}
+\end{solution}
+
+\section{Elementary Graph Properties}
+Just from these definitions, we can immediately prove some basic properties for any graph.
+
+\begin{remark}
+    A quick note about notation: sometimes, we will throw the variables $n$ and $m$ around without explicitly defining them. In graph theory, it is usually implied that $n = |V|$ and $m = |E|$.
+\end{remark}
+
+We start with the following basic, but strong result.
+
+\begin{theorem}[Handshaking Theorem for Undirected Graphs]
+    Let $G = (V, E)$ be a graph. Then, \begin{align*}
+        \sum_{v \in V} \deg(v) = 2m.
+    \end{align*}
+\end{theorem}
+
+Intuitively, this is because each edge contributes $2$ to the sum of all degrees: one to each of its endpoints. Moreover, recall that in the case of self-loops, the edge contributes 2 to the degree to its only endpoint. This intuition pretty much captures the essence of the formal proof, which we will prove by induction.
+
+\begin{proof}
+    We will induct over the number of edges $m$.
+
+    Base case: $m = 0$. Then, for all $v \in V$, $\deg(v) = 0$, since no vertex has any incident edges. Thus, $\sum_{v \in V} \deg(v) = 0 = 2(0) = 2m$.
+
+    Inductive case: Assume that for any graph with $k$ edges that $\sum_{v \in V} \deg(v) = 2k$. Then, for any graph $G = (V, E)$ with $k+1$ edges, remove an arbitrary edge $e = \{u, v\} \in E$, resulting in the graph $G' = (V, E \setminus \{e\})$. Then, $G'$ has $k$ edges, so the sum of degrees of vertices in $G'$ is $2k$. Then, when we add $e$ back to $G'$ to recover $G$, we have that $e$ contributes one to the degree of $u$ and one to the degree of $v$, thus $\sum_{v \in V} \deg(v) = 2k + 2 = 2(k+1)$. Thus, by induction, the theorem holds.
+\end{proof}
+
+\begin{remark}
+    Note that it may be tempting in the inductive case to say: take any $k$ graph, add an edge to it to obtain a $k+1$ graph, and reason similarly. However, this is flawed, since the act of adding this edge loses generality, so it is not legal to generalize to \textbf{all} $k+1$ graphs. To be precise, it is necessary to start with an arbitrary $k+1$ graph, reduce it to a $k$ graph, then recover it. Since you end up with the same graph you initially instantiated, you do not lose generality, so it is legal to generalize to all $k+1$ graphs. In a later example, we will show a scenario where it is okay to start with a $k$ graph, but to be safe, a good rule of thumb is to always start with a $k+1$ graph.
+\end{remark}
+
+\begin{remark}
+    In the previous remark, I use the phrasing $k$ graph and $k+1$ graph. This is because sometimes when we do induction proofs on graphs, we might want to induct on vertices, not just edges. And in special graphs, we might want to induct on something different.
+\end{remark}
+
+Of course, a natural question to ask is what is the analog of this for directed graphs? The following theorem is such.
+
+\begin{theorem}[Handshaking Theorem for Directed Graphs]
+    Let $G = (V, E)$ be a directed graph. Then, \begin{align*}
+        \sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^{-}(v) = m.
+    \end{align*}
+\end{theorem}
+
+Again, this is intuitive: every directed edge contributes one toward the out-degree of its initial vertex and the in-degree of its terminal vertex.
+
+\begin{proof}
+    We induct over the number of edges $m$.
+
+    Base case: $m = 0$. Then, $\sum_{v \in V} \deg^+(v) = 0 = \sum_{v \in V} \deg^{-}(v)$, since no vertex has any incident edges.
+
+    Inductive case: Assume for any $k$-edge graph, that $\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^{-}(v) = k$. Let $G = (V, E)$ be a $k+1$-edge graph. Then, remove an arbitrary edge $e = (u, v) \in E$. The resulting graph, $G' = (V, E \setminus \{e\})$, is a $k$-edge graph, so the sum of out-degrees equals the sum of in-degrees which equals $k$. Then, adding $e$ back to the graph, we have that $e$ contributes 1 to the out-degree of $u$ and 1 to the in-degree of $v$. Thus, $\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^-(v) = k + 1$. Thus, by induction, the theorem holds.
+\end{proof}
+
+Now that we know the Handshaking Theorem to be true, we have the following corollary.
+\begin{corollary}
+    Let $G = (V, E)$ be a graph. Then, $G$ has an even number of vertices with odd degree.
+\end{corollary}
+
+\begin{proof}
+    Any vertex either has even degree or odd degree, and cannot have both. Thus, we can partition $V$ into $V_{odd}$ and $V_{even}$, which are the sets of vertices that have odd and even degree, respectively. Since $V_{odd}$ and $V_{even}$ are disjoint (as they are a partition), we have that \begin{align*}
+        \sum_{v \in V} \deg(v) = \sum_{v \in V_{odd}} \deg(v) + \sum_{v \in V_{even}} \deg(v).
+    \end{align*} By the Handshaking Theorem, $\sum_{v \in V} \deg(v) = 2m$, thus \begin{align*}
+        2m - \sum_{v \in V_{even}} \deg(v) = \sum_{v \in V_{odd}} \deg(v).
+    \end{align*} Since $\deg(v)$ is even for each $v \in V_{even}$, their sum is even, and the difference between an even number, $2m$ and an even number, $\sum_{v \in V_{even}} \deg(v)$ is even. If there were an odd number of vertices with odd-degree, then the sum of degrees of vertices with odd-degree would be odd, a contradiction, so it must be that there are an even number of odd-degree vertices.
+\end{proof}
+
+The following is another graph property that seems quite magical, but the proof of it ends up being quite simple.
+
+\begin{theorem}
+    Let $G = (V, E)$ be a simple graph. Then, either $V$ is a singleton, or there exist two distinct vertices in $V$ that have the same degree.
+\end{theorem}
+
+\begin{proof}
+    Recall that $V \neq \emptyset$, thus we have that $|V| = n \geq 1$. We can split into two cases: $n = 1$ and $n \geq 2$. In the first case we have nothing to prove, since this would mean $V$ is a singleton, so we proceed with the case where $n \geq 2$. We consider the possible values for $\deg(v)$, where $v \in V$ is arbitrary. Naturally, we have that $0 \leq \deg(v) \leq n - 1$, since at the very least, $v$ does not have any incident edges, and the very most, $v$ is adjacent to every other vertex in the graph, in which there are $n - 1$ of them. However, consider the case where there exists a vertex $v$ with degree 0. Then, no vertex in $V$ can have degree $n - 1$, since if they did, they would be adjacent to $v$, contradicting that $\deg(v) = 0$. Likewise, if there exists a vertex $v$ with degree $n - 1$, no vertex in $V$ can have degree 0. Thus, for any graph, either $0  \leq \deg(v) \leq n - 2$, or $1 \leq \deg(v) \leq n - 1$ for all $v \in V$ is true. In either case, there are $n - 1$ possibilities for the degrees of vertices, but there are $n$ vertices. Thus, by the Pigeonhole Principle, there must be at least two vertices that have the same degree, proving the theorem.
+\end{proof}
+
+\section{Special Graphs and Isomorphism}
+So far, we have been discussing graphs in the abstract, which means that we have been making no assumptions about the structure of the graphs (except for no multiedges and self-loops, of course). But often in applications, graphs have ``structure.'' We give the following rudimentary special graphs.
+
+\begin{definition}[Complete Graph]
+    Let $G = (V, E)$ be a graph with $n = |V|$. We say that $G$ is a \textit{complete graph} if for all $u, v \in V$, $u \neq v$, $\{u, v\} \in E$, and we denote $G := K_n$. Moreover, $K_n$ is unique up to isomorphism (i.e. there cannot be two ``structurally different'' graphs that are both $K_n$).
+\end{definition}
+
+The following figure is a visual representation of $K_5$, the complete graph with 5 vertices. \begin{center}
+ \resizebox{0.35\textwidth}{!} {
+    \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+%% Vertices placed on a regular pentagon
+\node (1) at (90:3)  {1};
+\node (2) at (18:3)  {2};
+\node (3) at (306:3) {3};
+\node (4) at (234:3) {4};
+\node (5) at (162:3) {5};
+ 
+%% All edges (complete graph)
+\draw (1) -- (2);
+\draw (1) -- (3);
+\draw (1) -- (4);
+\draw (1) -- (5);
+\draw (2) -- (3);
+\draw (2) -- (4);
+\draw (2) -- (5);
+\draw (3) -- (4);
+\draw (3) -- (5);
+\draw (4) -- (5);
+ 
+\end{tikzpicture} }
+
+Figure 3: $K_5$.
+\end{center}
+
+\begin{definition}[Cycle Graph]
+    Let $G = (V, E)$ be a graph with $n = |V|$, and let the vertices be labeled $V = \{1, 2, \dots, n\}$. We say that $G$ is a \textit{cycle graph}, denoted $G := C_n$, if $n \geq 3$, and $E = \{\{1, 2\}, \{2, 3\}, \dots, \{n - 1, n\}, \{n, 1\}\}$. Moreover, $C_n$ is unique up to isomorphism (i.e. there cannot be two ``structurally different'' graphs that are both $C_n$).
+\end{definition}
+
+The following figure is a visual representation of $C_7$, the cycle graph with 7 vertices. \begin{center}
+\resizebox{0.35\textwidth}{!} {
+    \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+%% Vertices placed on a regular heptagon (360/7 ≈ 51.43°)
+\node (1) at (90:3)          {1};
+\node (2) at (90-51.43:3)    {2};
+\node (3) at (90-102.86:3)   {3};
+\node (4) at (90-154.29:3)   {4};
+\node (5) at (90-205.71:3)   {5};
+\node (6) at (90-257.14:3)   {6};
+\node (7) at (90-308.57:3)   {7};
+ 
+%% Cycle edges
+\draw (1) -- (2);
+\draw (2) -- (3);
+\draw (3) -- (4);
+\draw (4) -- (5);
+\draw (5) -- (6);
+\draw (6) -- (7);
+\draw (7) -- (1);
+ 
+\end{tikzpicture}}
+
+Figure 4: $C_7$.
+\end{center}
+
+\begin{definition}[Hypercube]
+    Let $G = (V, E)$ be a graph. We say that $G$ is a \textit{$n$-dimensional hypercube graph}, denoted $G := Q_n$, where $n \in \N_0$, if $|V| = 2^n$, $V = \{0, 1\}^n$ (i.e. each $v \in V$ is labeled by an $n$-length binary string, or bitstring, e.g. $v = 0010011$), and $e = \{u, v\} \in E$ if and only if $u$ and $v$'s labels differ by exactly one bit. For example, in $Q_3$, there exists an edge between $u = 010$ and $v = 011$. Moreover, $Q_n$ is unique up to isomorphism (i.e. there cannot be two ``structurally different'' graphs that are both $Q_n$).
+\end{definition}
+
+The following figure is a visual representation of $Q_3$, the $3$-dimensional hypercube graph, known colloquially as just a cube. \begin{center}
+    \resizebox{0.35\textwidth}{!} {
+    \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+%% Front face (z=0)
+\node (000) at (0,0)   {000};
+\node (100) at (3,0)   {100};
+\node (110) at (3,3)   {110};
+\node (010) at (0,3)   {010};
+ 
+%% Back face (z=1), offset diagonally to simulate depth
+\node (001) at (1.5,1.5) {001};
+\node (101) at (4.5,1.5) {101};
+\node (111) at (4.5,4.5) {111};
+\node (011) at (1.5,4.5) {011};
+ 
+%% Front face edges
+\draw (000) -- (100);
+\draw (100) -- (110);
+\draw (110) -- (010);
+\draw (010) -- (000);
+ 
+%% Back face edges
+\draw (001) -- (101);
+\draw (101) -- (111);
+\draw (111) -- (011);
+\draw (011) -- (001);
+ 
+%% Connecting edges (front to back)
+\draw (000) -- (001);
+\draw (100) -- (101);
+\draw (110) -- (111);
+\draw (010) -- (011);
+ 
+\end{tikzpicture} }
+
+Figure 5: $Q_3$.
+\end{center}
+
+\begin{remark}
+    You may notice that in each of these definitions, I mention that these graphs are ``unique up to isomorphism.'' Informally, isomorphism is a form of ``structural equivalence,'' as I mention in the parentheses following each of these sentences. But the idea is that two graphs that might visually look different might actually be isomorphic. The following figure gives a simple example of two isomorphic graphs (both of which are isomorphic to $C_4$).
+\end{remark}
+
+\begin{center}
+    \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+%% ---- Graph 1: Square layout ----
+\node (a1) at (0,0) {1};
+\node (a2) at (3,0) {2};
+\node (a3) at (3,3) {3};
+\node (a4) at (0,3) {4};
+ 
+\draw (a1) -- (a2);
+\draw (a2) -- (a3);
+\draw (a3) -- (a4);
+\draw (a4) -- (a1);
+ 
+%% ---- Graph 2: Hourglass layout ----
+%% Same height as square (0 to 3), vertices a,b,c,d
+\node (ba) at (6.5, 3) {a};  %% top-left
+\node (bb) at (9.5, 3) {b};  %% top-right
+\node (bc) at (6.5, 0) {c};  %% bottom-left
+\node (bd) at (9.5, 0) {d};  %% bottom-right
+ 
+\draw (ba) -- (bb);  %% top
+\draw (bc) -- (bd);  %% bottom
+\draw (ba) -- (bd);  %% crossing diagonal
+\draw (bb) -- (bc);  %% crossing diagonal
+ 
+\end{tikzpicture}
+
+Figure 6: Two different graphs. The left is $C_4$ by following the definition of cycle graphs, and the right is a graph isomorphic to $C_4$.
+\end{center}
+
+Now, let's formally define graph isomorphism.
+
+\begin{definition}[Graph Isomorphism]
+    Let $G = (V, E)$ and $H = (W, F)$ be graphs. We say that $G$ and $H$ are \text{in isomorphism}, or $G$ and $H$ are isomorphic to each other, or $G$ is isomorphic to $H$ (and vice versa), if there exists a bijection $\sigma: V \rightarrow W$, where for all $u, v \in V$, $u$ and $v$ are adjacent in $G$ if and only if $\sigma(u)$ and $\sigma(v)$ are adjacent in $H$.
+\end{definition}
+
+Okay, this is a lot to unpack, but it will be helpful to use Figure 6 as an example so we can get familiar with applying the definition.
+
+\begin{example}
+    Show that the two graphs in Figure 6 are isomorphic to each other by fulfilling the definition of graph isomorphism.
+\end{example}
+
+\begin{solution}
+    Let's label the left graph $G = (V, E)$ and the right graph $H = (W, F)$, so $V = \{1, 2, 3, 4\}$, and $W = \{a, b, c, d\}$. Now, we provide the following function $\sigma: V \rightarrow W$: \begin{align*}
+        & \sigma(1) = a, \\
+        & \sigma(2) = d, \\
+        & \sigma(3) = c, \\
+        & \sigma(4) = b.
+    \end{align*} Clearly, $\sigma$ is a bijection. Now, let us exhaustively consider all of the pairs. Listing the edges in order, $\{1, 2\}, \{2, 3\}, \{3, 4\}, \{4, 1\} \in E$ and $\{a, d\}, \{d, c\}, \{c, b\}, \{b, a\} \in F$. Moreover, $\{1, 3\}, \{2, 4\} \notin E$ and $\{a, c\}, \{d, b\} \notin F$. Thus, $G$ and $H$ are in isomorphism.
+\end{solution}
+
+\begin{remark}
+    We note that a suitable bijection need not be unique for two isomorphic graphs. For example, the following function $\sigma': V \rightarrow W$, where $\sigma'(1) = a, \sigma'(2) = b, \sigma'(3) = c, \sigma'(4) = d$ is also a valid function to show that the two graphs are isomorphic.
+\end{remark}
+
+\begin{remark}
+    It turns out that determining whether two graphs are isomorphic is a relatively ``difficult'' problem as the graphs get bigger/more complex. In Computer Science, the graph isomorphism decision problem (basically, given two graphs, are they isomorphic?) is not known to be in P (the set of problems solvable in polynomial time), but also not known to be NP-complete.
+\end{remark}
+
+\begin{definition}[Graph Isomorphism Invariant]
+    Let $G, H$ be graphs. We say that a property $p$ of $G$ and $H$ is a \textit{graph isomorphism invariant}, or more concisely an \textit{isomorphism invariant} when ``graph'' is implied, if $G$ and $H$ being isomorphic implies that $G$ has property $p$ if and only if $H$ has property $p$.
+\end{definition}
+
+\begin{example}
+    The following are examples of isomorphism invariants: \begin{enumerate}
+        \item Number of vertices: If $G$ and $H$ have a different number of vertices, then $G$ and $H$ are not isomorphic.
+        \item Number of edges: If $G$ and $H$ have a different number of edges, then $G$ and $H$ are not isomorphic.
+        \item Distribution of degrees: If $G$ and $H$ are a different distribution of degrees, then $G$ and $H$ are not isomorphic. (You can think of the distribution of degrees as a multiset of degrees of vertices. Then, these sets for $G$ and $H$ must be equal for $G$ and $H$ to possibly be isomorphic, otherwise they are not isomorphic).
+    \end{enumerate}
+\end{example}
+
+That was a lot of definitions, so now it's time to prove some theorems.
+
+\begin{theorem}
+    $K_n$ has $m  = \frac{n(n-1)}{2}$ edges for all $n \in \N$.
+\end{theorem}
+
+We provide two proofs for this fact.
+\begin{proof}
+    We induct over $n$, the number of vertices. 
+
+    Base case: When $n = 1$, there are no edges, so we have that $m = 0 = \frac{1(1-1)}{2}$ edges.
+
+    Inductive case: Assume $t \in \N$ that $K_t$ has $\frac{t(t-1)}{2}$ edges. Then, we can construct $K_{t+1}$ edges by adding a new vertex, and connecting all vertices in $K_t$ to this new vertex. Thus, the number of edges in $K_{t+1} = \frac{t(t - 1)}{2} + t = \frac{t(t+1)}{2} = \frac{(t + 1)(t + 1 - 1)}{2}$, thus by induction, the theorem holds.
+\end{proof}
+
+\begin{remark}
+    Recall earlier that I stated that we usually need to start from the $k+1$ case and reduce to the $k$ case (in this instance, the $t+1$ and $t$ cases). In this instance, it is legal to start from $t$ and move up to $t+1$, unlike earlier. This is because each of the $K_n$s are unique, so by constructing $K_{t+1}$, you have constructed \textbf{the} $K_{t+1}$, so this is legal.
+\end{remark}
+
+\begin{proof}[Alternative Proof]
+    Let $n \in \N$ be arbitrary. Then, by definition of complete graphs, it follows that each vertex is connected to every other vertex in the graph, so for all $v \in V$, we have $\deg(v) = n - 1$. Thus, we have \begin{align*}
+        \sum_{v \in V} \deg(v) = \sum_{v \in V} (n-1) = n(n-1).
+    \end{align*} Recall that by the Handshaking Theorem, \begin{align*}
+        \sum_{v \in V} \deg(v) = 2m.
+    \end{align*} Thus, \begin{align*}
+        n(n-1) = 2m \implies m = \frac{n(n-1)}{2}.
+    \end{align*}
+\end{proof}
+
+\begin{lemma}
+    We can construct $Q_n$ from $Q_{n-1}$ for all $n \geq 1$ as follows: \begin{enumerate}
+        \item Construct two separate $Q_{n-1}$s. For one of them, append the labels of each vertex to the left with a $0$, and for the other, append the labels of each vertex to the left with a 1.
+        \item Add edges between the two $Q_{n-1}$s following definition of $Q_n$, which end up being the vertices that only differ by the leftmost bit (i.e. the appended bits), thus we add $2^{n-1}$ edges.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    We first need to verify that the vertex set for $Q_n$ is $\{0, 1\}^n$. Let our append operator be denoted as such: $x + \{0, 1\}^{n-1} := \{xv \mid v \in \{0, 1\}^{n-1}\}$, where the multiplicative notation is string concatenation. Then, it is clear that $0 + \{0, 1\}^{n-1} \cup 1 + \{0, 1\}^{n-1} = \{0, 1\}^n$. We also note that the edges in the already constructed $Q_{n-1}$s is also in $Q_n$, since appending the same bit within each $Q_{n-1}$ does not change the number of differing bits between vertices. The second part of the construction is already explained in the lemma to be correct, since initially, for each $n-1$-length bit string, we have one copy in each of the $Q_{n-1}$s, and these correspondings with differ by 1 once we append the 0 and 1 respectively.
+\end{proof}
+
+\begin{corollary}
+    Let $m_n$ represent the number of edges in $Q_n$ for $n \in \N_0$. Then, we can define $m_n$ recursively as follows: \begin{align*}
+        & m_0 = 0, \\
+        & m_n = 2m_{n-1} + 2^{n-1}.
+    \end{align*}
+\end{corollary}
+
+\begin{proof}
+    We induct over $n$.
+    
+    Base case: for $n = 0$, we have that $Q_n$ is just a single vertex, so it contains no edges, proving the base case. 
+    
+    Inductive case: Consider the construction from the previous lemma. There are $m_{n-1}$ edges in each $Q_{n-1}$, and there are $2^{n-1}$ edges from the ``stitching edges'' step, proving the recursive case.
+\end{proof}
+
+\begin{theorem}
+    For all $n \in \N_0$, the number of edges of $Q_n$ is $m = n2^{n-1}$.
+\end{theorem}
+
+\begin{proof}
+    We induct over $n$.
+
+    Base case: $n = 0$. We have $m_0 = 0$ from the corollary, and $0 = 0 \cdot 2^{-1}$.
+
+    Inductive case: Assume that for an $k$-dimensional hypercube, that $m = m_k = k 2^{k-1}$. Then, constructing $Q_{k+1}$, we have that \begin{align*}
+        m_{k+1} = 2m_k + 2^{k+1-1} = 2(k2^{k-1}) + 2^k = (k+1)2^k,
+    \end{align*} thus by induction, the theorem holds.
+\end{proof}
+
+For the final part of this section, sometimes we may say that a graph \textit{contains} a cycle. It means basically what you think it means.
+
+\begin{definition}[Cycle in a Graph]
+    We say that a graph $G = (V, E)$ contains a cycle if there exists $S = \{s_1, s_2, \dots, s_t\}  \subseteq V$ such that $\{s_1, s_2\}, \{s_2, s_3\}, \dots, \{s_t, s_1\} \in E$,
+\end{definition}
+
+\section{Graph Representations}
+\begin{definition}[Adjacency List]
+    Let $G = (V, E)$ be a graph. The \textit{adjacency list} representation of $G$, which we will denote $A_G^\ell$, is the set containing an ordered pair $(v, N(v))$ for all $v \in V$.
+\end{definition}
+
+For the following two definitions, assume $V = \{v_1, \dots, v_n\}$ and $E = \{e_1, \dots, e_m\}$.
+\begin{definition}[Adjacency Matrix]
+    Let $G = (V, E)$ be a graph. The \textit{adjacency matrix} representation of $G$, which we will denote $A_G$, is the $n \times n$ 0-1 matrix, where $n = |V|$, such that $A_{G_{ij}} = 0$ if $v_i$ and $v_j$ are not adjacent, and $A_{G_{ij}} = 1$ if $v_i$ and $v_j$ are adjacent. Here, $A_{G_{ij}}$ is the element in the $i$th row and $j$th column of $A_G$.
+\end{definition}
+
+\begin{definition}[Incidence Matrix]
+    Let $G = (V, E)$ be a graph. The \textit{incidence matrix} representation of $G$, which we will denote $I_G$, is the $n \times m$ 0-1 matrix, where $n = |V|, m = |E|$, and $I_{G_{ij}} = 0$ if edge $e_j$ is not incident with vertex $v_i$, and $I_{G_{ij}} = 1$ if edge $e_j$ is incident with vertex $v_i$.
+\end{definition}
+
+\begin{example}
+    Consider the following graph. \begin{center}
+    \resizebox{0.35\textwidth}{!} {
+        \begin{tikzpicture}[
+  every node/.style={
+    circle,
+    draw=black,
+    thick,
+    minimum size=1cm,
+    font=\large\bfseries
+  },
+  every edge/.style={
+    draw=black,
+    thick
+  }
+]
+ 
+\node (1) at (0, 2)   {1};
+\node (2) at (2, 4)   {2};
+\node (3) at (4, 3)   {3};
+\node (4) at (3.5, 0) {4};
+\node (5) at (1, 0.5) {5};
+ 
+\draw (1) -- (2);
+\draw (1) -- (5);
+\draw (2) -- (3);
+\draw (2) -- (4);
+\draw (3) -- (4);
+\draw (4) -- (5);
+\draw (1) -- (3);
+ 
+\end{tikzpicture}}
+    \end{center}
+
+    Give the adjacency list, adjacency matrix, and incidence matrix representations for this graph.
+\end{example}
+
+\begin{solution}
+    The following are the representations. \begin{enumerate}
+        \item $A_G^\ell = \{(1, \{2,3,5\}), (2, \{1, 3, 4\}), (3, \{1, 2, 4\}), (4, \{2, 3, 5\}), (5, \{1, 4\})\}$
+        \item The following is the adjacency matrix, where the $i$th row corresponds to vertex $i$. \begin{align*}
+            A_G = \begin{pmatrix} 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 & 0 \\ 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1   & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \end{pmatrix}
+        \end{align*}
+        \item The following is the incidence matrix, where the ordering of columns corresponds the following order of edges: $\{1, 2\}, \{1, 3\}, \{1, 5\}, \{2, 3\}, \{2, 4\}, \{3, 4\}, \{4, 5\}$ \begin{align*}
+            I_G = \begin{pmatrix} 1 & 1 & 1 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 0 & 0 & 0 & 1\end{pmatrix}
+        \end{align*}
+    \end{enumerate}
+\end{solution}
+
+\begin{remark}
+    There are a lot of hidden patterns in these representations, which you may realize will generalize to all graphs. This is a good exercise to recognize the structure in all graph representations, regardless of actual graph structure.
+\end{remark}
+
+Here is one such example: $A_G$ is symmetric - that is $A_{G_{ij}} = A_{G_{ji}}$ for all $i, j \in \{1, 2, \dots, n\}$.
+
+The following definitions are for enrichment. If you're interested, I recommend reading further into these!
+\begin{definition}[Degree Matrix]
+    Let $G = (V, E)$ be a graph. The degree matrix of $G$, notated $D_G$, is the diagonal matrix (meaning 0s everywhere except possibly on the main diagonal - the diagonal starting from the top-left and ending at the bottom-right), contains the degree of vertex $v_i$ for all $v_i \in V$ at entry $D_{G_{ii}}$. That is, $D_{G_{ii}} = \deg(v_i)$.
+\end{definition}
+
+\begin{definition}[Laplacian of a Graph]
+    Let $G = (V, E)$ be a graph. The Laplacian of $G$, denoted $L_G$, is defined as follows: \begin{align*}
+        L_G := D_G - A_G.
+    \end{align*}
+\end{definition}
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We continue our discussion of Graph Theory.
+  \item Specifically, we will cover paths and connectivity, graph algorithms, and Eulerian/Hamiltonian paths.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,414 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Algorithms and Complexity}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Algo Question Ideas}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+Writing your name gets you a free point (out of 15), thus each week's point breakdowns add up to 14.
+
+\section{Week 1: Loop Invariants and Stable Marriage}
+
+\begin{question}[Binary Search Invariants]
+    (7 points) Consider the searching problem posed as follows:
+    
+    Given a sorted array of numbers and a target that is known to be in the array, return the index of where the target is located. 
+    
+    Now consider the following algorithm for binary search which uses 1-based indexing.
+
+    \begin{algorithm}
+        \caption{Binary Search}
+        \begin{algorithmic}
+            \Function{$\mathsf{BS}$}{arr, target}
+                \State $l, r \gets 1, \mathrm{len(arr)}$
+                \While{$l \leq r$}
+                    \State $\mathrm{mid} \gets \lfloor (l + r) / 2 \rfloor$
+                    \If{$\mathrm{arr[mid] = target}$} 
+                        \State \textbf{return} mid
+                    \ElsIf{$\mathrm{arr[mid] < target}$}
+                        \State $l \gets \mathrm{mid} + 1$
+                    \Else
+                        \State $r \gets \mathrm{mid} - 1$
+                    \EndIf
+                \EndWhile
+            \EndFunction
+        \end{algorithmic}
+    \end{algorithm}
+
+    Give a reasonable loop invariant that can be used to prove the correctness of this algorithm (no need to prove anything, just provide the invariant).
+\end{question}
+
+\begin{solution}
+    On iteration $k \in \N$, target is guaranteed to be in $\mathrm{arr}[l:r]$, and $r - l \leq \lceil n/2^k \rceil$. (Note: just the first part, target is in $\mathrm{arr}[l:r]$, is sufficient)
+\end{solution}
+
+\begin{question}[Stable Marriage Variant]
+    (7 points) Consider the following modified Gale-Shapley algorithm to solve the Stable Marriage problem. 
+    
+    At initialization, we arbitrarily select a woman, and pair her with her most preferred man. Then, we execute the normal variant of Gale-Shapley (with men proposing) for the remainder of the algorithm. 
+    
+    This version of Gale-Shapley is incorrect. Provide a counterexample to show this. For full credit, provide an instance of the problem, give a possible output of the algorithm on this instance, and identifying a blocking pair induced by the output. Hint: you can do this with just a 2-man 2-woman instance of the stable marriage problem!
+\end{question}
+
+\begin{solution}
+    Consider a 2-man, 2-woman instance of the Stable Marriage problem as follows, and label the men $m_1, m_2$, and the women $w_1, w_2$, and let the preference lists be as follows: \begin{align*}
+        & m_1: w_1, w_2 \\
+        & m_2: w_1, w_2 \\
+        & w_1: m_2, m_1 \\
+        & w_2: m_2, m_1.
+    \end{align*} Suppose this variant of Gale-Shapley arbitrarily chose $w_2$. Then $(m_2, w_2)$ will be a pair. When resuming the original version of Gale-Shapley, the only unmatched man is $m_1$, and he will propose to $w_1$, and since $w_1$ is not matched, we will have $(m_1, w_1)$ as a pair. At this point, no men are left unmatched, so the algorithm terminates. However, the pair $(m_2, w_1)$ is an unstable pair, since $m_2$ prefers $w_1$ to his current match, $w_2$, and $w_1$ prefers $m_2$ to her current match, $m_1$.
+\end{solution}
+
+\section{Week 2: Algorithm Analysis and Graphs}
+
+\begin{question}[Algorithm Analysis]
+    (5 points) Prove that $n^c \ln n \in o(n^{c + \epsilon})$ for all $c, \epsilon > 0$, using the limit characterization of little-$o$.
+\end{question}
+
+\begin{proof}
+    Let $c, \epsilon > 0$ be arbitrary. We need to show that \begin{align*}
+        \lim_{n \rightarrow \infty} \frac{n^c \ln n}{n^{c + \epsilon}} = 0.
+    \end{align*} First observe that $n^{c + \epsilon} = n^c n^\epsilon$, thus the above limit simplifies to \begin{align*}
+        \lim_{n \rightarrow \infty} \frac{\ln n}{n^\epsilon}
+    \end{align*} As $n \rightarrow \infty$, we have that $\ln n \rightarrow \infty$ and $n^\epsilon \rightarrow \infty$, giving us the indeterminate form $\frac{\infty}{\infty}$, so we can apply L'Hopital's rule. Taking the derivative of the numerator and denominator, we have \begin{align*}
+        \lim_{n \rightarrow \infty} \frac{\ln n}{n^\epsilon} = \lim_{n \rightarrow \infty} \frac{n^{-1}}{\epsilon n^{\epsilon - 1}} = \frac{1}{\epsilon} \lim_{n \rightarrow \infty} \frac{1}{n^\epsilon} = 0,
+    \end{align*} proving the claim.
+\end{proof}
+
+\begin{question}[Alternative Algorithm Analysis]
+    (5 points) Order the following functions from left to right in order of increasing growth rate. Briefly justify the ordering. Here, $\log n = \log_2 n$. 
+    
+    Hint: If two functions $T_i$ and $T_j$ both diverge to $\infty$ when $n \rightarrow \infty$, taking $\log$'s preserves the growth rate ordering. \begin{itemize}
+        \item $T_1(n) = n^2 \log n$.
+        \item $T_2(n) = n^{\sqrt{n}}$.
+        \item $T_3(n) = 4^{\log n}$.
+        \item $T_4(n) = 2^{\log^2 n}$.
+        \item $T_5(n) = 3^n$.
+    \end{itemize} Note, ``order of increasing growth rate'' means that if $T_i \in O(T_j)$, then $T_i$ comes before $T_j$ when listing out the functions.
+\end{question}
+
+\begin{solution}
+    Ordered from slowest to fastest growth rate: $T_3, T_1, T_4, T_2, T_5$.
+
+    First, observe that rewriting \begin{align*}
+        T_3(n) = 4^{\log n} = (2^2)^{\log n} = 2^{2 \log n} = 2^{\log n^2} = n^2.
+    \end{align*} It becomes apparent that $T_3 \in O(T_1)$. Since $T_5$ is exponential and $T_3, T_1$ are polynomial, it follows that $T_3, T_1$ should come before $T_5$. For $T_4$, we have that \begin{align*}
+        T_4(n) = 2^{\log^2 n} = 2^{\log n \cdot \log n} = (2^{\log n})^{\log n} = n^{\log n}. 
+    \end{align*} Thus, both $T_2$ and $T_4$ have the form $n^{\omega(1)}$, so $T_2, T_4$ also come after $T_3, T_1$. It remains to compare $T_2, T_4, T_5$. By the hint, when we take logs on $T_2, T_4, T_5$, we have $\log T_2 = \sqrt n\log n$, $\log T_4 = \log^2 n$, and $\log T_5 = n \log 3$. We can see that $T_2, T_4$ are sublinear, so this means they come before $T_5$. Comparing $T_2$ and $T_4$, we can see that they have a common $\log n$ term. Dividing it out gives the remaining comparison between $\log n$ for $T_4$ and $\sqrt n$ for $T_2$. Since $\log$ is strictly slower than any polynomial, it follows that $T_4$ comes before $T_2$. Thus, we have the final ordering: \begin{align*}
+        T_3, T_1, T_4, T_2, T_5.
+    \end{align*} 
+\end{solution}
+
+\begin{question}[BFS/DFS Tracing]
+(4 points - 2 points/part) Consider the following graph.
+
+\begin{center}
+\begin{tikzpicture}[
+    vertex/.style={circle, draw, fill=blue!10, minimum size=8mm, font=\small},
+    edge/.style={thick}
+]
+
+% Vertices placed at irregular positions
+\node[vertex] (A) at (0.5, 3.2)  {A};
+\node[vertex] (B) at (3.1, 2.4)  {B};
+\node[vertex] (C) at (2.6, -1.0) {C};
+\node[vertex] (D) at (-0.3, -2.6){D};
+\node[vertex] (E) at (-3.0, -0.4){E};
+\node[vertex] (F) at (-2.2, 2.0) {F};
+
+% Outer cycle
+\draw[edge] (A) -- (B);
+\draw[edge] (B) -- (C);
+\draw[edge] (C) -- (D);
+\draw[edge] (D) -- (E);
+\draw[edge] (E) -- (F);
+\draw[edge] (F) -- (A);
+
+% Diagonals
+\draw[edge] (A) -- (D);
+\draw[edge] (B) -- (E);
+
+\end{tikzpicture}
+\end{center}
+
+Give the visiting order as a list for each of the following, including the source vertex, and if multiple vertices are candidates for the next discovered vertex, list them in alphabetical order (leftmost is the first visited, rightmost is the last visited): \begin{itemize}
+    \item (2 points) BFS, source vertex: A
+    \item (2 points) DFS, source vertex: B
+\end{itemize}
+\end{question}
+
+\begin{solution}
+    For BFS from A, we have: A, B, D, F, C, E
+
+    For DFS from B, we have B, A, D, C, E, F
+\end{solution}
+
+\begin{question}[True/False Graphs]
+    (5 points) Answer the following true/false questions, and for each, give no longer than a two-sentence explanation. Unless otherwise specified, the graphs are finite, undirected, and unweighted. \begin{itemize}
+        \item (1 point) Given a connected graph $G = (V, E)$ and a source vertex $v \in V$, for all $w \in V$, DFS will have found the shortest path from $v$ to $w$ upon discovery of $w$.
+        \item (1 point) Given a connected graph $G = (V, E)$ and a source vertex $v \in V$, for all $w \in V$, BFS will have found the shortest path from $v$ to $w$ upon discovery of $w$.
+        \item (1 point) $G = (V, E)$ is 2-colorable iff $G$ is bipartite.
+        \item (1 point) $G = (V, E)$ is a tree iff $G$ is 2-colorable.
+        \item (1 point) In a directed acyclic graph (DAG), there is guaranteed to exist a vertex with in-degree 0 (i.e. no incoming edges).
+    \end{itemize}
+\end{question}
+
+\begin{solution} Solutions to the above.
+    \begin{itemize}
+        \item False. DFS does not guarantee shortest path discovery (e.g. the example above)
+        \item True. Because BFS places unvisited vertices in a queue, we are guarnanteed to visit the vertices in non-decreasing order with respect to distance.
+        \item True. This is a fundamental result from graph theory.
+        \item False. Specifically, the converse is false: a counterexample $C_{2n}$ for any $n \in \N$.
+        \item True. If every vertex had at least one incoming edge, then we can choose any vertex and follow the incoming edges backward, and produce a path of any natural number length. Since there are a finite number of vertices, eventually by the pigeonhole principle, we will have come across a vertex twice, forming a cycle, violating the acyclic property of DAGs.
+    \end{itemize}
+\end{solution}
+
+
+\section{Week 3: Greedy Algorithms}
+
+\begin{question}[Interval Scheduling Stays Ahead]
+    (7 points) Recall the Interval Scheduling problem: 
+
+    Given a set of intervals, determine the maximum amount of non-overlapping intervals.
+
+    Recall that the greedy strategy of interval scheduling is to always choose the earliest finishing time that does not overlap with previously chosen intervals.
+
+    We will complete the inductive case for the stays-ahead proof of correctness of this greedy algorithm. Let $G = \{G_1, G_2, \dots, G_n\}$ represent the intervals chosen by the greedy algorithm, and let $O = \{O_1, O_2, \dots, O_m\}$ represent an optimal set of intervals for the interval scheduling problem. Here is the inductive hypothesis: \begin{center}
+        \textit{Assume for $k \in \N$, $G_k$ finishes before $O_k$.}
+    \end{center}
+    Answer the following: \begin{itemize}
+        \item (5 points) State and prove what we need to show for the inductive case.
+        \item (2 points) In class, we showed that we can obtain an $O(n\log n)$ implementation for this algorithm, where $n$ is the number of intervals available. What step of the algorithm is the root cause for this time complexity?
+    \end{itemize}
+\end{question}
+
+\begin{solution}
+    The conclusion we need to show for the inductive case: $G_{k+1}$ finishes before $O_{k+1}$. \begin{proof}
+        Assume by contradiction $G_{k+1}$ finishes later than $O_{k+1}$. Note that $O_{k+1}$ must start after $O_k$'s finishing time because of the no-overlap constraint. By the inductive hypothesis, since $G_k$ finishes before $O_k$, then $O_{k+1}$ also finishes after $G_k$. The greedy algorithm will always choose the next feasible earliest finishing time, so the greedy would have chosen $O_{k+1}$ over $G_{k+1}$, which is a contradiction since the greedy is this scenario chose $G_{k+1}$. 
+    \end{proof}
+
+    To obtain the $O(n\log n)$ implementation, we have an initial sorting phase of the intervals by finishing time.
+\end{solution}
+
+\begin{question}[Dijkstra's Tracing]
+    (4 points) Consider the following graph.
+    \begin{center}
+    \begin{tikzpicture}[
+        vertex/.style={circle, draw, fill=blue!10, minimum size=8mm, font=\small},
+        edge/.style={thick},
+        weight/.style={font=\scriptsize, fill=white, inner sep=1pt}
+    ]
+    
+    % Vertices, irregular placement
+    \node[vertex] (A) at (0, 3.0)    {A};
+    \node[vertex] (B) at (2.9, 3.8)  {B};
+    \node[vertex] (C) at (5.2, 2.4)  {C};
+    \node[vertex] (D) at (-0.4, -0.6){D};
+    \node[vertex] (E) at (3.3, -0.2) {E};
+    \node[vertex] (F) at (1.6, -2.4) {F};
+    
+    % Edges with weights
+    \draw[edge] (A) -- node[weight] {5} (B);
+    \draw[edge] (A) -- node[weight] {3} (C);
+    \draw[edge] (A) -- node[weight] {9} (D);
+    \draw[edge] (B) -- node[weight] {2} (E);
+    \draw[edge] (C) -- node[weight] {6} (E);
+    \draw[edge] (D) -- node[weight] {4} (F);
+    \draw[edge] (E) -- node[weight] {7} (F);
+    \draw[edge] (B) -- node[weight] {1} (F);
+    
+    \end{tikzpicture}
+    \end{center} Note: clarifications: edge $\{B, F\}$ has weight 1, and edge $\{A, C\}$ has weight 3.
+
+    Assume we execute Dijkstra's Algorithm with source vertex $A$. After finishing the second iteration of the outside while loop when executing Dijkstra's algorithm, provide the contents of the priority queue. Assume that the elements of the queue are ordered pairs, with the first element as the vertex and the section element as the cost (e.g. $(B, 5)$). 
+    
+    If multiple elements in the queue are tied by their cost, list them in alphabetical order.
+\end{question}
+
+\begin{solution}
+    The state of the priority queue after the second iteration of the outside while loop is $[(B, 5), (D, 9), (E, 9)]$.
+\end{solution}
+
+\begin{question}[Dijkstra's Time Complexity]
+    (3 points) In class, we saw that by using a particular data structure for the priority queue, we can give a $\Theta(m \log n)$ time complexity implementation for Dijkstra's algorithm on a connected graph $G = (V, E)$, where $m = |E|$ and $n = |V|$. What is this data structure?
+\end{question}
+
+\begin{solution}
+    A min-heap.
+\end{solution}
+
+\section{Week 4: MSTs, Divide and Conquer}
+
+\begin{question}[Kruskal's Algorithm Exchange Argument]
+    (8 points) Recall the problem of determining a minimum spanning tree (MST) of a graph $G = (V, E)$. Kruskal's algorithm is a greedy algorithm that computes such a minimum spanning tree, $T$. In this problem we will prove the correctness of Kruskal by exchange argument. We provide the beginning of such a proof below (assume that we know Kruskal does indeed output a spanning tree, so what remains to show is optimality).
+    
+    \textit{Let $T^* \subset E$ be an arbitrary MST of $G$, and let $T \subset E$ be the spanning tree given by Kruskal's. Assume that $T^* \neq T$ (i.e. $T^*$ is a different set of edges). Thus, the algorithm chose an edge $e = \{u, v\} \notin T^*$ at some point in its execution. Now, consider the set of edges $T^* \cup \{e\}$. Since $T^*$ is a spanning tree, the addition of edge $e$ necessarily forms a cycle, thus there exists another edge $e' \in T^*$ that lies on the path from $u$ to $v$...} 
+
+    \begin{itemize}
+        \item (1 point) Consider the weight of $e$ and $e'$, denoted $w(e)$ and $w(e')$ respectively. What is the relationship between $w(e)$ and $w(e')$? Briefly justify.
+        \item (3 points) Now, consider the set of edges $T^* \cup \{e\} - \{e'\}$. Briefly explain why this set of edges forms a spanning tree.
+        \item (2 points) For any tree $T'$, let $w(T')$ denote the weight of tree $T'$. What is the relationship between $w(T^*)$ and $w(T^* \cup \{e\} - \{e'\})$?
+        \item (2 points) It's possible that $T^* \cup \{e\} - \{e'\} \neq T$. How do we finish the proof and claim that $T$ must be an MST?
+    \end{itemize}
+\end{question}
+
+\begin{solution}
+    Solutions to the above.
+    \begin{itemize}
+        \item $w(e) \leq w(e')$. This must be the case since during the iteration of Kruskal's algorithm where it is choosing an edge to connect the component containing $u$ and the component containing $v$, it will greedily choose the least cost edge to do so. Since both $e$ and $e'$ are candidates for connecting these components, it follows that $w(e) \leq w(e')$ since Kruskal chose $e$.
+        \item Note that in a tree, between any two vertices there exists a unique path (if there is no path, then the graph isn't connected, and if there is more than one path, there exists a cycle, both of which violate properties of trees). Thus, removing $e'$ removes the path between $u$ and $v$, splitting $T^*$ into two connected components, one containing $u$ and one containing $v$. Adding edge $e = \{u, v\}$ clearly reconnects these components, resulting in a connected graph, and since the number of edges hasn't changed from the original $T^*$, $n - 1$, these two conditions imply that the new set of edges forms a tree. (A solution that mentions forming a cycle and breaking is also sufficient).
+        \item $w(T^* \cup \{e\} - \{e'\}) \leq w(T^*)$. This follows directly from $w(e) \leq w(e')$.
+        \item There exists a finite number of edges in $T - T^*$. Repeating the exchange argument a finite number of times will construct $T$ from $T^*$, and since the exchange argument shows that optimality is preserved, $T$ must be optimal.
+    \end{itemize}
+\end{solution}
+
+\begin{question}[Divide and Conquer]
+    (6 points) For each of the following recurrences, provide the Big-$\Theta$ for each.
+    \begin{itemize}
+        \item (2 points) $T_1(1) = 0, T_1(n) = T_1(n/2) + n^2$.
+        \item (2 points) $T_2(1) = 1, T_2(n) = T_2(n-1) + n$.
+        \item (2 points) $T_3(1) = 1, T_3(n) = 2T_3(n/3) + 5n^{\log_3 2}$.
+    \end{itemize}
+\end{question}
+
+\begin{solution}
+    Solutions to the above.
+    \begin{itemize}
+        \item $\Theta(n^2)$ - root-heavy case of Master Theorem.
+        \item $\Theta(n^2)$ - observe that this is a recursive formula for $T_2(n) = \sum_{i=1}^n i = \frac{n(n+1)}{2}$.
+        \item $\Theta(n^{\log_3 2} \log n)$ - balanced case of Master Theorem.
+    \end{itemize}
+\end{solution}
+
+\section{Exam 1}
+
+\begin{question}
+    Suppose a server must process $n$ requests. Request $i$ takes $p_i$ minutes
+to process, and the server can process only one request at a time. All requests
+are available at time $0$, and the requests may be processed in any order.
+
+The \textit{waiting time} of a request is the amount of time from time $0$
+until the server begins processing that request. Your goal is to minimize the
+\textbf{total waiting time} of all requests.
+
+\begin{enumerate}
+	
+	\item[(a)] \textbf{(4 points)} Show that the following greedy strategy
+	\textbf{does not} always produce an optimal solution. Provide a specific
+	instance where it fails.
+	
+	\textbf{Strategy A:} From the remaining unprocessed requests, process the
+	request with the longest processing time first. Repeat until all requests
+	have been processed.
+	
+	\item[(b)] \textbf{(10 points)} Prove that the following greedy strategy
+	\textbf{does} produce an optimal solution using an exchange argument.
+	
+	\textbf{Strategy B:} From the remaining unprocessed requests, process the
+	request with the shortest processing time first. Repeat until all requests
+	have been processed.	
+\end{enumerate}
+\end{question}
+
+\section{Poomslay Final Exam Fall 2026}
+
+\begin{question}
+    When 
+\end{question}
+
+\end{document}

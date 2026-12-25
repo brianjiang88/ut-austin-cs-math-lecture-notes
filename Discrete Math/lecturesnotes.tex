@@ -1,0 +1,123 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \CourseName}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Lecture 1}
+\subsection{Closed Sets and Closure}
+
+\begin{definition}[Closed Set]
+  $F \subseteq X$ is \textbf{closed} if $X \setminus F \in \mathcal{T}$.
+\end{definition}
+
+\begin{theorem}[Closure Characterization]
+  \label{thm:closure}
+  The closure of $A \subseteq X$ is
+  \[
+    \overline{A} = \bigcap\bigl\{\, F \supseteq A \mid F \text{ closed}\,\bigr\}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  An arbitrary intersection of closed sets is closed, so the right-hand side
+  is closed and contains $A$. Any closed set containing $A$ appears in the
+  intersection, making it the smallest such set --- i.e.\ $\overline{A}$.
+\end{proof}
+
+\begin{corollary}
+  $A$ is closed if and only if $A = \overline{A}$.
+\end{corollary}
+
+% ============================================================
+\section{Notes \& To-Do}
+% ============================================================
+
+\begin{itemize}
+  \item \textbf{Review:} Subspace topology (textbook \S 2.3).
+  \item \textbf{Next lecture:} Compactness and the Heine--Borel theorem.
+  \item \textbf{Open question:} Is every metrizable space normal?
+\end{itemize}
+
+% ── References ──────────────────────────────────────────────
+\bigskip\rule{\linewidth}{0.4pt}
+
+\begin{thebibliography}{9}
+  \bibitem{munkres}
+    J.~R.~Munkres, \textit{Topology}, 2nd ed., Prentice Hall, 2000.
+  \bibitem{hatcher}
+    A.~Hatcher, \textit{Algebraic Topology}, Cambridge University Press, 2002.
+\end{thebibliography}
+
+\end{document}

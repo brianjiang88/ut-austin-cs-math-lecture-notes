@@ -1,0 +1,254 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Math Commands ———————————————————————————————————————————
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Algorithms and Complexity}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Stable Marriage}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Stable Marriage Problem}
+
+We formally define the stable marriage problem in this section. Let $n \in \N$, and let $M$ be a set of $n$ men, and $W$ be a set of $n$ women, both indexed $M = \{m_1, \dots, m_n\}$ and $W = \{w_1, \dots, w_n\}$. 
+
+\begin{definition}[Permutation, Preferences]
+    Let $[n] = \{1, 2, \dots, n\}$. A permutation is a bijection $\sigma: [n] \rightarrow [n]$. For any $m \in M$, there exists a unique permutation $\sigma_m: [n] \rightarrow [n]$ such that if $i, j \in [n]$ and $i < j$, then $m$ prefers $w_{\sigma_m(i)}$ to $w_{\sigma_m(j)}$. Similarly, for any $w \in W$, there exists a unique permutation $\sigma_w:[n] \rightarrow [n]$ such that if $i, j \in [n]$ and $i < j$, then $w$ prefers $m_{\sigma_w(i)}$ to $m_{\sigma_w(j)}$.
+\end{definition}
+
+It's clear here that listing out $w_{\sigma_m(1)}, w_{\sigma_m(2)}, \dots, w_{\sigma_m(n)}$ gives a preference list for $m$, starting from most preferred to least preferred.
+
+\begin{definition}[Pair]
+    In the stable marriage problem, a pair is simply any element in $(m, w) \in M \times W$. Conventionally, we put the man in the first element and the woman in the second. The problem is identical if posed the other way.
+\end{definition}
+
+\begin{definition}[Matching]
+    A matching in a stable marriage problem is a set $S \subset M \times W$ of $n$ elements, where each $m \in M$ appears in exactly one pair of $S$, and each $w \in W$ appears in exactly one pair of $S$. For $(m, w) \in S$, we say that $m$ and $w$ are matched to each other.
+\end{definition}
+
+\begin{definition}[Unstable Pair]
+    Let $S \subset M \times W$ be a matching, and let $(m, w) \in (M \times W) \setminus S$. By definition of a matching, let $(m, w'), (m', w) \in S$. The pair $(m, w)$ is said to be unstable if $m$ prefers $w$ to $w'$, and $w$ prefers $m$ to $m'$.
+\end{definition}
+
+\begin{definition}[Unstable/Stable Matching]
+    A matching $S \subset M \times W$ is an unstable matching if there exists an unstable pair. Conversely, if there does not exist an unstable pair, then $S$ is a stable matching.
+\end{definition}
+
+Intuitively, it would mean that both $m$ and $w$ are willing to be unfaithful and leave for someone else should they be paired in a matching.
+
+Now that we have these definitions, the stable matching problem is posed as follows: given a set of $n$ men, $M$, and a set of $n$ women, $W$, compute a stable matching $S$, or return a failure mode if no stable matching exists.
+
+\section{Gale-Shapley Algorithm}
+The Gale-Shapley Algorithm (proposed by David Gale and Lloyd Shapley in 1962) solves the stable marriage problem. It takes as input $M, W$ and the preference lists of each individual. There are many ways in practice to specify this input. For example, we can provide two matrices: one which stacks the preference lists of the men, and one which stacks the preference lists of the women. However, when writing algorithms formally, we often stay at a relatively high-level of abstraction. The pseudocode for the Gale-Shapley algorithm, $\mathsf{GS}$, is presented below.
+
+\begin{algorithm}[H]
+    \caption{Gale-Shapley Algorithm for Stable Marriage Problem}
+    \begin{algorithmic}[Algorithm 1]
+        \Function{$\mathsf{GS}$}{$n$, $M$, $W$, $\{\sigma_{m_i}\}_{i=1}^n$, $\{\sigma_{w_i}\}_{i=1}^n$}
+            \State $S \gets \emptyset$
+            \While{$\exists m \in M, \forall (m', w) \in S, m \neq m'$} \Comment{i.e. there exists an unmatched man}
+                \State $m$ proposes to the most preferred woman $w$ on his preference list to whom he has not already proposed to
+                \If{$w$ if not matched}
+                    \State $S \gets S \cup \{(m, w)\}$
+                \ElsIf{$w$ prefers $m$ to her current match, $m'$}
+                    \State $S \gets S \setminus \{(m', w)\}$
+                    \State $S \gets S \cup \{(m, w)\}$
+                \EndIf
+            \EndWhile
+            \State $\mathbf{return}$ $S$
+        \EndFunction
+    \end{algorithmic}
+\end{algorithm}
+
+We would now like to prove that $\mathsf{GS}$ is correct. To reiterate, this means that $\mathsf{GS}$ must compute a stable matching, or correctly report that no such matching exists. To do so, we first establish a weaker claim. 
+
+\begin{lemma}
+    The Gale-Shapley Algorithm $(\mathsf{GS})$ is guaranteed to compute a matching.
+\end{lemma}
+
+\begin{proof}
+    We will prove this by proving an equivalent loop invariant.
+
+    Let $c_m(k)$ be the number of men matched after $k$ loop iterations, and $c_w(k)$ be the number of women matched after $k$ loop iterations. It suffices to show that $c_m(k) = c_w(k)$ for all $k$ throughout the execution of the algorithm. Indeed, at initialization ($k=0$), $c_m(0) = c_w(0) = 0$. Now, assume at some iteration $k$ in the while loop, that $c_m(k) = c_w(k)$. Then, in the $k+1$th iteration, in the if clause, we have $c_m(k+1) \gets c_m(k)+ 1$ and $c_w(k+1) \gets c_w(k) + 1$. In the else if clause, $w$ is already matched and gets rematched, so the number of matched women doesn't change: $c_w(k+1) \gets c_w(k)$. For the men, we have that $m'$ is no longer matched, but $m$ is now matched, so the number of matched men also doesn't change: $c_m(k+1) \gets c_m(k)$. Finally, we need to show that the algorithm terminates, i.e., at some point, all of the men will be matched (note that this is the escape condition for the while loop). Assume by contradiction the loop does not terminate. Then, there exists a man $m'$ that is unmatched, so $c_m(k) < n$. But since we showed that $c_m(k) = c_w(k)$ for any loop iteration, we also have $c_w(k) < n$, so there exists an unmatched woman $w'$. Moreover, it must be the case that $m'$ has not yet proposed to $w'$, since $w'$ would have been matched. Then, $m'$ will continue down his proposal list and either match with another woman he prefers over $w'$, or he will match with $w'$, contradicting that $m'$ is unmatched. This completes the proof.
+\end{proof}
+
+\begin{theorem}[Correctness of $\mathsf{GS}$]
+    The Gale-Shapley Algorithm $(\mathsf{GS})$ is guaranteed to compute a stable matching.
+\end{theorem}
+
+\begin{proof}
+    From the lemma above, we know that $\mathsf{GS}$ produces a matching, so it remains to show that this matching is stable (that is, there does not exist an unstable pair). Assume by contradiction there exists an unstable pair in the matching, call it $(m, w)$. Thus, in the matching there must be pairs $(m, w')$ and $(m', w)$ such that $m$ prefers $w$ to $w'$ and $w$ prefers $m$ to $m'$. This means that in the execution of $\mathsf{GS}$, $m$ must have proposed to $w$ before $w'$, and since $(m, w)$ ended up not being matched, that means $w$ was already matched. However, $w$ could not have been matched with $m'$ since otherwise, the algorithm would've rematched $w$ with $m$. Thus, there must be some other man, $m''$, that $w$ prefers to $m$ and was subsequently matched with, giving $(m'', w)$ in the matching. But since $(m', w)$ was the final pair in the matching, this means $w$ must have left $m''$ for $m'$, but $w$'s preference list from highest to lowest $m'', m, m'$, so this is impossible. Thus, there can not exist an unstable pair, completing the proof.
+\end{proof}
+
+\begin{theorem}[Time Complexity of $\mathsf{GS}$]
+    The Gale-Shapley algorithm runs in linear-time with respect to the size of the input.
+\end{theorem}
+
+\begin{proof}
+    We first establish what the size of the input is. Since each man and woman has a preference list of size $n$, we have an input size which is $\Theta(n^2)$ (quadratic in the size of the input).
+
+    Thus, it remains to show that Gale-Shapley runs in $\Theta(n^2)$ time. Indeed, we observe that each man makes at most $n$ proposals by going down his preference list. The operations that occur within the while loop can be run in constant time (the rematching for example, can be collapsed into a single reassignment operation). Since there are $n$ men, the number of while loop iterations is bounded above by $n^2$. The size of the output is $\Theta(n)$, so it takes at least that much time to return it, and the initialization step is also $O(n)$. Thus, the runtime is dominated by the while loop, so the resulting time complexity is $\Theta(n^2)$ (again, linear in the size of the input).
+\end{proof}
+
+\begin{remark}
+    This idea of analyzing time complexity ``with respect to the size of the input'' instead of a parameter (in this case, $n$), is an important nuance to keep in mind.
+\end{remark}
+
+\begin{corollary}
+    Every instance of the Stable Marriage problem admits a stable matching. Equivalently, no instance of the Stable Marriage problem has no solution.
+\end{corollary}
+
+\section{Other Properties of Gale-Shapley}
+
+We have established that given our current constraints, the Gale-Shapley algorithm provides a ``good'' solution. We're happy that no infidelity will occur (of course, that is if people actually act according to these constraints, which isn't at all the truth). That being said, we might intuitively think that this algorithm seems to heavily favor the men, since they are the ones doing the proposing. Furthermore, the earlier men who propose seem to get their most preferred woman, whereas the women have much less say in this procedure. In this section, we will define some properties and show that the Gale-Shapley algorithm satisfies these properties.
+
+We first show that there exist instances of the Stable Marriage problem which have exponentially many stable matchings.
+
+\begin{lemma}
+    There exists an instance of the Stable Marriage problem with $n = 2$ that has 2 stable matchings.
+\end{lemma}
+
+\begin{proof}
+    Let $M = \{m_1, m_2\}$ and $W = \{w_1, w_2\}$, and let the following be the preference lists of $m_1, m_2, w_1, w_2$, in order of most preferred to least preferred: \begin{align*}
+        & m_1: w_1, w_2, \\
+        & m_2: w_2, w_1, \\
+        & w_1: m_2, m_1, \\
+        & w_2: m_1, m_2.
+    \end{align*} Then, the matching $S_1 = \{(m_1, w_1), (m_2, w_2)\}$ is a stable matching, and $S_2 = \{(m_1, w_2), (m_2, w_1)\}$ is also a stable matching.
+\end{proof}
+
+\begin{theorem}[Exponentially Many Stable Matchings]
+    Let $m \in \N$. There exists an instance of the Stable Marriage problem with $n = 2m$ that has at least $2^m$ stable matchings.
+\end{theorem}
+
+\begin{proof}
+    Construct $m$ ``isomorphic'' (think of this as structurally equivalent) instances of $n = 2$ Stable Marriage problems of the form in the proof for the previous lemma. Thus, each instance $i$ has two stable matchings: $S_{1,i}, S_{2,i}$. There are $2^m$ ways to choose one stable matching from each $2$-instance, and take their union to obtain a stable matching of a $2m$-instance of the Stable Marriage problem.
+\end{proof}
+
+\begin{definition}[$m$-optimality, Man-Optimality]
+    For any instance of the Stable Marriage problem, let $\mathcal S$ be the collection of all stable matchings for this instance. For some man $m \in M$, a stable matching $S \in \mathcal S$ is $m$-optimal if for all $S' \in \mathcal S$, $m$ either prefers the woman he is matched with in $S$ over the woman he is matched with in $S'$, or $m$ is matched with the same woman in both $S$ and $S'$. We say that $S$ is man-optimal if for all $m \in M$, $S$ is $m$-optimal.
+\end{definition}
+
+\begin{theorem}[Man-Optimality of $\mathsf{GS}$]
+    The Gale-Shapley algorithm is guaranteed to produce a man-optimal stable matching.
+\end{theorem}
+
+\begin{proof}
+    Fix any instance of the Stable Marriage problem. Assume that the matching $S$ given by $\mathsf{GS}$ is not man-optimal. Let $(m, w) \in S$. Then, there exists another stable matching $S'$ such that $(m, w') \in S'$ and $m$ prefers $w'$ to $w$. Since $m$ prefers $w'$ to $w$, then in the execution of $\mathsf{GS}$, $m$ must have proposed to $w'$ before he proposed to $w$.
+
+    If $w'$ accepted $m$'s proposal in $\mathsf{GS}$, then $w'$ must have ultimately rematched with some other man $m'$, since the final matching in $S$ contains $(m, w)$. This means that $w'$ prefers $m'$ to $m$, and $(m', w') \in S$. Now, in $S'$, $m'$ is matched with some woman $w'' \neq w'$. It must be that $m'$ prefers $w''$ to $w'$, otherwise, $(m', w')$ would be an unstable pair in $S'$. Thus, in the execution of $\mathsf{GS}$, $m'$ proposed to $w''$ before $w'$.
+
+    Repeating this, we can always find another man who who prefers their match in $S'$ compared to $S$. But this is impossible, since there are only a finite number of men and women. 
+\end{proof}
+
+\begin{theorem}[Uniqueness of the Man-Optimal Stable Matching]
+    For any instance of the Stable Marriage problem, there exists a unique man-optimal stable matching.
+\end{theorem}
+
+\begin{proof}
+    Let $S_1, S_2$ both be man-optimal stable matchings. Then, for all $m \in M$, $m$ prefers his match in $S_1$ to his match $S_2$, or his match is the same in $S_1$ and $S_2$. Likewise, $m$ prefers his match in $S_2$ to his match in $S_1$, or his match is the same in both. To satisfy both conditions, it must be that $m$ is matched to the same woman in both $S_1$ and $S_2$, and since this holds for all $m \in M$, the matchings $S_1$ and $S_2$ are equal, completing the proof.
+\end{proof}
+
+\begin{remark}
+    Observe that $\mathsf{GS}$, by nature, is non-deterministic in its execution. That is, if you ``unroll'' the steps of the execution on the same instance, the steps may not look the same and/or be placed in the same order (for example, the while loop might choose $m_1$ to propose before $m_2$, or $m_2$ to propose before $m_1$). However, from the last two theorems, we can deduce that since $\mathsf{GS}$ produces a man-optimal stable matching, and the man-optimal stable matching of any Stable Marriage instance is unique, the output of $\mathsf{GS}$ for a given instance is deterministic (it will always produce the same result, no matter how the algorithm executes). An algorithm with this property of possibly having multiple valid executions while always producing the same result every time is called a confluent algorithm.
+\end{remark}
+
+\section{Takeaways}
+
+\begin{itemize}
+    \item Often, the workflow for solving a particular computational problem is to determine if a solution even exists to it. This is usually done by mathematical proof. After this is done, usually the next problem we tackle is to find an efficient algorithm that can compute such a solution. The Gale-Shapley algorithm is an interesting case study of where the algorithm came before the proof (or in other words, the algorithm \textit{was} the proof).
+    \item In one of the lemmas, we saw the power of identifying and proving a loop invariant using induction.
+    \item The Stable Marriage problem is a good example of a non-trivial problem with a non-trivial solution. That is, it's not at first glance obvious why the Gale-Shapley algorithm works. Before analyzing the algorithm we didn't even know whether every instance of the problem had a valid solution! Thus, there is \textit{value} to using mathematical proofs in algorithm analysis, so that we can guarantee correctness, provide time complexity guarantees, and discover other properties of the algorithms.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,354 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% Symbol Shorthands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\text{lcm}}
+\newcommand{\ord}{\text{ord}}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 13: Number Theory VI}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Orders}
+In this section, we will provide some background on orders of numbers modulo $n$, which will give us insight on how numbers behave modulo $n$ when taking powers. We give some exposition to a theorem that allows us to claim that the notion of order is meaningful.
+
+\begin{lemma} \label{lem:1}
+    Let $a, n \in \N$ be coprime. Then for any $j \in \N$, $a^j$ and $n$ are coprime.
+\end{lemma}
+
+\begin{proof}
+    We induct on $j$. For $j = 1$, the theorem holds by assumption. Then, for any $k \in \N$, if $\gcd(a^k, n) = 1$, and by assumption we have $\gcd(a, n) = 1$, we have by Lecture 10, Lemma 2.10, that $\gcd(a^ka, n) = \gcd(a^{k+1}, n) = 1$, so the theorem holds.
+\end{proof}
+
+\begin{lemma} \label{lem:2}
+    Let $a, b \in \Z$ and $n \in \N$. If $\gcd(a, n) = 1$ and $a \equiv b$ (mod $n$), then $\gcd(b, n) = 1$.
+\end{lemma}
+
+\begin{proof} 
+    Applying one step of the Euclidean algorithm on both $a, n$ and $b, n$, we have \begin{align*}
+        a = nq_1 + r, \text{ } b = nq_2 + r,
+    \end{align*} where the remainder terms are the same since $a \equiv b$ (mod $n$). Thus, \begin{align*}
+        1 = \gcd(a, n) = \gcd(n, r) = \gcd(b, r),
+    \end{align*} proving the claim.
+\end{proof}
+
+\begin{lemma} \label{lem:3}
+    There exist natural numbers $i, j$, where $i \neq j$, such that $a^i \equiv a^j$ (mod $n$).
+\end{lemma}
+
+\begin{proof}
+    Consider the numbers $a, a^2, \dots, a^{n+1}$. Notably each of these are congruent to some element of the CCRS of $n$, which contains $n$ elements, so by the pigeonhole principle, at least two of these must be congruent to the same element in the CCRS of $n$. By transitivity, they are congruent to each other.
+\end{proof}
+
+The following theorem ties in previous lemmas nicely and gives us the motivation for defining orders.
+\begin{theorem} \label{thrm:1}
+    Let $a, n \in \N$ be coprime. Then, there exists $k \in \N$ such that $a^k \equiv 1$ (mod $n$).
+\end{theorem}
+
+\begin{proof}
+    By Lemma \ref{lem:3}, there exist natural numbers $i, j$ where $i \neq j$ such that $a^i \equiv a^j$ (mod $n$). WLOG, let $i < j \implies j - i \in \N$. By Lemma \ref{lem:1}, $\gcd(a^i, n) = \gcd(a^j, n) = \gcd(a^{j-i}, 1)= 1$. By congruence, we have $n \mid a^j - a^i \implies n \mid a^{i}(a^{j-i} - 1)$, and since $\gcd(a^i, n) = 1$, we have $n \mid a^{j-i} - 1 \implies a^{j-i} \equiv 1$ (mod $n$), proving the claim.
+\end{proof}
+
+\begin{remark}
+    Notably, the theorem is saying that it makes sense to claim that if $a$ and $n$ are relatively prime, then at some point when you keep taking powers, you will reach a power $k$ such that $a^k \equiv 1$ (mod $n$).
+\end{remark}
+
+\begin{definition}
+    Let $a, n \in \N$ be coprime. We say that a natural number $k$ is the \textit{order of $a$ modulo $n$} if $k$ is the smallest natural number such that $a^k \equiv 1 \pmod n$. We denote this by $k = \ord_n(a)$.
+\end{definition}
+
+\begin{example}
+    Compute $\ord_7(2)$.
+\end{example}
+
+\begin{solution}
+    $\ord_7(2) = 3$, and we verify this by showing that $2^3 \equiv 1 \pmod 7$ and this is not the case for powers of 1 and 2.
+\end{solution}
+
+\begin{corollary} \label{corr:1}
+    Let $a, n \in \N$ be coprime, and let $k = \ord_n(a)$. Then, for all $0\leq i, j < k$, where $i \neq j$, $a^i \not\equiv a^j \pmod n$.
+\end{corollary}
+
+\begin{proof}
+    Assume by contradiction there exist $i, j < k$ and $i \neq j$ such that $a^{i} \equiv a^j \pmod n$. WLOG, let $i < j \implies j - i \in \N$. Following the proof in \ref{thrm:1}, it follows that $a^{j - i} \equiv 1$ (mod $n$), and clearly $j - i < k$, violating the minimality of order.
+\end{proof}
+
+\section{Fermat's Little Theorem and Euler's Theorem}
+
+In this section, we will analyze some implications of the definition of order, and build up to some of the most famous theorems of Number Theory: Fermat's Little Theorem and Euler's Theorem.
+
+\begin{lemma} \label{lem:5}
+    Let $a, n, m \in \N$, where $a$ and $n$ are coprime, and let $k = \ord_a(n)$. Then, $a^m \equiv a^i \pmod n$ for a unique $i \in \{0, 1, 2, \dots, k - 1\}$.
+\end{lemma}
+
+\begin{proof}
+    By the division algorithm, $m = kq + r$ for some unique $r \in \{0, 1, 2, \dots, k - 1\}$. Then, we have \begin{align*}
+        & a^m = a^{kq + r} = a^{kq}a^r = (a^k)^q\\
+        \implies& (a^{k})^qa^r \equiv a^r \pmod n,
+    \end{align*} where we apply exponent rules and the definition of order on $(a^{k})^q$, and the result follows by closure of multiplication.
+\end{proof}
+
+The following is an important theorem, which essentially says that any power of $a$ is congruent to 1 modulo $n$ if and only if it is a multiple of the order.
+
+\begin{theorem} \label{thrm:2}
+    Let $a, n, m \in \N$ where $a, n$ are coprime, and let $k = \ord_a(n)$. Then, $a^m \equiv 1$ (mod $n$) if and only if $k \mid m$.
+\end{theorem}
+
+\begin{proof}
+    This follows immediately from following the proof of Lemma \ref{lem:5}, and observing that the unique $i$ obtained is 0.
+\end{proof}
+
+\begin{remark}
+    This is a core idea in cyclic multiplicative groups in abstract algebra (more precisely, group theory), and in the next part of these notes we will discover more interesting ideas that are central to group theory.
+\end{remark}
+
+We now provide some key ideas that will help build us up to Fermat's Little Theorem.
+
+\begin{lemma} \label{lem:6}
+    Let $a, n \in \N$ be coprime and let $k = \ord_n(a)$. Then, $k < n$.
+\end{lemma}
+
+\begin{proof}
+    Assume by contradiction $k \geq n$. By Corollary \ref{corr:1}, we have $a^0, a^1, \dots, a^{k-1}$ are pairwise incongruent. Furthermore, by the CCRS modulo $n$, we have that each of these numbers are congruent to one element in the CCRS modulo $n$. Note that the CCRS modulo $n$ has $n$ elements, but $k > n$ gives us that at least $n + 1$ pairwise incongruent elements modulo $n$, which is impossible by the pigeonhole principle, so it remains to show the contradiction for $k = n$. But because each CCRS element, including 1, corresponds to one of $a^0, a^1, \dots, a^{n-1}$, there exists $i < k$ such that $a^{i} \equiv 1$ (mod $n$), violating minimality of order $k$.
+\end{proof}
+
+\begin{lemma} \label{lem:7}
+    Let $a$ be a natural number and $p$ be a prime number, and let $a$ and $p$ be coprime. Then, $\{a, 2a, \dots, (p-1)a, pa\}$ is a complete residue system modulo $p$.
+\end{lemma}
+
+\begin{proof}
+    We first observe that the above set has $p$ elements. Thus, it suffices to show that no two elements are congruent. Assume by contradiction there exist $i \neq j$ such that $ia \equiv ja$ (mod $p$). Since $\gcd(a, p) = 1$, by Corollary 2.8, Lecture 10, we have $i \equiv j$ (mod $p$), which isn't possible since $-p < j - i < p$, and $j - i \neq 0$.
+\end{proof}
+ 
+\begin{lemma} \label{lem:8}
+    Let $a$ be a natural number and $p$ be prime, where $a$ and $p$ are coprime. Then, \begin{align*}
+        1 \cdot 2 \cdot \ldots \cdot (p-1) \equiv a \cdot 2a \cdot \ldots \cdot (p-1)a \pmod p.
+    \end{align*}
+\end{lemma}
+
+\begin{proof}
+    This follows immediately by observing that the CCRS modulo $p$ bijects with the CRS modulo $p$ specified in Lemma \ref{lem:7} (where pairs follow by congruence), and by closure of multiplication for congruence.
+\end{proof}
+
+Now that we have some basic machinery regarding orders and residue systems, we can now prove the following major theorem.
+
+\begin{theorem}[Fermat's Little Theorem, Version 1] 
+    Let $a$ be a natural number and $p$ be a prime number, with $a, p$ coprime. Then, \begin{align*}
+        a^{p-1} \equiv 1 \pmod p.
+    \end{align*} 
+\end{theorem}
+
+\begin{proof}
+    This follows immediately from Lemma \ref{lem:8} and Corollary 2.8, Lecture 10, since we have that $\gcd(a^{p-1}, p) = 1$ by Lemma \ref{lem:1}. 
+\end{proof}
+
+We also have the following equivalent version of Fermat's Little Theorem.
+
+\begin{theorem}[Fermat's Little Theorem, Version 2]
+    Let $a$ be a natural number and $p$ be a prime number. Then, \begin{align*}
+        a^p \equiv a \pmod p.
+    \end{align*}
+\end{theorem}
+
+\begin{remark}
+    Note that the condition here no longer requires $a$ and $p$ to be coprime. Depending on application, one version of Fermat's Little Theorem may be more useful than the other.
+\end{remark}
+
+\begin{proof}
+    We can split into two cases. Case 1: $a, p$ are coprime. This follows immediately from Fermat's Little Theorem Version 1 and closure of multiplication for congruence. Case 2: $p \mid a$. Then, \begin{align*}
+        a^p - a = a(a^{p-1} - 1) = kp(a^{p-1} - 1) \implies p \mid a^p - a,
+    \end{align*} where $k$ is an integer by divisibility.
+\end{proof}
+
+\begin{corollary} \label{corr:2}
+    Let $a$ be a natural number and $p$ be a prime number, with $a, p$ coprime. Then, $\ord_p(a) \mid p - 1$.
+\end{corollary}
+
+\begin{proof}
+    This follows immediately by applying Theorem \ref{thrm:2}.
+\end{proof}
+
+A natural next question to ask is what happens when the modulus is not prime. This brings us to our next definition.
+
+\begin{definition}[Euler's Totient Function]
+    The following function, $\varphi: \N \rightarrow \N$, maps a natural number $n$ to the number of natural numbers less than or equal to $n$ that $n$ is relatively prime with, and is called \textit{Euler's Totient Function}. More formally, \begin{align*}
+        & \varphi: \N \rightarrow \N, \\
+        & \varphi(n) = |A|, A := \{m \in \N \mid m \leq n, \gcd(m, n) = 1\}.
+    \end{align*}
+\end{definition}
+
+Euler's Totient Function has many properties, but for the purpose of this lecture, we will only analyze it in the context of Euler's Theorem, which one can think of as a ``generalization'' of Fermat's Little Theorem.
+
+\begin{lemma} \label{lem:9}
+    Let $n$ be a natural number, and let $x_1, x_2, \dots, x_{\varphi(n)}$ be the natural numbers less than or equal to $n$ that are relatively prime with $n$. Let $a$ be a natural number coprime with $n$. Then, $ax_i \not\equiv ax_j \pmod n$ for all $1 \leq i, j \leq \varphi(n)$ and $i \neq j$.
+\end{lemma}
+
+\begin{proof}
+     We present a rough sketch, since the proof is very similar to the proof for Lemma \ref{lem:7}. Assume by contradiction we have $ax_i \equiv ax_j \pmod n$. Then, $x_i \equiv x_j \pmod n$, a contradiction.
+\end{proof}
+
+\begin{lemma} \label{lem:10}
+    Consider the setting of Lemma \ref{lem:9}. Then, \begin{align*}
+        ax_1 \cdot ax_2 \cdot \ldots \cdot ax_{\varphi(n)} \equiv x_1 \cdot x_2 \cdot \ldots \cdot x_{\varphi(n)} \pmod n.
+    \end{align*}
+\end{lemma}
+
+\begin{proof}
+    First, observe that $\gcd(ax_i, n) = 1$ for all $i \in \{1, \dots, \varphi(n)\}$ by Lemma 2.10, Lecture 10. Thus, every $ax_i$ is congruent to some $x_j$ modulo $n$ by applying the definition of CCRS modulo $n$. It follows that $\{x_1, \dots, x_{\varphi(n)}\}$ and $\{ax_1,  \dots, ax_{\varphi(n)}\}$ biject under the mapping $f(x) = y \iff x \equiv y$ (mod $n$). Injection following immediately from Lemma \ref{lem:9}, and since the sets are the same cardinality, bijection follows.
+\end{proof}
+
+\begin{theorem}[Euler's Theorem]
+    Let $a$ and $n$ be coprime natural numbers. Then, \begin{align*}
+        a^{\varphi(n)} \equiv 1 \pmod n.
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    This follows immediately from Lemma \ref{lem:10}, Lemma \ref{lem:1}, and Corollary 2.8, Lecture 10. (Similar to Fermat's Little Theorem).
+\end{proof}
+
+\begin{remark}
+    Fermat's Little Theorem is a corollary of Euler's Theorem. When $n$ is a prime number, every natural number less than $n$ is relatively prime to it, so we have $\varphi(n) = n - 1$.
+\end{remark}
+
+\begin{remark}
+    One way to interpret the main technical step of the proof for Lemma \ref{lem:10} is that the set $\{x_1, x_2, \dots, x_{\varphi(n)}\}$ is closed under multiplication. This is a the core idea behind the multiplicative group of relatively prime numbers w.r.t $n$ in group theory.
+\end{remark}
+
+\section{Wilson's Theorem}
+As we build up to Wilson's Theorem, we introduce a definition that will help us in our quest to prove Wilson's Theorem, as well as provide more insight for how to think about congruence.
+
+\begin{theorem} [Existence and Uniqueness of Multiplicative Inverses]
+    Let $p$ be a prime number and let $a$ be a natural number less than $p$. Then, there exists a unique natural number $b$ less than $p$ such that $ab \equiv 1$ (mod $p$).
+\end{theorem}
+
+\begin{proof}
+    This follows from Lemma \ref{lem:7} and the fact that CRSes biject with the CCRS (which shows both existence and uniqueness).
+\end{proof}
+
+Now that we're convinced that such a number with these properties exist, we can provide a corresponding definition.
+\begin{definition}[Multiplicative Inverse]
+    Let $p$ be prime, and let $a, b \in \N$ be less than $p$ such that $ab \equiv 1$ (mod $p$). Then, $a$ and $b$ are said to be \textit{multiplicative inverses} of each other modulo $p$. We often denote $b := a^{-1}$ (and similarly, $a := b^{-1}$). Note that by the previous theorem, inverses are unique.
+\end{definition}
+
+\begin{lemma} \label{lem:12}
+    Let $p$ be prime and let $a$ and $b$ be inverses of each other modulo $p$, and assume $1 < a, b < p - 1$. Then, $a \neq b$.
+\end{lemma}
+
+\begin{remark}
+    This lemma is saying that besides $1$ and $p - 1$, no number is its own inverse.
+\end{remark}
+
+\begin{proof}
+    Assume by contradiction $1 < a < p - 1$ is its own inverse. Thus, $a^2 \equiv 1 \pmod p$, and by divisibility, we have $p \mid a^2 - 1 \implies p \mid (a - 1)(a + 1)$. Then, $p \mid (a - 1)$ or $p \mid (a + 1)$, but $a - 1 > 0$ and $a - 1 < p$, a contradiction. 
+\end{proof}
+
+\begin{theorem}[Wilson's Theorem]
+    Let $n$ be a natural number. Then, $n$ is prime if and only if $(n - 1)! \equiv -1$ (mod $n$).
+\end{theorem}
+
+\begin{proof}
+    ($\impliedby$) We start with this direction since it's a review of a proof we have already done. Assume by contradiction $n$ is composite, so there exists a number $1 < b < n$ such that $b \mid n$. Now, recall that $\gcd((n - 1)! + 1, (n - 1)!) = 1 \implies i \nmid (n - 1)! + 1$ for all $i \in \{2, 3, \dots, n-1\}$. Notably, since $1 < b < n$, we have $b \nmid (n - 1)! + 1$. But by our assumption, applying the definition of congruence we have $n \mid (n - 1)! + 1$. By transitivity, $b \mid (n - 1)! + 1$, a contradiction.
+
+    ($\implies$) Let $n$ be prime. Then, $(n - 1)! = (n-1)(n-2) \dots (2)$. By Lemma \ref{lem:12}, we have that inverses come in pairs for $2, 3, \dots, n-2$. By closure of multiplication, we have that $2 \cdot 3 \cdot \ldots (n-2) \equiv 1 \pmod n$. Also, $n - 1 \equiv -1 \pmod n$, so by multiplication, we have $(n-1)! \equiv -1 \pmod n$. 
+\end{proof}
+
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We begin our discussion of Graph Theory.
+  \item Specifically, we will define graphs and trees, and delve a little bit into graph algorithms.
+\end{itemize}
+
+\end{document}

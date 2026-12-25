@@ -1,0 +1,253 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{listings}
+\usepackage[backend=biber, style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    showstringspaces=false
+}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \CourseName}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Poomslay Fall 2026 Final: Computer Science Section}
+\renewcommand{\Author}{Brian Jiang}
+
+\makelecturetitle
+
+There are 7 questions. Question 6 has two parts, each worth 1 point. The rest of the questions are all worth 1 point. As a bonus point, for each question, indicate ``0'' if you believe that this question is irrelevant to a course I (Brian) have been a TA, or ``1'' if you believe that this question is relevant to a course I (Brian) have been a TA.
+
+\begin{question}[Kiki, do you love me?]
+    Kiki wants to create a document containing all color belt forms, Taegeuk 1 through 8, and their moves. Initially, he decided to type everything manually. However, he remembered from his computer literacy class that there are two keyboard shortcuts that will save him lots of time. Which of the following two answers correspond to this scenario? \begin{enumerate}
+        \item[(a)] Ctrl + C.
+        \item[(b)] Ctrl + L.
+        \item[(c)] Ctrl + O.
+        \item[(d)] Ctrl + V.
+        \item[(e)] Ctrl + E.
+    \end{enumerate}
+\end{question}
+
+\begin{question}[Troubleshooting 101] 
+Have you tried turning it off and on? There are exactly two answers. If you disagree from personal experience... that's quite alarming. \begin{enumerate}
+    \item[(a)] None of these answers are correct.
+    \item[(b)] At least one of the above are correct.
+    \item[(c)] At least one of the below are correct.
+    \item[(d)] Yes.
+    \item[(e)] All of the above are correct.
+\end{enumerate}
+\end{question}
+
+\begin{question}[DSA, Moons, and Polynomials]
+    Tyler's last name is Moon. At times, we may want to describe a moon crater's elevation map mathematically using a polynomial. Say that we want to evaluate a polynomial $p(x) = a_nx^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0$ at $x = c$. Which data structure and algorithm allows us to do this with $O(n)$ arithmetic operations and $O(1)$ extra space, where $n$ is the degree of $p$? \begin{enumerate}
+        \item[(a)] An array to store the coefficients in order of increasing degree; on iteration $i$ compute $c^i$ using $i$ multiplications.
+        \item[(b)] An max-heap to store the coefficients; on iteration $i$, remove the largest term and add them to a running result.
+        \item[(c)] An array to store the coefficients in order of increasing degree; on iteration $i$, compute $c^i$ using the squaring trick by recursively solving $c^{i/2}$, and computing $c^i = c^{i/2} \cdot c^{i/2}$.
+        \item[(d)] An min-heap to store the coefficients; on iteration $i$, multiply a running result by $c$ and add the next removed coefficient.
+        \item[(e)] An array to store the coefficients in order of decreasing degree; on iteration $i$, multiply a running result by $c$ and add the next coefficient $a_{n-i-1}$.
+    \end{enumerate}
+\end{question}
+
+\begin{question}[Operating Systems: Threads and Race Conditions]
+    Aka, the bane of Brian's existence, and while it is impossible, he would like to never think about them. However, this is the CS section, and it would be irresponsible of me to not include one question about it. Thus, consider the following program, where we simulate Lilliana and Francesca counting Ilaria's cellos: 
+    \begin{lstlisting}
+    #include <pthread.h>
+    #include <stdio.h>
+    
+    int cellos = 0;
+    
+    void *count_cellos(void *arg) {
+        for (int i = 0; i < 100; i++) {
+            cellos++;
+        }
+        return NULL;
+    }
+    
+    int main(void) {
+        pthread_t lilliana, francesca;
+    
+        pthread_create(&lilliana, NULL, count_cellos, NULL);
+        pthread_create(&francesca, NULL, count_cellos, NULL);
+    
+        pthread_join(lilliana, NULL);
+        pthread_join(francesca, NULL);
+    
+        printf("Total cellos: %d\n", cellos);
+        return 0;
+    }
+    \end{lstlisting}
+    When we execute this program, the process creates two threads, Lilliana and Francesca, both of which are tasked to count 100 cellos by incrementing the global counter variable \texttt{cellos}. Thus, we expect the printed output to be \texttt{``Total cellos: 200''}. However, we got the output \texttt{``Total cellos: 197''}. Why did this happen? \begin{enumerate}
+        \item[(a)] The two threads execute \texttt{cellos++} concurrently, and their read-modify-write operations can overlap, so one increment overwrites another.
+        \item[(b)] \texttt{pthread\_join} runs the threads one after another, so the second thread begins before the first thread’s final counter value is saved.
+        \item[(c)] Because \texttt{cellos} is a global variable, each thread receives a separate cached copy; \texttt{pthread\_join} combines the two copies imperfectly.
+        \item[(d)] The operating system may interrupt a thread during its loop, causing it to skip some loop iterations.
+    \end{enumerate}
+\end{question}
+
+\begin{question}[Complexity Theory]
+    We define the \textsf{2-PARTITION} decision problem as follows: given a multiset of natural numbers $S = \{s_1, s_2, \dots, s_n\}$, decide if there exists a subset $V \subseteq S$ such that \begin{align*}
+        \sum_{s\in V} s = \sum_{s \in S \setminus V}s.
+    \end{align*} Next, we define the \textsf{KNAPSACK} decision problem as follows: given weight constraint $W \in \mathbb N$ and value objective $V \in \mathbb N$, and a set of items $I = \{1, 2, \dots, n\}$, where each item $i \in I$ has weight $w_i \in \mathbb N$ and value $v_i \in \mathbb N$, decide if there exists a subset of items $S \subseteq I$ such that \begin{align*}
+        \sum_{i \in S} w_i \leq W \text{, and } \sum_{i \in S} v_i \geq V.
+    \end{align*} It is known that \textsf{2-PARTITION} is NP-complete. Below is an incomplete reduction from \textsf{2-PARTITION} to \textsf{KNAPSACK}. Completing it will prove that \textsf{KNAPSACK} is NP-complete. For each box, possible answer choices are separated by the word ``or.'' Select the correct answer for each box. \begin{proof}
+        We provide the following reduction. Compute \begin{align*}
+            T := \sum_{s \in S} s.
+        \end{align*} If $T$ is odd, immediately decide \boxed{\text{YES or NO}}. Otherwise, construct the item set $I = \{1, 2, \dots, n\}$, where item $i$ has weight \begin{align*}
+            w_i := \boxed{s_i \text{ or } 1 \text{ or } 0 \text{ or } i},
+        \end{align*} and value \begin{align*}
+            v_i := \boxed{s_i \text{ or } 1 \text{ or } 0 \text{ or } i}.
+        \end{align*} Then, invoke a \textsf{KNAPSACK} oracle with the items set $I$ equipped with the corresponding item weights and values defined above, with the weight constraint $W := \boxed{T \text{ or } T/2 \text{ or } 2T}$, and the value objective $V := \boxed{T \text{ or } T/2 \text{ or } 2T}$. If \textsf{KNAPSACK} decides YES, we decide \boxed{\text{YES or NO}}. If \textsf{KNAPSACK} decides NO, we decide \boxed{\text{YES or NO}}. Since this is a polynomial-time reduction, it follows that \textsf{KNAPSACK} must be NP-complete.
+    \end{proof}
+\end{question}
+
+\begin{question}[Kiki is secretly Lucas; a Kiki sequel]
+    Fun fact: if you count the number of letters in Kiki's full name: Kiki Kjartan Knutson Ho Moon Pierson, you will get the numbers 4, 7, 7, 2, 4, 7. What's interesting about these numbers? They are Lucas numbers!
+
+    If you don't know what these numbers are, they are the terms of the Lucas sequence, which is very similar to the Fibonacci sequence. We define the Lucas sequence $\{L_n\}_{n \in \mathbb N}$ as the following recurrence: \begin{align*}
+        & L_1 := 2, L_2:= 1, \\
+        & L_n := L_{n-1} + L_{n-2}, n > 2.
+    \end{align*} Here are a few of the first Lucas numbers obtained by following this recurrence: \begin{align*}
+        2, 1, 3, 4, 7, 11, 18, 29, \dots
+    \end{align*}
+
+    Now, we are interested in computing the $n$th Lucas number, i.e., $L_n$. I claim that it is possible to do this using only $O(\log n)$ arithmetic operations.
+
+    \textbf{Part (A).} Observe that the following matrix-vector multiplication follows exactly from the recurrence definition of the Lucas numbers for $n > 2$, \begin{align*}
+        \begin{bmatrix}
+            L_{n} \\ L_{n-1}
+        \end{bmatrix} = \begin{bmatrix}
+            1 & 1 \\ 1 & 0
+        \end{bmatrix} \begin{bmatrix}
+            L_{n-1} \\ L_{n-2}
+        \end{bmatrix}.
+    \end{align*} I now claim that this implies that for all $n > 2$, \begin{align*}
+        \begin{bmatrix}
+            L_{n} \\ L_{n-1}
+        \end{bmatrix} = \begin{bmatrix}
+            1 & 1 \\ 1 & 0
+        \end{bmatrix}^{n-2} \begin{bmatrix}
+            L_{2} \\ L_{1}
+        \end{bmatrix}.
+    \end{align*} Which proof technique is best suited to show this result? \begin{enumerate}
+        \item[(a)] Contradiction.
+        \item[(b)] Trivial.
+        \item[(c)] Constructive.
+        \item[(d)] Induction.
+        \item[(e)] Direct.
+    \end{enumerate}
+
+    \textbf{Part (B)}. Let $T(n)$ denote the number of arithmetic operations required to compute $A^{n}$, where \begin{align*}
+        A = \begin{bmatrix}
+            1 & 1 \\ 1 & 0
+        \end{bmatrix}.
+    \end{align*} To obtain the $O(\log n)$ operations bound, we can employ the squaring trick. That is, we recursively compute $A^{n/2}$, and then compute $A^n = A^{n/2} A^{n/2}$. Which of the following divide-and-conquer recurrences best models $T(n)$? \begin{enumerate}
+        \item[(a)] $T(n) = T(n-2) + O(n)$.
+        \item[(b)] $T(n) = T(n/2) + O(1)$.
+        \item[(c)] $T(n) = T(\sqrt n) + O(1)$.
+        \item[(d)] $T(n) = T(n/2) + O(n^2)$.
+        \item[(e)] $T(n) = 2T(n-1) + O(n)$.
+    \end{enumerate}
+\end{question}
+
+\begin{question}[AI]
+One of the major advances in modern generative AI is the development of diffusion and score-based generative models. These models provide a way to generate samples from a complicated target distribution $p_1$, such as a distribution of natural images, from a simpler distribution $p_0$.
+
+A central object in score-based modeling is the score function:
+\begin{align*}
+    s(\mathbf x) := \nabla_{\mathbf x} \log p(\mathbf x).
+\end{align*} Note that the gradient here induces a vector field over the sample space which guides how the distribution should change over time (i.e. from $p_0$ to $p_1$). In practice, a neural net $f_\theta(\mathbf x, t) \approx s_t(\mathbf x)$ typically learns this vector field over time $t$.
+
+We consider a case where we do know $p_1$. Let $p_0 = \mathcal{N}(\mathbf{0}_d, \mathbf{I}_d)$ be our noise distribution and let $p_1 = \mathcal{N}(\mathbf{0}_d, \Sigma)$ be our target distribution, where $\Sigma \in \mathbb{S}^{d \times d}_{\succ 0}$. (Note, sampling $\mathbf x \sim p_0$ is computationally efficient).
+
+Suppose the probability-flow ODE has marginal distributions $p_t = \mathcal{N}(\mathbf{0}_d, \Sigma_t)$ for $t \in [0,1]$,
+where
+\begin{align*}
+    \Sigma_t = (1-\alpha_t)\Sigma + \alpha_t \mathbf{I}_d,
+\end{align*}
+with \(\alpha_0=1\) and \(\alpha_1=0\). What is the score function $s_t(\mathbf x) := \nabla_{\mathbf x} \log p_t(\mathbf x)$?
+
+Hint: The probability density function for a $d$-dimensional gaussian random vector with mean $\mathbf{0}_d$ and covariance $\Sigma \in \mathbb S^{d \times d}_{\succ 0}$ is \begin{align*}
+    f(\mathbf x) = \frac{1}{(2\pi)^{d/2} \sqrt{\det(\Sigma)}} \exp\left( -\frac{1}{2} \mathbf x^\intercal \Sigma^{-1} \mathbf x\right).
+\end{align*} \begin{enumerate}
+    \item[(a)] $s_t(\mathbf x) = -\Sigma_t^{-1} \mathbf x$.
+    \item[(b)] $s_t(\mathbf x) = -\Sigma_t \mathbf x$.
+    \item[(c)] $s_t(\mathbf x) = -\frac{\mathbf x}{\det(\Sigma_t)}$.
+    \item[(d)] $s_t(\mathbf x) = -\Sigma^{-1}\mathbf x$.
+    \item[(e)] $s_t(\mathbf x) = -\mathbf x^\intercal \Sigma_t \mathbf x$.
+\end{enumerate}
+
+\end{question}
+
+\begin{question}[Miscellaneous Section]
+    Give the name of the Chinese celebrity whom Brian has a man crush on. (Fill in the blank)
+\end{question}
+
+\printbibliography
+
+\end{document}

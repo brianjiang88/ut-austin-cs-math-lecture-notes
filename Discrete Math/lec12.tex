@@ -1,0 +1,318 @@
+% ============================================================
+%  LECTURE NOTES TEMPLATE  —  minimal
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cleveref}
+\usepackage{wasysym}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\Lecture}
+\fancyhead[R]{\small\itshape\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Symbol Shorthands
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\text{lcm}}
+
+% ── Section Styling ─────────────────────────────────────────
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+% ── Theorem Environments ────────────────────────────────────
+\newtheoremstyle{defstyle}
+  {}{}                          % space above/below
+  {}                            % body font (upright)
+  {}                            % indent
+  {\bfseries}                   % head font
+  {.}                           % punctuation after head
+  { }                           % space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\bfseries#3)}}
+  
+\theoremstyle{defstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{conjecture}{Conjecture}
+
+\newtheorem*{solution}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem*{note}{Note}
+
+
+% ── Metadata Commands ───────────────────────────────────────
+\newcommand{\CourseName}{Course Name}
+\newcommand{\Lecture}{Lecture}
+\newcommand{\Author}{Author}
+
+% ── Title Block ─────────────────────────────────────────────
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries \Lecture}\\[0.4em]
+    {\normalsize Author: \Author}
+  \end{center}
+  \rule{\linewidth}{0.4pt}
+  \vspace{0.5em}
+}
+
+% ============================================================
+%  DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+
+% ── Fill in your details ────────────────────────────────────
+\renewcommand{\CourseName}{Discrete Mathematics}
+\renewcommand{\Author}{Brian Jiang}
+\renewcommand{\Lecture}{Lecture 12: Number Theory V}
+
+\makelecturetitle
+
+\tableofcontents\newpage  % uncomment if needed
+
+\section{Congruence Revisited}
+We begin this section by recalling the definition of modular congruence.
+
+\begin{definition}[Modular Congruence]
+    Let $a$ and $b$ be integers and $n$ be a natural number. We say that $a$ is congruent to $b$ modulo $n$, denoted $a \equiv b$ (mod $n$), if $n \mid (a - b)$.
+\end{definition}
+
+Recall that we showed in Lecture 9, Theorem 2.2, that congruence modulo $n$ is an equivalence relation; that is, it is reflexive, symmetric, and transitive. It is a good idea to review these proofs and refresh how to apply these definitions. Also, in Lecture 5, Theorem 1.2, we showed that congruence is ``closed'' under addition, subtraction, and multiplication. We will continue our discussion of congruence here.
+
+\begin{lemma} \label{lem:1}
+    Let $a, b \in \Z$ and $n \in \N$ such that $a \equiv b$ (mod $n$). Then, for all $m \in \N$, $a^m \equiv b^m$ (mod $n$).
+\end{lemma}
+
+\begin{proof}
+    We prove this by induction on $m$.
+
+    Base case: $m = 1$. Then, $a^1 \equiv b^1$ (mod $n$) is true by assumption.
+
+    Inductive case: Let $k \in \N$ and assume $a^k \equiv b^k$ (mod $n$). Then, by closure of multiplication, since we have $a^k \equiv b^k$ (mod $n$) and $a \equiv b$ (mod $n$), we have $a^ka \equiv b^kb$ (mod $n$), yielding the result for $k + 1$, proving the inductive case. Thus, by induction, the lemma holds.
+\end{proof}
+
+An important application of this theory is that it simplifies our life when dealing with some problems.
+
+\begin{example}
+    Verify that $39 \mid 17^{48} - 5^{24}$.
+\end{example}
+
+\begin{solution}
+    We first note that \begin{align*}
+        17^3 \equiv 17^217 \equiv  289(17) \equiv 16(17) \equiv -1 \text{ (mod 39)},
+    \end{align*} where the first two congruences comes from reflexivity, the third one comes from closure of multiplication and $289 - 16 = 273 = 7(39)$, and the last one comes from $16(17) - (-1) = 272 - (-1) = 273 = 7(39)$. By Lemma \ref{lem:1}, we have \begin{align*}
+        17^{48} \equiv  (17^3)^{16} \equiv (-1)^{16} \equiv 1 \text{ (mod 39)}.
+    \end{align*} We now analyze $5^{24}$. We have that \begin{align*}
+        5^4 \equiv 5^35 \equiv 125(5) \equiv 8(5) \equiv 1 \text{ (mod 39)},
+    \end{align*} where the third congruence comes from $125 - 8 = 117 = 3(39)$, and the third congruence comes from $8(5) - 1 = 40 - 1 = 39$. By Lemma \ref{lem:1}, \begin{align*}
+        5^{24} \equiv (5^4)^6 \equiv 1^6 \equiv 1 \text{ (mod 39)}.
+    \end{align*} Thus, we have \begin{align*}
+        17^{48} \equiv 1 \equiv 5^{24} \text{ (mod 39)},
+    \end{align*} and the claim follows from applying the definition of congruence.
+\end{solution}
+
+\begin{lemma}
+    Let $a \in \Z$ and $n \in \N$. Then, there exists a unique element $i \in \{0, 1, \dots, n - 1\}$ such that $a \equiv i$ (mod $n$).
+\end{lemma}
+
+\begin{proof}
+    By the division algorithm, we have there exist unique integers $q, r$ $a = qn + r \implies a - r = qn \implies  n \mid a - r \implies a \equiv r$ (mod $n$), where $0 \leq r \leq n - 1$. Take $i = r$, and the claim is proven, since $r$ was unique.
+\end{proof}
+
+We use this result to define some new objects.
+
+\begin{definition}[Canonical Complete Residue System (CCRS)]
+    Let $n \in \N$. The \textit{canonical complete residue system modulo} $n$ is the set $\{0, 1, \dots, n - 1\}$. 
+\end{definition}
+
+\begin{remark}
+    To rephrase the above lemma, it is basically saying that for any integer, there exists exactly one element $i$ in the canonical complete residue system modulo $n$ such that $a \equiv i$ (mod $n$).
+\end{remark}
+
+Sometimes, it is useful to instead think about other ``representations'' of the CCRS.
+
+\begin{definition}[Complete Residue System (CRS)]
+    Let $k, n \in \N$. Then, the set of integers $A = \{a_1, a_2, \dots, a_k\}$ is said to be a \textit{complete residue system modulo $n$} if for any integer $x$, there exists a unique element of $i \in A$ such that $x \equiv i$ (modulo $n$).
+\end{definition}
+
+\begin{theorem} \label{thrm:1}
+    Let $n \in \N$, and let $A$ and $B$ be an arbitrary complete residue system modulo $n$. Then, the function \begin{align*}
+        \sigma: A \rightarrow B, \text{ defined } \sigma(x) = y \iff x \equiv y \text{ (mod $n$)},
+    \end{align*} is a bijection.
+\end{theorem}
+
+\begin{proof}
+    We show injection and surjection. For injection, take any $x_1, x_2 \in A$ such that $\sigma(x_1) =  \sigma(x_2) = y$. Then by definition of $\sigma$, $x_1 \equiv y$ (mod $n$) and $x_2 \equiv y$  (mod $n$), so $x_1 \equiv x_2$. By reflexivity, we also have $x_1 \equiv x_1$, but by definition of CRS, $x_1$ (which is an integer) must be congruent to a unique element of $A$, which can only occur if $x_1 = x_2$. Thus, $\sigma$ is injective.
+
+    For surjection, take any element $y \in B$, and assume by contradiction there does not exist $x \in A$ such that $\sigma(x) = y$, so for all $x \in X$, $x \not \equiv y$ (mod $n$). Since congruence is symmetric, then that means $y$ (which is an integer) is not congruent to any element $x \in X$, which contradicts that $A$ is a CRS. Thus, $\sigma$ is surjective, proving the claim.
+\end{proof}
+
+\begin{corollary}
+    Any complete residue system modulo $n$ has exactly $n$ elements.
+\end{corollary}
+
+\begin{proof}
+    We note that the canonical complete residue system modulo $n$ is also a complete residue system modulo $n$, and we know that the CCRS modulo $n$, $\{0, 1, \dots, n - 1\}$ contains $n$ elements. By Theorem \ref{thrm:1}, there exists a bijection between any CRS and the CCRS, so it must be that any CRS also contains $n$ elements (by definition of same cardinality).
+\end{proof}
+
+\begin{corollary}
+    The elements of any complete residue system modulo $n$ are pairwise incongruent modulo $n$.
+\end{corollary}
+
+\begin{proof}
+    Let $A$ be a CRS modulo $n$. Assume by contradiction there exist $x, y \in A$ where $x \equiv y$ (mod $n$) but $x \neq y$. Let $B$ be another CRS modulo $n$, and let $\sigma: A \rightarrow B$ be defined as in Theorem \ref{thrm:1}. By definition of $\sigma$, $\sigma(x) = \sigma(y) = b \in B$, but $x \neq y$, so $\sigma$ is not injective, a contradiction.
+\end{proof}
+
+Sometimes, we may wonder what a particular integer $a$ is congruent to modulo $n$, or simply what is $a$ mod $n$. When we ask this, we really are asking, what element of the CCRS modulo $n$ is $a$ congruent to? Here's an example.
+
+\begin{example}
+    What is $39^{453}$ mod 12?
+\end{example}
+
+\begin{solution}
+    We note that $39 \equiv 3$ (mod 12), so $39^{453} \equiv 3^{453}$ (mod 12). Now, we have $3^1 \equiv 3$ (mod 12), $3^2 \equiv 9$ (mod 12), $3^3 \equiv 3$ (mod 12), $3^4 \equiv 9$ (mod 9), and so on. Following the pattern, it follows that since $453$ is odd, that $3^{453} \equiv 3$ (mod 12). (To more formally show this, we can prove this result and then applying it on $3^{453}$).
+\end{solution}
+
+\section{Chinese Remainder Theorem}
+
+We begin this section by introducing a particular kind of congruence.
+
+\begin{definition}[Linear Congruence]
+    A \textit{linear congruence} is a congruence of the form \begin{align*}
+        ax \equiv b \text{ (mod $n$)},
+    \end{align*} where $a, b \in \Z$ and $n \in \N$. Here, $x$ is said to be a \textit{solution} to the congruence if the resulting congruence is true.
+\end{definition}
+
+The following theorem gives us a way to easily check if there exists an integer solution to a linear congruence.
+\begin{theorem} \label{thrm:2}
+    Let $a, b \in \Z$ and $n \in \N$. Then, the linear congruence $ax \equiv b$ (mod $n$) has a solution if and only if $\gcd(a, n) \mid b$.
+\end{theorem}
+
+\begin{proof}
+    $(\implies)$ Let $ax \equiv b$ (mod $n$) have a solution, call it $x$. Then, $n \mid ax - b \implies ny = ax - b \implies ax - ny = ax + n(-y) = b$, where $x, y \in \Z$. By Bezout's Identity, this means that $\gcd(a, n) \mid b$.
+
+    $(\impliedby)$ Let $\gcd(a, n) \mid b$. Then, by Bezout's Identity, this means there exists solutions $x, y \in \Z$ to the linear diophantine equation $ax + ny = b \implies ax - b = n(-y) \implies n \mid ax - b \implies ax \equiv b$ (mod $n$). Since $x \in \Z$, $x$ is a solution to the congruence, are we are done.
+\end{proof}
+
+\begin{remark}
+    As you can see in the proof, this theorem elegantly ``wraps'' Bezout's identity (which concerns linear diophantine equations), to also apply to linear congruences.
+\end{remark}
+
+\begin{remark}
+    Also similar to linear diophantine equations is a method of finding all the integer solutions to a linear congruence (given that you already know one solution), and with the addition of complete residue systems, we have the following theorem.
+\end{remark}
+
+\begin{theorem}[Integer Solutions (mod $n$) to Linear Congruences] \label{thrm:3}
+    Let $a, b \in \Z$ and $n \in \N$, and let $ax \equiv b$ (mod $n$) be a linear congruence. Then, \begin{enumerate}
+        \item $x$ is a solution to the linear congruence if and only if $\gcd(a, n) \mid b$.
+        \item If $x_0$ is a solution to the linear congruence, then all solutions to the linear congruence are given by \begin{align*}
+            x = x_0 + \frac{n}{\gcd(a, n)} \cdot m
+        \end{align*} for all integers $m$.
+        \item If the linear congruence has a solution, then there are exactly $\gcd(a, n)$ solutions to the congruence that are also in the canonical complete residue system modulo $n$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    For (1), see Theorem \ref{thrm:2}. For (2), let $x_0$ be a solution to the linear congruence, thus $ax_0 \equiv b$ (mod $n$) $\iff n \mid ax_0 - b \iff nk = ax_0 - b$ for some integer $k$. Thus, we have that $x = x_0, y = -k$ are integer solutions to $ax + ny = b$, so the by Lecture 10, Theorem 2.14, we have that \begin{align*}
+        x = x_0 + \frac{n}{\gcd(a, n)} \cdot m
+    \end{align*} for all integers $m$ are solutions to the linear diophantine equation, and thus are solutions to the linear congruence. For (3), assume $x_0$ is a solution to the linear congruence. Then, a quick verification shows us that $A = \{x_0, x_0 + 1, \dots, x_0 + n - 1\}$ is complete residue system modulo $n$. Now, taking $m = 0, 1, \dots, \gcd(a, n) - 1$ (i.e. $\gcd(a, n)$ choices of $m$), we obtain solutions that are all in $A$, and each of these are congruent to unique elements of the canonical complete residue system modulo $n$, thus giving us $\gcd(a, n)$ solutions to the congruence that are also in the canonical complete residue system.
+    % Then, let $m \in \Z$ be arbitrary. We then have \begin{align*}
+    %     ax - b = a \left( x_0 + \frac{n}{\gcd(a, n)} \cdot m \right) - b = ax_0 - b + n \left( \frac{a}{\gcd(a, n)} \cdot m \right) = n\left( k + \frac{a}{\gcd(a, n)} \cdot m\right),
+    % \end{align*} so by divisibility, $n \mid ax - b \implies ax \equiv b$ (mod $n$). 
+\end{proof}
+
+In the final portion of this lecture, we provide the exposition to proving quite a powerful theorem, the Chinese Remainder Theorem.
+
+\begin{definition}[System of Linear Congruences]
+    A \textit{system of linear congruences} is a set of linear congruences as such \begin{align*}
+        & a_1x \equiv b_1 \text{ (mod $n_1$)}, \\
+        & a_2x \equiv b_2 \text{ (mod $n_1$)}, \\
+        & \dots \\
+        & a_m x \equiv b_m \text{ (mod $n_m$)}.
+     \end{align*} Here, $x$ is a solution to the system of linear congruences if it satisfies all of these linear congruences.
+\end{definition}
+
+\begin{lemma} \label{lem:2}
+    Let $a, b \in \Z$ and $m, n \in \N$. Then the system \begin{align*}
+        & x \equiv a \text{ (mod $n$)}, \\
+        & x \equiv b \text{ (mod $m$)}
+    \end{align*} has a solution if and only if $\gcd(m, n) \mid a - b$.
+\end{lemma}
+
+\begin{proof}
+    Let $x$ be a solution to the system. Thus, $n \mid x - a$ and $m \mid x - b$, so $nk = x - a$ and $ml = x - b$ for integers $k, l$. Subtracting the two equations, we have \begin{align*}
+        ml - nk = x - b - (x - a) = a - b,
+    \end{align*} which by Bezout's Identity only occurs when $\gcd(m, n) \mid a - b$. For conciseness, the reverse direction is left as an exercise (but it's not that hard - just reverse the reasoning here, it's completely legal!)
+\end{proof}
+
+If we introduce some stronger conditions, we can obtain stronger conclusions.
+\begin{lemma} \label{lem:3}
+    Let $a, b \in \Z$ and $m, n \in \N$ such that $\gcd(m, n) = 1$.
+\end{lemma} Then the system \begin{align*}
+        & x \equiv a \text{ (mod $n$)}, \\
+        & x \equiv b \text{ (mod $m$)}
+\end{align*} has a unique solution modulo $mn$.
+
+\begin{proof}
+    Existence: Note that $1 \mid a - b$ is always true, so by Lemma \ref{lem:2}, the system has a solution, call it $x$. By definition of the canonical complete residue system, there exists a unique element $i$ in the CCRS modulo $mn$ such that $x \equiv i$ (mod $mn$). We verify that $i$ is also a solution. Since $x$ is a solution, we have $nk + a= ml + b = mnp + i= x$ for some integers $k, l, p$. Then, we hae $n(k - mp) = i - a$ and $m(l + np) = i - b$, so $n \mid i - a$ and $m \mid i - b$, giving us $i \equiv a$ (mod $n$) and $i \equiv b$ (mod $m$).
+
+    For uniqueness, assume $x, x'$ are both solutions to the system of congruences. Then, by transitivity, $x \equiv a \equiv x'$ (mod $n$) and $x \equiv b \equiv x'$ (mod $m$), so we have $n \mid x - x'$ and $m \mid x - x'$. Since $\gcd(m, n) = 1$, we have by Lecture 10, Lemma 2.9, that $mn \mid x - x'$, so $x \equiv x'$ (mod $mn$). Then, $x$ and $x'$ must be congruent to the same element in the canonical complete residue system modulo $mn$ by definition of CCRS, proving the claim.
+\end{proof}
+
+Finally, we generalize the previous lemma to a system or arbitrary size, so long as the moduli are pairwise coprime.
+\begin{theorem}[Chinese Remainder Theorem] \label{thrm:4}
+    Let $a_1, a_2, \dots, a_\ell \in \Z$ and $n_1, n_2, \dots, n_\ell \in \N$ such that the $n_i$s are pairwise coprime (that is, for all $n_i, n_j$, if $i \neq j$, then $\gcd(n_i, n_j) = 1$). Then, the system \begin{align*}
+        & x \equiv a_1 \text{ (mod $n_1$)}, \\
+        & x \equiv a_2 \text{ (mod $n_2$)}, \\
+        & \dots \\
+        & x \equiv a_\ell \text{ (mod $n_\ell$)}
+    \end{align*} has a unique solution modulo $n_1n_2\dots n_\ell$, where $\ell \geq 2$.
+\end{theorem}
+
+\begin{proof}
+    We induct on $\ell$.
+
+    Base case: $\ell = 2$. This follows immediately from Lemma \ref{lem:3}.
+
+    Inductive case: Let $k \in \N$ such that $k \geq 2$, and assume that any system of $k$ congruences, which we will denote by the tuple $(a_1 ,a_2, \dots, a_k, n_1, n_2, \dots, n_k)$ (where each element associates in the natural way), such that the moduli are pairwise coprime, has a unique solution modulo $n_1n_2\dots n_k$. We need to show that any system of $k+1$ congruences, which is denoted by an arbitrary tuple $(a_1, a_2, \dots, a_{k+1}, n_1, n_2, \dots, n_{k+1})$ contains a unique solution modulo $n_1n_2 \dots n_{k+1}$. Consider the ``sub-system'' of $k$ congruences. Then, by the IH, this ``sub-system'' has a unique solution modulo $n_1n_2 \dots n_k$, call this $t$ (thus, $x \equiv t$ (mod $n_1n_2\dots n_k)$). Since $n_{k+1}$ is coprime with $n_1, n_2, \dots, n_k$, it is coprime with $n_1n_2\dots n_k$ (by Lecture 10, Lemma 2.10). Then, the original congruence system is equivalent to the following system: \begin{align*}
+        & x \equiv t \text{ (mod $n_1n_2\dots n_k$)}, \\
+        & x \equiv a_{k+1} \text{ (mod $n_{k+1}$)}.
+    \end{align*} By Lemma \ref{lem:3}, this system has a unique solution modulo $n_1n_2 \dots n_kn_{k+1}$, proving the inductive case. Thus, by induction, the theorem holds.
+\end{proof}
+% ============================================================
+\section{Next Lecture}
+% ============================================================
+
+\begin{itemize}
+  \item We complete our discussion of Number Theory.
+  \item Specifically, we will cover Fermat's Little Theorem, Euler's Theorem, and Wilson's Theorem.
+\end{itemize}
+
+\end{document}
